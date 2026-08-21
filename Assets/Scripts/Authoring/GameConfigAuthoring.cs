@@ -1,0 +1,46 @@
+using Unity.Entities;
+using Unity.Mathematics;
+using UnityEngine;
+
+class GameConfigAuthoring : MonoBehaviour
+{
+    public GameObject SpatialDatabasePrefab;
+    
+    [Header("General")] 
+    public bool AutoInitializeGame = true;
+    public bool UseFixedSimulationDeltaTime = true;
+    public float FixedDeltaTime = 0.0333333f;
+    
+    [Header("Acceleration Structures")] 
+    public bool BuildSpatialDatabaseParallel = true;
+    public float3 SimulationBoundsPadding;
+    public int SpatialDatabaseSubdivisions = 5;
+    public int EnemySpatialDatabaseCellCapacity = 256;
+}
+
+class GameConfigAuthoringBaker : Baker<GameConfigAuthoring>
+{
+    public override void Bake(GameConfigAuthoring authoring)
+    {
+        Entity entity = GetEntity(TransformUsageFlags.None);
+        AddComponent(entity, new Config
+        {
+            SpatialDatabasePrefab = GetEntity(authoring.SpatialDatabasePrefab,TransformUsageFlags.None),
+            
+            SimulationBoundsPadding = authoring.SimulationBoundsPadding,
+            SpatialDatabaseSubdivisions = authoring.SpatialDatabaseSubdivisions,
+            EnemySpatialDatabaseCellCapacity = authoring.EnemySpatialDatabaseCellCapacity,
+            
+            AutoInitializeGame = authoring.AutoInitializeGame,
+            MustInitializeGame = authoring.AutoInitializeGame
+        });
+        
+        AddComponent(entity,new SimulationRate
+        {
+            UseFixedRate = authoring.UseFixedSimulationDeltaTime,
+            FixedTimeStep = authoring.FixedDeltaTime,
+            TimeScale = 1f,
+            Update = true
+        });
+    }
+}
