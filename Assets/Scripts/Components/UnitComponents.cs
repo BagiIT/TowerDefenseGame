@@ -49,6 +49,8 @@ public struct Attacker : IComponentData
     
 }
 
+public struct Hologram : IComponentData{}
+
 
 
 public struct ExecuteAttack : IComponentData, IEnableableComponent

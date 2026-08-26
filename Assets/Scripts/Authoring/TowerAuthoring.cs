@@ -9,7 +9,7 @@ using UnityEngine;
 [RequireComponent(typeof(EntityNameAuthoring))]
 public class TowerAuthoring : MonoBehaviour
 {
-    public TowerDataObject TowerData;
+    public TowerDefinition TowerData;
 }
 
 class TowerAuthoringBaker : Baker<TowerAuthoring>
@@ -20,7 +20,7 @@ class TowerAuthoringBaker : Baker<TowerAuthoring>
 
         AddComponent(entity, new Tower
         {
-            TowerData = BlobAuthoringUtility.BakeToBlob(this, authoring.TowerData)
+            TowerData = BlobAuthoringUtility.BakeToBlob(this, authoring.TowerData.TowerObj)
         });
     }
 }

@@ -45,10 +45,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameConfigAuthoring
   SpatialDatabasePrefab: {fileID: 3090895925618925367, guid: 511ff54fb0688ad4bb909bd546524a30, type: 3}
-  AutoInitializeGame: 0
+  AutoInitializeGame: 1
   UseFixedSimulationDeltaTime: 1
   FixedDeltaTime: 0.0333333
   BuildSpatialDatabaseParallel: 1
-  SimulationBoundsPadding: 40
+  SimulationBoundsPadding:
+    x: 50
+    y: 10
+    z: 40
   SpatialDatabaseSubdivisions: 0
   EnemySpatialDatabaseCellCapacity: 64
+  GridCellSize: 2
+  MouseLayerHover:
+    serializedVersion: 2
+    m_Bits: 128

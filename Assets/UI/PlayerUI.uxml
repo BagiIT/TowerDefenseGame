@@ -1,0 +1,3 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="PlayerCardHolder" style="flex-grow: 1; position: absolute; bottom: 25px; left: auto; right: auto; align-items: center; align-self: center; min-height: 200px; flex-direction: row;"/>
+</ui:UXML>

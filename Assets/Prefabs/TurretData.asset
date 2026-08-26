@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e6f33a6fd9ff1543825860b9d1e0eb2, type: 3}
+  m_Name: TurretData
+  m_EditorClassIdentifier: Assembly-CSharp::TowerDefinition
+  Id: 0
+  Name: TestName
+  Description: 
+  Icon: {fileID: 0}
+  TowerObj:
+    Data:
+      DetectionRange: 8
+      AttackRange: 8
+      AttackDelay: 0.1
+      AttackDamage: 10
+      DotProdThresholdForTargetInSight: 0.5
+      DetectionInterval: 0.2
+      ProjectilesPerShoot: 1
+      ResourcesCost: 1
+      BuildTime: 1
+      tempValue: 1

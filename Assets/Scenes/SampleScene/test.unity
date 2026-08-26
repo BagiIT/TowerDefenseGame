@@ -160,6 +160,7 @@ GameObject:
   m_Component:
   - component: {fileID: 175337117}
   - component: {fileID: 175337118}
+  - component: {fileID: 175337119}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -194,6 +195,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df4e1d18dcf5ed64fbee14c48928dfa9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAuthoring
+  database: {fileID: 11400000, guid: db991d48136313d42a8ee3dcd1a2b08d, type: 2}
+--- !u!114 &175337119
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 175337116}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a325de718888c04ab85d69209ec611b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthAuthoring
+  Health: 100
 --- !u!1 &505642984
 GameObject:
   m_ObjectHideFlags: 0
@@ -299,7 +314,7 @@ GameObject:
   - component: {fileID: 716312507}
   - component: {fileID: 716312506}
   - component: {fileID: 716312505}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -590,7 +605,7 @@ MonoBehaviour:
   SpatialDatabaseOccupiedCellsColor: {r: 0.8584906, g: 0.116876386, b: 0, a: 0.49019608}
   DebugSpatialDatabaseIndex: 0
   DebugSpatialDatabaseCells: 0
-  DebugTowerRange: 0
+  DebugTowerRange: 1
   TowerRangeColor: {r: 0, g: 1, b: 0, a: 1}
   tower: {fileID: 0}
   DebugPathPoints: 1
@@ -872,28 +887,8 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -7769859538572236113, guid: 6ab8170e0cbb3bf42a4b0c785781aa33, type: 3}
-      propertyPath: AutoInitializeGame
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -7769859538572236113, guid: 6ab8170e0cbb3bf42a4b0c785781aa33, type: 3}
-      propertyPath: SimulationBoundsPadding
-      value: 100
-      objectReference: {fileID: 0}
-    - target: {fileID: -7769859538572236113, guid: 6ab8170e0cbb3bf42a4b0c785781aa33, type: 3}
-      propertyPath: SimulationBoundsPadding.x
-      value: 50
-      objectReference: {fileID: 0}
-    - target: {fileID: -7769859538572236113, guid: 6ab8170e0cbb3bf42a4b0c785781aa33, type: 3}
-      propertyPath: SimulationBoundsPadding.y
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: -7769859538572236113, guid: 6ab8170e0cbb3bf42a4b0c785781aa33, type: 3}
-      propertyPath: SimulationBoundsPadding.z
-      value: 40
-      objectReference: {fileID: 0}
-    - target: {fileID: -7769859538572236113, guid: 6ab8170e0cbb3bf42a4b0c785781aa33, type: 3}
-      propertyPath: SpatialDatabaseSubdivisions
-      value: 0
+      propertyPath: MouseLayerHover.m_Bits
+      value: 384
       objectReference: {fileID: 0}
     - target: {fileID: 6794809822895395398, guid: 6ab8170e0cbb3bf42a4b0c785781aa33, type: 3}
       propertyPath: m_LocalPosition.x
@@ -958,7 +953,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7872707591355129331, guid: 4a907a1df4fcad44298a71e44cb7d1bf, type: 3}
       propertyPath: TowerNumber
-      value: 1
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 7872707591355129331, guid: 4a907a1df4fcad44298a71e44cb7d1bf, type: 3}
       propertyPath: TowerSpawnPoint

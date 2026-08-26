@@ -14,6 +14,7 @@ public struct UnitData
     public float Value;
     public float3 ResourcesCost;
     public float BuildTime;
+    public float KillScore;
 
     [Header("VFX")] 
     public float tempValue;
@@ -28,6 +29,7 @@ public struct UnitData
             Acceleration = 1f,
             ResourcesCost = new float3(1f, 1f, 1f),
             BuildTime = 1f,
+            KillScore = 1f,
 
             tempValue = 0f
         };

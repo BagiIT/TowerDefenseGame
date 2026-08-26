@@ -57,6 +57,7 @@ partial struct TestDetectionSystem : ISystem
 
     [BurstCompile(FloatPrecision.High, FloatMode.Deterministic)]
     [WithOptions(EntityQueryOptions.IgnoreComponentEnabledState)]
+    [WithAbsent(typeof(Hologram))]
     public partial struct TestDetectionJob : IJobEntity, IJobEntityChunkBeginEnd
     {
         public float DeltaTime;

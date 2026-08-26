@@ -12,22 +12,31 @@ using UnityEngine;
 [UpdateBefore(typeof(EndSimulationEntityCommandBufferSystem))]
 partial struct DeathSystem : ISystem
 {
+    private float _chunkScore;
+
+    private EntityQuery _playerQ;
+    
     [BurstCompile]
     public void OnCreate(ref SystemState state)
     {
+        _playerQ = SystemAPI.QueryBuilder().WithAll<PlayerCurrency, PlayerTag>().Build();
         state.RequireForUpdate<GameIsSimulating>();
+        state.RequireForUpdate<PlayerCurrency>();
         state.RequireForUpdate<BeginSimulationEntityCommandBufferSystem.Singleton>();
     }
 
     //[BurstCompile]
     public void OnUpdate(ref SystemState state)
     {
-        /*UnitDeathJob unitDeathJob = new UnitDeathJob
+        Entity playerEntity = _playerQ.GetSingletonEntity();
+        UnitDeathJob unitDeathJob = new UnitDeathJob
         {
-
+            PlayerEntity =  playerEntity,
+            CurrencyLookup = SystemAPI.GetComponentLookup<PlayerCurrency>(false),
+            ECB = SystemAPI.GetSingleton<BeginSimulationEntityCommandBufferSystem.Singleton>().CreateCommandBuffer(state.WorldUnmanaged)
         };
         state.Dependency = unitDeathJob.Schedule(state.Dependency);
-*/
+
         FinalizedDeathJob finalizedDeathJob = new FinalizedDeathJob
         {
             ECB = SystemAPI.GetSingleton<BeginSimulationEntityCommandBufferSystem.Singleton>()
@@ -39,18 +48,28 @@ partial struct DeathSystem : ISystem
     [BurstCompile(FloatPrecision.High,FloatMode.Deterministic)]
     public partial struct UnitDeathJob : IJobEntity
     {
-        public void Execute(Entity entity, in LocalTransform transform, in Tower tower, in Health health)
+        public Entity PlayerEntity;
+        public ComponentLookup<PlayerCurrency> CurrencyLookup;
+        public EntityCommandBuffer ECB;
+        public void Execute(Entity entity, in LocalTransform transform, in Unit unit, in Health health)
         {
             if (health.IsDead)
             {
-                //vfx
+                PlayerCurrency currency = CurrencyLookup[PlayerEntity];
+                currency.Value += unit.UnitData.Value.KillScore;
+                CurrencyLookup[PlayerEntity] = currency;
                 
+                //vfx
+
                 //other stuff.
+
+                //add to score
             }
         }
     }
     
     [BurstCompile(FloatPrecision.High,FloatMode.Deterministic)]
+    [WithAbsent(typeof(PlayerTag))]
     public partial struct FinalizedDeathJob : IJobEntity, IJobEntityChunkBeginEnd
     {
         public EntityCommandBuffer.ParallelWriter ECB;

@@ -1,0 +1,4 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Image source="project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=-6998602773673171431&amp;guid=aec401c1d5bada3459f9e2d5ca6346a3&amp;type=3#console.infoicon@2x"/>
+    <ui:Label text="Label" name="itemName" style="background-color: rgb(0, 0, 0); color: rgb(255, 255, 255);"/>
+</ui:UXML>

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6214703747842585876}
   - component: {fileID: 4970263748036810471}
   - component: {fileID: 4300060685105998493}
-  m_Layer: 6
+  m_Layer: 8
   m_Name: Capsule
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -99,7 +99,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4975009192610000508}
-  m_Layer: 6
+  m_Layer: 8
   m_Name: Visuals
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -138,7 +138,7 @@ GameObject:
   - component: {fileID: 3029756329088828198}
   - component: {fileID: 3854001470308032278}
   - component: {fileID: 8974790139991363488}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Turret
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -245,18 +245,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2760830969500ec47aa7ff5519afe5c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerAuthoring
-  TowerData:
-    Data:
-      DetectionRange: 4
-      AttackRange: 2
-      AttackDelay: 0.2
-      AttackDamage: 10
-      DotProdThresholdForTargetInSight: 0.5
-      DetectionInterval: 1
-      ProjectilesPerShoot: 1
-      ResourcesCost: 1
-      BuildTime: 1
-      tempValue: 1
+  TowerData: {fileID: 11400000, guid: c35c5d5b572df754ea4d348c5c60d72b, type: 2}
 --- !u!114 &8974790139991363488
 MonoBehaviour:
   m_ObjectHideFlags: 0

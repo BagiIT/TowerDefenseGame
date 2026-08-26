@@ -16,6 +16,12 @@ class GameConfigAuthoring : MonoBehaviour
     public float3 SimulationBoundsPadding;
     public int SpatialDatabaseSubdivisions = 5;
     public int EnemySpatialDatabaseCellCapacity = 256;
+    
+    [Header("Grid Config")]
+    public int GridCellSize;
+
+    [Header("Layers")] 
+    public LayerMask MouseLayerHover;
 }
 
 class GameConfigAuthoringBaker : Baker<GameConfigAuthoring>
@@ -32,7 +38,11 @@ class GameConfigAuthoringBaker : Baker<GameConfigAuthoring>
             EnemySpatialDatabaseCellCapacity = authoring.EnemySpatialDatabaseCellCapacity,
             
             AutoInitializeGame = authoring.AutoInitializeGame,
-            MustInitializeGame = authoring.AutoInitializeGame
+            MustInitializeGame = authoring.AutoInitializeGame,
+            
+            GridCellSize = authoring.GridCellSize,
+            
+            MouseHoverLayers = GameUtil.BakeLayerMask(authoring.MouseLayerHover),
         });
         
         AddComponent(entity,new SimulationRate

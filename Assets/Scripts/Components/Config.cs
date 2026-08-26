@@ -16,6 +16,10 @@ public struct Config :IComponentData
     
     public bool AutoInitializeGame;
     public bool MustInitializeGame;
+
+    public int GridCellSize;
+
+    public uint MouseHoverLayers;
 }
 
 public struct SimulationRate : IComponentData

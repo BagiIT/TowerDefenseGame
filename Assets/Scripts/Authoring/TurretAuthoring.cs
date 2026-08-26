@@ -16,13 +16,13 @@ class TurretAuthoringBaker : Baker<TurretAuthoring>
         Entity entity = GetEntity(authoring, TransformUsageFlags.Dynamic);
         AddComponent(entity, new TargetDetection
         {
-            DetectionTimer = authoring.TowerAuthoring.TowerData.Data.DetectionInterval,
+            DetectionTimer = authoring.TowerAuthoring.TowerData.TowerObj.Data.DetectionInterval,
             UnitSelectionType = 1,
             CurrentTarget = Entity.Null
         });
         AddComponent(entity,new AttackCooldown
         {
-            AttackTimer = authoring.TowerAuthoring.TowerData.Data.AttackDelay
+            AttackTimer = authoring.TowerAuthoring.TowerData.TowerObj.Data.AttackDelay
         });
         AddComponent(entity, new ProjectileAttack
         {

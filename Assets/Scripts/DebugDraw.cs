@@ -2,6 +2,7 @@ using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
 using Unity.Transforms;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class SpatialDatabaseDebug : MonoBehaviour
@@ -69,8 +70,11 @@ public class SpatialDatabaseDebug : MonoBehaviour
             if (detecte.CurrentTarget != Entity.Null)
             {
                 Gizmos.color = Color.blue;
-                Gizmos.DrawCube(entityManager.GetComponentData<LocalToWorld>(detecte.CurrentTarget).Position,
-                    Vector3.one);
+                if (entityManager.HasComponent<LocalToWorld>(detecte.CurrentTarget))
+                {
+                    Gizmos.DrawCube(entityManager.GetComponentData<LocalToWorld>(detecte.CurrentTarget).Position,
+                        Vector3.one);
+                }
             }
         }
     }
