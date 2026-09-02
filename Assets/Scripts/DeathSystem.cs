@@ -1,7 +1,7 @@
-using TMPro;
 using Unity.Burst;
 using Unity.Burst.Intrinsics;
 using Unity.Entities;
+using Unity.Mathematics;
 using Unity.Transforms;
 using UnityEngine;
 
@@ -22,16 +22,20 @@ partial struct DeathSystem : ISystem
         _playerQ = SystemAPI.QueryBuilder().WithAll<PlayerCurrency, PlayerTag>().Build();
         state.RequireForUpdate<GameIsSimulating>();
         state.RequireForUpdate<PlayerCurrency>();
+        state.RequireForUpdate<VFXExplosionSingleton>();
         state.RequireForUpdate<BeginSimulationEntityCommandBufferSystem.Singleton>();
     }
 
     //[BurstCompile]
     public void OnUpdate(ref SystemState state)
     {
+        VFXExplosionSingleton vfxExplosionSingleton = SystemAPI.GetSingletonRW<VFXExplosionSingleton>().ValueRW;
         Entity playerEntity = _playerQ.GetSingletonEntity();
+        
         UnitDeathJob unitDeathJob = new UnitDeathJob
         {
             PlayerEntity =  playerEntity,
+            ExplosionsManager = vfxExplosionSingleton.Manager,
             CurrencyLookup = SystemAPI.GetComponentLookup<PlayerCurrency>(false),
             ECB = SystemAPI.GetSingleton<BeginSimulationEntityCommandBufferSystem.Singleton>().CreateCommandBuffer(state.WorldUnmanaged)
         };
@@ -50,11 +54,21 @@ partial struct DeathSystem : ISystem
     {
         public Entity PlayerEntity;
         public ComponentLookup<PlayerCurrency> CurrencyLookup;
+
+        public VFXManager<VFXExplosionRequest> ExplosionsManager;
+        
         public EntityCommandBuffer ECB;
         public void Execute(Entity entity, in LocalTransform transform, in Unit unit, in Health health)
         {
             if (health.IsDead)
             {
+                {
+                    ExplosionsManager.AddRequest(new VFXExplosionRequest
+                    {
+                        Position = transform.Position,
+                        Scale = 1f
+                    }); 
+                }
                 PlayerCurrency currency = CurrencyLookup[PlayerEntity];
                 currency.Value += unit.UnitData.Value.KillScore;
                 CurrencyLookup[PlayerEntity] = currency;

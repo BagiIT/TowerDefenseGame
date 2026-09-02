@@ -8,7 +8,6 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
-
 partial class PlayerSystem : SystemBase
 {
     private Entity _lastHitEntity;
@@ -154,6 +153,18 @@ partial class PlayerSystem : SystemBase
             action.ValueRW.Action = (byte)PlayerActionList.None;
             action.ValueRW.SelectedBuildingIndex = -1;
             action.ValueRW.Action = (byte)PlayerActionList.Remove;
+        }
+
+        if (Keyboard.current.xKey.wasPressedThisFrame)
+        {
+            VFXBulletSingleton vfxBulletSingletonSingleton = SystemAPI.GetSingletonRW<VFXBulletSingleton>().ValueRW;
+        
+            vfxBulletSingletonSingleton.Manager.AddRequest(new VFXBulletRequest
+            {
+                Start = Vector3.zero,
+                End = Vector3.zero + Vector3.forward*10f,
+                Color = new Vector3(120,120,0)
+            });
         }
         
     }

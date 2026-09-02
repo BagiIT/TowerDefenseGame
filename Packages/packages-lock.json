@@ -177,7 +177,7 @@
       }
     },
     "com.unity.scriptablebuildpipeline": {
-      "version": "3.0.2",
+      "version": "3.0.3",
       "depth": 2,
       "source": "registry",
       "dependencies": {

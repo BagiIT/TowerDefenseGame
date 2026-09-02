@@ -20,7 +20,7 @@ MonoBehaviour:
     Data:
       DetectionRange: 8
       AttackRange: 8
-      AttackDelay: 0.1
+      AttackDelay: 1
       AttackDamage: 10
       DotProdThresholdForTargetInSight: 0.5
       DetectionInterval: 0.2

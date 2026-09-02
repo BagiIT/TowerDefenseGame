@@ -20,11 +20,13 @@ partial struct TowerAttackSystem : ISystem
     [BurstCompile]
     public void OnUpdate(ref SystemState state)
     {
+        VFXBulletSingleton vfxBulletSingletonSingleton = SystemAPI.GetSingletonRW<VFXBulletSingleton>().ValueRW;
         var ecb = SystemAPI.GetSingleton<EndSimulationEntityCommandBufferSystem.Singleton>().CreateCommandBuffer(state.WorldUnmanaged);
         var projectileJob = new ProjectileTowerAttackJob
         {
             DeltaTime = SystemAPI.Time.DeltaTime,
-            LocalToWorldLookup = SystemAPI.GetComponentLookup<LocalToWorld>(true),
+            Manager = vfxBulletSingletonSingleton.Manager,
+            LocalToWorldLookup = SystemAPI.GetComponentLookup<LocalTransform>(true),
             HealthLookup =  SystemAPI.GetComponentLookup<Health>(false),
             ECB = ecb
         };
@@ -39,35 +41,47 @@ partial struct TowerAttackSystem : ISystem
     }
     
     
-    //[BurstCompile(FloatPrecision.High,FloatMode.Deterministic)]
+    [BurstCompile(FloatPrecision.High,FloatMode.Deterministic)]
     [WithAll(typeof(ExecuteAttack))]
     public partial struct ProjectileTowerAttackJob : IJobEntity
     {
         public float DeltaTime;
         [ReadOnly]
-        public ComponentLookup<LocalToWorld> LocalToWorldLookup;
+        public ComponentLookup<LocalTransform> LocalToWorldLookup;
+
+        public VFXManager<VFXBulletRequest> Manager;
         
         public ComponentLookup<Health> HealthLookup;
         public EntityCommandBuffer ECB;
         public void Execute(
             [ChunkIndexInQuery] int sortKey, 
             Entity towerEntity, 
-            in LocalToWorld spawnPoint, 
+            in LocalTransform spawnPoint, 
             in Tower tower,
             in TargetDetection detection,
             in ProjectileAttack pattack,
             EnabledRefRW<ExecuteAttack> executeAttack)
         {
-            if (!LocalToWorldLookup.TryGetComponent(detection.CurrentTarget, out LocalToWorld targetTransform))
+            if (!LocalToWorldLookup.TryGetComponent(detection.CurrentTarget, out LocalTransform targetTransform))
             {
                 return;
             }
             
             TowerData towerData = tower.TowerData.Value;
             executeAttack.ValueRW = false;
-            
-            if (detection.CurrentTarget != Entity.Null && HealthLookup.TryGetComponent(detection.CurrentTarget, out Health targetHealth))
+
+            if (detection.CurrentTarget != Entity.Null &&
+                HealthLookup.TryGetComponent(detection.CurrentTarget, out Health targetHealth))
             {
+
+                Manager.AddRequest(new VFXBulletRequest
+                {
+                    Start = spawnPoint.Position + math.up(),
+                    End = targetTransform.Position+ math.up() + (targetTransform.Forward() * 0.2f),
+                    Color = new Vector3(120,120,0)
+                });
+                
+                
                 float damage = towerData.AttackDamage * pattack.DamageMultiplier;
                 targetHealth.CurrentHealth = math.clamp(targetHealth.CurrentHealth - damage, 0f, targetHealth.MaxHealth);
                 HealthLookup[detection.CurrentTarget] = targetHealth;
