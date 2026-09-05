@@ -1,6 +1,3 @@
-using System;
-using TMPro;
-using TMPro.EditorUtilities;
 using Unity.Entities;
 using UnityEngine;
 using UnityEngine.UIElements;
