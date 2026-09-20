@@ -6,6 +6,7 @@ class SpawnerAuthoring : MonoBehaviour
 {
     public GameObject UnitPrefab;
     public GameObject TowerPrefab;
+    public GameObject PlayerPrefab;
     
     public int UnitNumber;
     public int TowerNumber;
@@ -21,6 +22,7 @@ class SpawnerAuthoringBaker : Baker<SpawnerAuthoring>
 
         AddComponent(entity, new Spawner
         {
+            PlayerPrefab = GetEntity(authoring.PlayerPrefab,TransformUsageFlags.Dynamic),
             UnitPrefab = GetEntity(authoring.UnitPrefab, TransformUsageFlags.Dynamic),
             TowwerPrefab = GetEntity(authoring.TowerPrefab, TransformUsageFlags.Dynamic),
             UnitSpawnNumber = authoring.UnitNumber,

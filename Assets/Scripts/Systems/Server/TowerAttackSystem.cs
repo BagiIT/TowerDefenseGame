@@ -9,6 +9,7 @@ using UnityEngine;
 
 [UpdateAfter(typeof(TestDetectionSystem))]
 [UpdateBefore(typeof(DeathSystem))]
+[WorldSystemFilter(WorldSystemFilterFlags.ServerSimulation)]
 partial struct TowerAttackSystem : ISystem
 {
     [BurstCompile]

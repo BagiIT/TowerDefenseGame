@@ -150,65 +150,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1694637573}
   m_LocalEulerAnglesHint: {x: 0, y: 270, z: 0}
---- !u!1 &175337116
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 175337117}
-  - component: {fileID: 175337118}
-  - component: {fileID: 175337119}
-  m_Layer: 0
-  m_Name: Player
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &175337117
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 175337116}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &175337118
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 175337116}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df4e1d18dcf5ed64fbee14c48928dfa9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerAuthoring
-  database: {fileID: 11400000, guid: db991d48136313d42a8ee3dcd1a2b08d, type: 2}
---- !u!114 &175337119
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 175337116}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6a325de718888c04ab85d69209ec611b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HealthAuthoring
-  Health: 100
 --- !u!1 &505642984
 GameObject:
   m_ObjectHideFlags: 0
@@ -570,62 +511,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &957671397
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 957671399}
-  - component: {fileID: 957671398}
-  m_Layer: 0
-  m_Name: DebugDraw
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &957671398
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 957671397}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 43ef23ffffb5af04faa4ea72efc39581, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DebugDraw
-  DebugSpatialDatabase: 0
-  SpatialDatabaseBoundsColor: {r: 0.19136089, g: 1, b: 0, a: 1}
-  SpatialDatabaseCellsColor: {r: 0, g: 1, b: 1, a: 1}
-  SpatialDatabaseOccupiedCellsColor: {r: 0.8584906, g: 0.116876386, b: 0, a: 0.49019608}
-  DebugSpatialDatabaseIndex: 0
-  DebugSpatialDatabaseCells: 0
-  DebugTowerRange: 1
-  TowerRangeColor: {r: 0, g: 1, b: 0, a: 1}
-  tower: {fileID: 0}
-  DebugPathPoints: 1
-  PathPointsColor: {r: 1, g: 0.82480705, b: 0, a: 1}
-  PathManager: {fileID: 1694637574}
---- !u!4 &957671399
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 957671397}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1092780931
 GameObject:
   m_ObjectHideFlags: 0
@@ -956,6 +841,10 @@ PrefabInstance:
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 7872707591355129331, guid: 4a907a1df4fcad44298a71e44cb7d1bf, type: 3}
+      propertyPath: PlayerPrefab
+      value: 
+      objectReference: {fileID: 4534444484116478492, guid: 5d7adda8831388a4ba934aa3bfce6408, type: 3}
+    - target: {fileID: 7872707591355129331, guid: 4a907a1df4fcad44298a71e44cb7d1bf, type: 3}
       propertyPath: TowerSpawnPoint
       value: 
       objectReference: {fileID: 931298992}
@@ -1008,10 +897,8 @@ PrefabInstance:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 957671399}
   - {fileID: 716312508}
   - {fileID: 1694637573}
-  - {fileID: 175337117}
   - {fileID: 437657680740985182}
   - {fileID: 2273645487012666930}
   - {fileID: 931298992}

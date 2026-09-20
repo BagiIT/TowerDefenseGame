@@ -7,6 +7,7 @@ using Random = UnityEngine.Random;
 
 
 [UpdateInGroup(typeof(BeginSimulationMainThreadGroup))]
+[WorldSystemFilter(WorldSystemFilterFlags.ServerSimulation)]
 partial struct InitializeGameSystem : ISystem
 {
     //public uint _noneDeterministicSeed;
@@ -36,6 +37,7 @@ partial struct InitializeGameSystem : ISystem
             if(gameIsSimulating.CalculateEntityCount() > 0)
                 return;
 
+            
             state.EntityManager.AddComponentData(state.EntityManager.CreateEntity(), new GameIsSimulating());
 
             //spawn towers

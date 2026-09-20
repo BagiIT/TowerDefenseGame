@@ -12,6 +12,7 @@ using Unity.VisualScripting;
 
 [BurstCompile]
 [UpdateInGroup(typeof(BuildSpatialDatabaseGroup))]
+[WorldSystemFilter(WorldSystemFilterFlags.ServerSimulation)]
 partial struct BuildSpatialDatabaseSystem : ISystem
 {
     private EntityQuery _spatialDatabaseQuery;

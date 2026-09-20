@@ -1,0 +1,43 @@
+﻿
+
+using System;
+using System.Runtime.CompilerServices;
+using Unity.Properties;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+public class GameSettings : INotifyBindablePropertyChanged
+{
+    public static GameSettings Instance { get; private set; } = null!;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void RuntimeInitializeOnLoad() => Instance = new GameSettings();
+    
+    const string k_PlayerNameKey = "PlayerName";
+
+    GameSettings()
+    {
+        m_PlayerName = PlayerPrefs.GetString(k_PlayerNameKey, Environment.UserName);
+    }
+    public event EventHandler<BindablePropertyChangedEventArgs> propertyChanged;
+    
+    void Notify([CallerMemberName]string property = "") => propertyChanged?.Invoke(this, new BindablePropertyChangedEventArgs(property));
+    
+    private string m_PlayerName;
+    [CreateProperty]
+    public string PlayerName
+    {
+        get => m_PlayerName;
+        set
+        {
+            if (m_PlayerName == value)
+            {
+                return;
+            }
+            m_PlayerName = value;
+            PlayerPrefs.SetString(k_PlayerNameKey, value);
+        }
+        
+    }
+    
+}

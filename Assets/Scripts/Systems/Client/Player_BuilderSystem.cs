@@ -6,6 +6,7 @@ using Unity.Transforms;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
+[WorldSystemFilter(WorldSystemFilterFlags.ClientSimulation)]
 partial struct Player_BuilderSystem : ISystem
 {
     private Entity hologram;

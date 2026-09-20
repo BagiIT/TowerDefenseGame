@@ -1,6 +1,7 @@
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
+using Unity.NetCode;
 using Unity.Transforms;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -27,14 +28,30 @@ public class SpatialDatabaseDebug : MonoBehaviour
 
     private void OnDrawGizmos()
     {
-        EntityManager entityManager =
-            World.DefaultGameObjectInjectionWorld.EntityManager;
+        var world = ServerWorld;
+        if (world == null || !world.IsCreated)
+            return;
+        EntityManager entityManager = world.EntityManager;
 
         entityManager.CompleteAllTrackedJobs();
 
         HandleDebugSpatialDatabase(entityManager);
         HandleDebugTower(entityManager);
         HandlePathPoints();
+    }
+    
+    private World ServerWorld
+    {
+        get
+        {
+            foreach (var world in World.All)
+            {
+                if (world.IsServer())
+                    return world;
+            }
+
+            return null;
+        }
     }
 
     private void HandlePathPoints()

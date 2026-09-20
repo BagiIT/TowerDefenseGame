@@ -6,6 +6,8 @@ using UnityEngine;
 
 [UpdateAfter(typeof(Player_BuilderSystem))]
 [UpdateBefore(typeof(TransformSystemGroup))]
+[WorldSystemFilter(WorldSystemFilterFlags.ClientSimulation)]
+
 partial struct MouseSyncSystem : ISystem
 {
     [BurstCompile]

@@ -9,6 +9,7 @@ using Unity.Transforms;
 using Unity.VisualScripting;
 using UnityEngine;
 
+[WorldSystemFilter(WorldSystemFilterFlags.ServerSimulation)]
 [BurstCompile(FloatPrecision.High, FloatMode.Deterministic)]
 [UpdateAfter(typeof(BuildSpatialDatabaseGroup))]
 [UpdateBefore(typeof(TransformSystemGroup))]

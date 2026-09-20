@@ -4,6 +4,7 @@ using Unity.Entities;
 [BurstCompile]
 [UpdateInGroup(typeof(SimulationSystemGroup),OrderFirst = true)]
 [UpdateBefore(typeof(EndSimulationEntityCommandBufferSystem))]
+[WorldSystemFilter(WorldSystemFilterFlags.ServerSimulation)]
 public partial struct FinishInitializeSystem : ISystem
 {
     public void OnCreate(ref SystemState state)

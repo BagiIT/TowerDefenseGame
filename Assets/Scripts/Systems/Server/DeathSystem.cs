@@ -10,6 +10,7 @@ using UnityEngine;
 [UpdateBefore(typeof(FinishInitializeSystem))]
 [UpdateAfter(typeof(LateSimulationSystemGroup))]
 [UpdateBefore(typeof(EndSimulationEntityCommandBufferSystem))]
+[WorldSystemFilter(WorldSystemFilterFlags.ServerSimulation)]
 partial struct DeathSystem : ISystem
 {
     private float _chunkScore;
@@ -30,11 +31,11 @@ partial struct DeathSystem : ISystem
     public void OnUpdate(ref SystemState state)
     {
         VFXExplosionSingleton vfxExplosionSingleton = SystemAPI.GetSingletonRW<VFXExplosionSingleton>().ValueRW;
-        Entity playerEntity = _playerQ.GetSingletonEntity();
+        //Entity playerEntity = _playerQ.GetSingletonEntity();
         
         UnitDeathJob unitDeathJob = new UnitDeathJob
         {
-            PlayerEntity =  playerEntity,
+            //PlayerEntity =  playerEntity,
             ExplosionsManager = vfxExplosionSingleton.Manager,
             CurrencyLookup = SystemAPI.GetComponentLookup<PlayerCurrency>(false),
             ECB = SystemAPI.GetSingleton<BeginSimulationEntityCommandBufferSystem.Singleton>().CreateCommandBuffer(state.WorldUnmanaged)
@@ -52,7 +53,7 @@ partial struct DeathSystem : ISystem
     [BurstCompile(FloatPrecision.High,FloatMode.Deterministic)]
     public partial struct UnitDeathJob : IJobEntity
     {
-        public Entity PlayerEntity;
+        //public Entity PlayerEntity;
         public ComponentLookup<PlayerCurrency> CurrencyLookup;
 
         public VFXManager<VFXExplosionRequest> ExplosionsManager;
@@ -69,9 +70,9 @@ partial struct DeathSystem : ISystem
                         Scale = 1f
                     }); 
                 }
-                PlayerCurrency currency = CurrencyLookup[PlayerEntity];
-                currency.Value += unit.UnitData.Value.KillScore;
-                CurrencyLookup[PlayerEntity] = currency;
+                //PlayerCurrency currency = CurrencyLookup[PlayerEntity];
+                //currency.Value += unit.UnitData.Value.KillScore;
+                //CurrencyLookup[PlayerEntity] = currency;
                 
                 //vfx
 

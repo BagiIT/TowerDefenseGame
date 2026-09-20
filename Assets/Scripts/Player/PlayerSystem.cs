@@ -8,6 +8,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
+[WorldSystemFilter(WorldSystemFilterFlags.ClientSimulation)]
 partial class PlayerSystem : SystemBase
 {
     private Entity _lastHitEntity;

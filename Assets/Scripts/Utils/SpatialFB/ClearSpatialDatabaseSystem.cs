@@ -7,6 +7,7 @@ using UnityEngine.Tilemaps;
 
 [BurstCompile]
 [UpdateInGroup(typeof(BuildSpatialDatabaseGroup), OrderFirst = true)]
+[WorldSystemFilter(WorldSystemFilterFlags.ServerSimulation)]
 public unsafe partial struct ClearSpatialDatabaseSystem : ISystem
 {
 
