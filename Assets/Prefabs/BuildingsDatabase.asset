@@ -19,3 +19,6 @@ MonoBehaviour:
   - Definition: {fileID: 11400000, guid: ee047564b70d0e746a05d3b17b386628, type: 2}
     Prefab: {fileID: 6520537996607066115, guid: 5d4771f453bcaee45b46783793644346, type: 3}
     IsUnlocked: 1
+  - Definition: {fileID: 11400000, guid: 09954a3d203ed484488ee1e546036d35, type: 2}
+    Prefab: {fileID: 6520537996607066115, guid: 086ee835f9a09d948828bef555e76b25, type: 3}
+    IsUnlocked: 1

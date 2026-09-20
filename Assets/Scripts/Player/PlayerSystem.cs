@@ -48,9 +48,7 @@ partial class PlayerSystem : SystemBase
         
         
         //other game stuff
-        Application.targetFrameRate = 60;
-        Cursor.lockState = CursorLockMode.Confined;
-        Cursor.visible = true;
+        Application.targetFrameRate = 72;
 
         Events.OnButtonClick += OnUiButtonClick;
 

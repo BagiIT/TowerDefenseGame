@@ -40,7 +40,7 @@ class PlayerAuthoringBaker : Baker<PlayerAuthoring>
         
         AddComponent(e, new PlayerCurrency
         {
-            Value = 0f
+            Value = 10f
         });
         AddComponent(e, new PlayerAction
         {

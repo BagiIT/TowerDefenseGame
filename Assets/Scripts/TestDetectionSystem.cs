@@ -1,3 +1,4 @@
+using System.Linq;
 using Unity.Burst;
 using Unity.Burst.Intrinsics;
 using Unity.Collections;
@@ -5,6 +6,7 @@ using Unity.Collections.LowLevel.Unsafe;
 using Unity.Entities;
 using Unity.Mathematics;
 using Unity.Transforms;
+using Unity.VisualScripting;
 using UnityEngine;
 
 [BurstCompile(FloatPrecision.High, FloatMode.Deterministic)]
@@ -77,10 +79,20 @@ partial struct TestDetectionSystem : ISystem
             // Attack cooldown always counts down.
             targetDetection.DetectionTimer = math.max(0f, targetDetection.DetectionTimer-DeltaTime);
             attackCooldown.AttackTimer = math.max(0f,attackCooldown.AttackTimer - DeltaTime);
-
+            if (targetDetection.SelectionType == UnitSelectionType.AllInRange)
+            {
+                targetDetection.CurrentTarget = Entity.Null;
+                if (attackCooldown.AttackTimer <= 0f)
+                {
+                    attack.ValueRW = true;
+                    attackCooldown.AttackTimer = data.AttackDelay;
+                }
+                return;
+            }
             if (targetDetection.DetectionTimer <= 0f)
             {
-                UnitQueryCollector collector = new UnitQueryCollector(entity, transform.Position, type.Type, data.DetectionRange);
+                UnitQueryCollector collector = new UnitQueryCollector(entity, transform.Position, type.Type,
+                    data.DetectionRange, (byte)targetDetection.SelectionType);
 
                 SpatialDatabase.QueryAABBCellProximityOrder(
                     in CachedSpatialDatabase._SpatialDatabase,

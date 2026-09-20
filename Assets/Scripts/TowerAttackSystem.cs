@@ -59,7 +59,7 @@ partial struct TowerAttackSystem : ISystem
             in LocalTransform spawnPoint, 
             in Tower tower,
             in TargetDetection detection,
-            in ProjectileAttack pattack,
+            in DirectAttack pattack,
             EnabledRefRW<ExecuteAttack> executeAttack)
         {
             if (!LocalToWorldLookup.TryGetComponent(detection.CurrentTarget, out LocalTransform targetTransform))

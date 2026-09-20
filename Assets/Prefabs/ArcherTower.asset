@@ -24,6 +24,7 @@ MonoBehaviour:
       AttackDamage: 1
       DotProdThresholdForTargetInSight: 0.5
       DetectionInterval: 1
+      SelectionType: 1
       ProjectilesPerShoot: 1
       ResourcesCost: 50
       BuildTime: 1

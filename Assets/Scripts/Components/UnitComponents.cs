@@ -1,5 +1,17 @@
+using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
+
+public enum UnitSelectionType : byte
+{
+    None = 0,
+    Closest = 1,
+    Furthest = 2,
+    FirstInRange =3,
+    LowestHealth = 4,
+    AllInRange = 5,
+}
+
 
 public struct Unit : IComponentData
 {
@@ -17,7 +29,7 @@ public struct Unit : IComponentData
 public struct TargetDetection : IComponentData
 {
     public Entity CurrentTarget;
-    public byte UnitSelectionType; //0 - closest, 1- furtherst, 2- first in range, 3 - lowest health... 
+    public UnitSelectionType SelectionType; //0 - closest, 1- furtherst, 2- first in range, 3 - lowest health... 
     
     public float DetectionTimer;
 }
@@ -32,12 +44,22 @@ public struct Tower : IComponentData
     public BlobAssetReference<TowerData> TowerData;
 }
 
+public struct DirectAttack : IComponentData
+{
+    public float DamageMultiplier;
+}
 public struct ProjectileAttack : IComponentData
 {
     public Entity ProjectilePrefab;
     public float ProjectilesPerShotMultiplier;
     public float ProjectileSpeedMultiplier;
     public float DamageMultiplier;
+}
+
+public struct AOE_Attack : IComponentData
+{
+    public float DamageMultiplier;
+    public float Radius;
 }
 
 public struct Attacker : IComponentData
