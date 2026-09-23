@@ -2,12 +2,17 @@
 using Unity.Entities;
 using Unity.Mathematics;
 
-public struct GameIsSimulating : IComponentData
+
+[Unity.Netcode.GhostComponent]
+[Unity.Netcode.GhostEnabledBit]
+public struct GameIsSimulating : IComponentData, IEnableableComponent
 {
     
 }
 public struct Config :IComponentData
 {
+    public Entity GameStatePrefab;
+    
     public Entity SpatialDatabasePrefab;
     public bool BuildSpatialDatabaseParallel;
     public float3 SimulationBoundsPadding;

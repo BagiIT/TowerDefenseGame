@@ -1,6 +1,9 @@
+using System.Resources;
 using Unity.Burst;
+using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
+
 using Unity.Rendering;
 using Unity.Transforms;
 using UnityEngine;
@@ -15,8 +18,7 @@ partial struct Player_BuilderSystem : ISystem
     public void OnCreate(ref SystemState state)
     {
         state.RequireForUpdate<PlayerCurrency>();
-
-
+        
         hologram =  Entity.Null;
         state.RequireForUpdate<GameIsSimulating>();
         state.RequireForUpdate<PlayerInpuData>();
@@ -28,112 +30,121 @@ partial struct Player_BuilderSystem : ISystem
 
     public void OnUpdate(ref SystemState state)
     {
-        Config config = SystemAPI.GetSingleton<Config>();
-        PlayerAction action = SystemAPI.GetSingleton<PlayerAction>();
-        PlayerMouseData mouseData = SystemAPI.GetSingleton<PlayerMouseData>();
-        PlayerInpuData playerInput = SystemAPI.GetSingleton<PlayerInpuData>();
-        Entity _player = SystemAPI.GetSingletonEntity<PlayerTag>();
-        PlayerCurrency playerCurrency = SystemAPI.GetSingleton<PlayerCurrency>();
-        if (action.Action == (byte)PlayerActionList.None)
+        var ecb = new EntityCommandBuffer(Allocator.Temp);
+        foreach (var (tag,action, mouseData, playerInput, playerCurrency, entity) in SystemAPI
+                     .Query<PlayerTag, RefRW<PlayerAction>, RefRW<PlayerMouseData>, RefRW<PlayerInpuData>,
+                         RefRW<PlayerCurrency>>().WithAll<Unity.Netcode.GhostOwnerIsLocal>().WithEntityAccess())
         {
-            if (action.ActiveHologram != Entity.Null)
-            {
-                //mby clean up if needed
-                CleanUp(state.EntityManager, action, _player);
-            }
-            
-            return;
-        }
+            Config config = SystemAPI.GetSingleton<Config>();
 
-        if (action.Action == (byte)PlayerActionList.Build)
-        {
-            if (action.ActiveHologram == Entity.Null)
-            {
-                //nothing there make it exists
-                float3 targetPosition = new float3((mouseData.TileCoord.x + 0.5f) * config.GridCellSize, mouseData.MousePosition.y,
-                    (mouseData.TileCoord.y + 0.5f) * config.GridCellSize);
-                MakeHologram(state.EntityManager, action,_player,targetPosition);
-            }
-            //somehing there
-            if (Id != action.SelectedBuildingIndex)
-            {
-                //diffrent request no mode chainge.
-                CleanUp(state.EntityManager, action, _player);
-                float3 targetPosition = new float3((mouseData.TileCoord.x + 0.5f) * config.GridCellSize, mouseData.MousePosition.y,
-                    (mouseData.TileCoord.y + 0.5f) * config.GridCellSize);
-                MakeHologram(state.EntityManager, action,_player,targetPosition);
-            }
 
-            if (!mouseData.IsValid)
+            /*PlayerAction action = SystemAPI.GetSingleton<PlayerAction>();
+            PlayerMouseData mouseData = SystemAPI.GetSingleton<PlayerMouseData>();
+            PlayerInpuData playerInput = SystemAPI.GetSingleton<PlayerInpuData>();
+            Entity _player = SystemAPI.GetSingletonEntity<PlayerTag>();
+            PlayerCurrency playerCurrency = SystemAPI.GetSingleton<PlayerCurrency>();*/
+            if (action.ValueRO.Action == (byte)PlayerActionList.None)
             {
-                //Hide
-                HideHologram(state.EntityManager,hologram);
-            }
-            else
-            {
-                //sHOW
-                ShowHologram(state.EntityManager,hologram);
-            }
-            if (playerInput.LeftMouseButtonPressed)
-            {
-                if(!SystemAPI.TryGetComponent(hologram, out Tower tower))
-                    return;
-                
-                TowerData data = tower.TowerData.Value;
-                if((playerCurrency.Value - data.ResourcesCost) < 0)
-                    return;
-                
-                playerCurrency.Value -= data.ResourcesCost;
-                SystemAPI.SetComponent(_player, playerCurrency);
-                action.ActiveHologram = Entity.Null;
-                state.EntityManager.SetComponentData(_player,action);
-                state.EntityManager.RemoveComponent<Hologram>(hologram);
-                hologram = Entity.Null;
-                
-            }
-        }
-
-        if (action.Action == (byte)PlayerActionList.Remove)
-        {
-            if(action.ActiveHologram != Entity.Null)
-                CleanUp(state.EntityManager, action, _player);
-                
-            if (mouseData.IsValid && mouseData.HoverEntity != Entity.Null)
-            {
-                if (playerInput.LeftMouseButtonPressed)
+                if (action.ValueRO.ActiveHologram != Entity.Null)
                 {
-                    if(!SystemAPI.TryGetComponent(mouseData.HoverEntity, out Health health))
-                        return;
-                    health.CurrentHealth = 0;
-                    SystemAPI.SetComponent(mouseData.HoverEntity, health);
+                    //mby clean up if needed
+                    CleanUp(ecb, action);
                 }
+
+                return;
+            }
+
+            if (action.ValueRO.Action == (byte)PlayerActionList.Build)
+            {
+                if (action.ValueRO.ActiveHologram == Entity.Null)
+                {
+                    //nothing there make it exists
+                    float3 targetPosition = new float3((mouseData.ValueRO.TileCoord.x + 0.5f) * config.GridCellSize,
+                        mouseData.ValueRO.MousePosition.y,
+                        (mouseData.ValueRO.TileCoord.y + 0.5f) * config.GridCellSize);
+                    MakeHologram(ref state, ecb, action, entity, targetPosition);
+                }
+
+                //somehing there
+                if (Id != action.ValueRO.SelectedBuildingIndex)
+                {
+                    //diffrent request no mode chainge.
+                    CleanUp(ecb, action);
+                    float3 targetPosition = new float3((mouseData.ValueRO.TileCoord.x + 0.5f) * config.GridCellSize,
+                        mouseData.ValueRO.MousePosition.y,
+                        (mouseData.ValueRO.TileCoord.y + 0.5f) * config.GridCellSize);
+                    MakeHologram(ref state,ecb, action, entity, targetPosition);
+                }
+
+                if (!mouseData.ValueRO.IsValid)
+                {
+                    //Hide
+                    HideHologram(state.EntityManager, hologram);
+                }
+                else
+                {
+                    //sHOW
+                    ShowHologram(state.EntityManager, hologram);
+                }
+
+                /*
+                if (playerInput.ValueRO.LeftMouseButtonPressed)
+                {
+                    if (!SystemAPI.TryGetComponent(hologram, out Tower tower))
+                        return;
+
+                    TowerData data = tower.TowerData.Value;
+                    if ((playerCurrency.ValueRO.Value - data.ResourcesCost) < 0)
+                        return;
+
+                    playerCurrency.ValueRW.Value -= data.ResourcesCost;
+                    action.ValueRW.ActiveHologram = Entity.Null;
+                    ecb.RemoveComponent<Hologram>(hologram);
+                    hologram = Entity.Null;
+
+                }*/
+            }
+
+            if (action.ValueRO.Action == (byte)PlayerActionList.Remove)
+            {
+                if (action.ValueRO.ActiveHologram != Entity.Null)
+                    CleanUp(ecb, action);
+/*
+                if (mouseData.ValueRO.IsValid && mouseData.ValueRO.HoverEntity != Entity.Null)
+                {
+                    if (playerInput.ValueRO.LeftMouseButtonPressed)
+                    {
+                        if (!SystemAPI.TryGetComponent(mouseData.ValueRO.HoverEntity, out Health health))
+                            return;
+                        health.CurrentHealth = 0;
+                        SystemAPI.SetComponent(mouseData.ValueRO.HoverEntity, health);
+                    }
+                }*/
             }
         }
+        ecb.Playback(state.EntityManager);
     }
 
 
-    private void CleanUp(EntityManager entityManager, PlayerAction playerAction, Entity player)
+    private void CleanUp(EntityCommandBuffer ecb, RefRW<PlayerAction> playerAction)
     {
-        playerAction.ActiveHologram = Entity.Null;
-        entityManager.SetComponentData(player,playerAction);
-        entityManager.DestroyEntity(hologram);
-        hologram = Entity.Null;
+        playerAction.ValueRW.ActiveHologram = Entity.Null;
+        ecb.DestroyEntity(hologram);
     }
 
-    private void MakeHologram(EntityManager entityManager, PlayerAction action, Entity player,float3 initPosition)
+    private void MakeHologram(ref SystemState state,EntityCommandBuffer ecb, RefRW<PlayerAction> action, Entity player,float3 initPosition)
     {
-        var catalog = entityManager.GetBuffer<PlayerBuildCatalogEntry>(player);
+        var catalog = state.EntityManager.GetBuffer<PlayerBuildCatalogEntry>(player);
                 
-        hologram = entityManager.Instantiate(catalog.ElementAt(action.SelectedBuildingIndex).Prefab);
-        Id = action.SelectedBuildingIndex;
-        action.ActiveHologram = hologram;
-        entityManager.SetComponentData(player, action);
+        hologram = state.EntityManager.Instantiate(catalog.ElementAt(action.ValueRO.SelectedBuildingIndex).PrefabHologram);
+        Id = action.ValueRO.SelectedBuildingIndex;
+        action.ValueRW.ActiveHologram = hologram;
 
-        LocalTransform transform = entityManager.GetComponentData<LocalTransform>(hologram);
+        LocalTransform transform = state.EntityManager.GetComponentData<LocalTransform>(hologram);
         transform.Position = initPosition;
-        entityManager.SetComponentData(hologram,transform);
+        ecb.SetComponent(hologram,transform);
         
-        entityManager.AddComponentData(hologram, new Hologram());
+        ecb.AddComponent(hologram, new Hologram());
     }
 
     private void HideHologram(EntityManager entityManager, Entity hologram)

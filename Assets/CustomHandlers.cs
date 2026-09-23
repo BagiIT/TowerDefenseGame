@@ -2,7 +2,7 @@ using System;
 using System.Diagnostics;
 using System.Threading.Tasks;
 using Unity.Entities;
-using Unity.NetCode;
+using Unity.Netcode;
 using Unity.Networking.Transport.Relay;
 using Unity.Services.Multiplayer;
 using UnityEngine;
@@ -18,7 +18,7 @@ namespace Samples.HelloNetcode
     /// checking for network disconnects doesn't verify the world still exists after waiting
     /// for a delay and re-checking (will result in crash if world was destroyed while waiting).
     /// </summary>
-    class CustomDriverConstructor : INetworkStreamDriverConstructor
+    class CustomDriverConstructor : Unity.Netcode.INetworkStreamDriverConstructor
     {
         public NetworkConfiguration Configuration;
         public const int InvalidDriverId = 0;
@@ -31,20 +31,20 @@ namespace Samples.HelloNetcode
         public int ServerUdpDriverId { get; private set; } = InvalidDriverId;
         public int ServerWebSocketDriverId { get; private set; } = InvalidDriverId;
 
-        public void CreateClientDriver(World world, ref NetworkDriverStore driverStore, NetDebug netDebug)
+        public void CreateClientDriver(NetcodeWorld world, ref Unity.Netcode.NetworkDriverStore driverStore, Unity.Netcode.NetDebug netDebug)
         {
-            var ipcSettings = DefaultDriverBuilder.GetNetworkSettings();
+            var ipcSettings = Unity.Netcode.DefaultDriverBuilder.GetNetworkSettings();
 
             var driverId = 1;
 
             if (Configuration.Role == NetworkRole.Host || Configuration.Role == NetworkRole.Server)
             {
-                DefaultDriverBuilder.RegisterClientIpcDriver(world, ref driverStore, netDebug, ipcSettings);
+                Unity.Netcode.DefaultDriverBuilder.RegisterClientIpcDriver(world, ref driverStore, netDebug, ipcSettings);
                 ClientIpcDriverId = driverId;
             }
             else if (Configuration.Role == NetworkRole.Client)
             {
-                var udpSettings = DefaultDriverBuilder.GetNetworkSettings();
+                var udpSettings = Unity.Netcode.DefaultDriverBuilder.GetNetworkSettings();
 
                 if (Configuration.Type == NetworkType.Relay)
                 {
@@ -53,7 +53,7 @@ namespace Samples.HelloNetcode
                 }
 
 #if !UNITY_WEBGL
-                DefaultDriverBuilder.RegisterClientUdpDriver(world, ref driverStore, netDebug, udpSettings);
+                Unity.Netcode.DefaultDriverBuilder.RegisterClientUdpDriver(world, ref driverStore, netDebug, udpSettings);
 #else
                 DefaultDriverBuilder.RegisterClientWebSocketDriver(world, ref driverStore, netDebug, udpSettings);
 #endif
@@ -61,20 +61,20 @@ namespace Samples.HelloNetcode
             }
         }
 
-        public void CreateServerDriver(World world, ref NetworkDriverStore driverStore, NetDebug netDebug)
+        public void CreateServerDriver(NetcodeWorld world, ref Unity.Netcode.NetworkDriverStore driverStore, Unity.Netcode.NetDebug netDebug)
         {
-            var ipcSettings = DefaultDriverBuilder.GetNetworkSettings();
+            var ipcSettings = Unity.Netcode.DefaultDriverBuilder.GetNetworkSettings();
 
             var driverId = 1;
 
             if (Configuration.Role == NetworkRole.Host)
             {
-                DefaultDriverBuilder.RegisterServerIpcDriver(world, ref driverStore, netDebug, ipcSettings);
+                Unity.Netcode.DefaultDriverBuilder.RegisterServerIpcDriver(world, ref driverStore, netDebug, ipcSettings);
                 ServerIpcDriverId = driverId;
                 driverId++;
             }
 
-            var udpSettings = DefaultDriverBuilder.GetNetworkSettings();
+            var udpSettings = Unity.Netcode.DefaultDriverBuilder.GetNetworkSettings();
 
             if (Configuration.Type == NetworkType.Relay)
             {
@@ -83,7 +83,7 @@ namespace Samples.HelloNetcode
             }
 
 #if !UNITY_WEBGL
-            DefaultDriverBuilder.RegisterServerUdpDriver(world, ref driverStore, netDebug, udpSettings);
+            Unity.Netcode.DefaultDriverBuilder.RegisterServerUdpDriver(world, ref driverStore, netDebug, udpSettings);
 #else
             DefaultDriverBuilder.RegisterServerWebSocketDriver(world, ref driverStore, netDebug, udpSettings);
 #endif
@@ -96,14 +96,14 @@ namespace Samples.HelloNetcode
         const int ConnectionTimeoutSeconds = 10;
 
         NetworkConfiguration m_Configuration;
-        World m_ClientWorld;
-        World m_ServerWorld;
+        NetcodeWorld m_ClientWorld;
+        NetcodeWorld m_ServerWorld;
 
-        NetworkStreamDriver m_ClientDriver;
-        NetworkStreamDriver m_ServerDriver;
+        Unity.Netcode.NetworkStreamDriver m_ClientDriver;
+        Unity.Netcode.NetworkStreamDriver m_ServerDriver;
         Entity m_ConnectionEntity;
 
-        INetworkStreamDriverConstructor m_OldDriverConstructor;
+        Unity.Netcode.INetworkStreamDriverConstructor m_OldDriverConstructor;
         readonly CustomDriverConstructor m_DriverConstructor = new CustomDriverConstructor();
 
         public async Task StartAsync(NetworkConfiguration configuration)
@@ -133,56 +133,56 @@ namespace Samples.HelloNetcode
         {
             CleanupServer();
             await CleanupClientAsync();
-            NetworkStreamReceiveSystem.DriverConstructor = m_OldDriverConstructor;
+            Unity.Netcode.NetworkStreamReceiveSystem.DriverConstructor = m_OldDriverConstructor;
         }
 
         void SetupWorlds()
         {
-            m_ClientWorld = ClientServerBootstrap.ClientWorld;
-            m_ServerWorld = ClientServerBootstrap.ServerWorld;
+            m_ClientWorld = Unity.Netcode.ClientServerBootstrap.ClientWorld;
+            m_ServerWorld = Unity.Netcode.ClientServerBootstrap.ServerWorld;
 
             if ((m_Configuration.Role is NetworkRole.Client or NetworkRole.Host) && m_ClientWorld == null)
             {
-                m_ClientWorld = ClientServerBootstrap.CreateClientWorld("ClientWorld");
+                m_ClientWorld = Unity.Netcode.ClientServerBootstrap.CreateClientWorld("ClientWorld");
             }
 
             if ((m_Configuration.Role is NetworkRole.Host or NetworkRole.Server) && m_ServerWorld == null)
             {
-                m_ServerWorld = ClientServerBootstrap.CreateServerWorld("ServerWorld");
+                m_ServerWorld = Unity.Netcode.ClientServerBootstrap.CreateServerWorld("ServerWorld");
             }
         }
 
         void SetupDriverConstructor()
         {
             m_DriverConstructor.Configuration = m_Configuration;
-            m_OldDriverConstructor = NetworkStreamReceiveSystem.DriverConstructor;
-            NetworkStreamReceiveSystem.DriverConstructor = m_DriverConstructor;
+            m_OldDriverConstructor = Unity.Netcode.NetworkStreamReceiveSystem.DriverConstructor;
+            Unity.Netcode.NetworkStreamReceiveSystem.DriverConstructor = m_DriverConstructor;
         }
 
         void SetupClientDriver()
         {
-            using var drvQuery = m_ClientWorld.EntityManager.CreateEntityQuery(ComponentType.ReadWrite<NetworkStreamDriver>());
-            m_ClientDriver = drvQuery.GetSingletonRW<NetworkStreamDriver>().ValueRW;
+            using var drvQuery = m_ClientWorld.EntityManager.CreateEntityQuery(ComponentType.ReadWrite<Unity.Netcode.NetworkStreamDriver>());
+            m_ClientDriver = drvQuery.GetSingletonRW<Unity.Netcode.NetworkStreamDriver>().ValueRW;
 
-            using (var debugQuery = m_ClientWorld.EntityManager.CreateEntityQuery(ComponentType.ReadWrite<NetDebug>()))
+            using (var debugQuery = m_ClientWorld.EntityManager.CreateEntityQuery(ComponentType.ReadWrite<Unity.Netcode.NetDebug>()))
             {
-                var netDebug = debugQuery.GetSingleton<NetDebug>();
-                var driverStore = new NetworkDriverStore();
-                NetworkStreamReceiveSystem.DriverConstructor.CreateClientDriver(m_ClientWorld, ref driverStore, netDebug);
+                var netDebug = debugQuery.GetSingleton<Unity.Netcode.NetDebug>();
+                var driverStore = new Unity.Netcode.NetworkDriverStore();
+                Unity.Netcode.NetworkStreamReceiveSystem.DriverConstructor.CreateClientDriver(m_ClientWorld, ref driverStore, netDebug);
                 m_ClientDriver.ResetDriverStore(m_ClientWorld.Unmanaged, ref driverStore);
             }
         }
 
         void SetupServerDriver()
         {
-            using var drvQuery = m_ServerWorld.EntityManager.CreateEntityQuery(ComponentType.ReadWrite<NetworkStreamDriver>());
-            m_ServerDriver = drvQuery.GetSingletonRW<NetworkStreamDriver>().ValueRW;
+            using var drvQuery = m_ServerWorld.EntityManager.CreateEntityQuery(ComponentType.ReadWrite<Unity.Netcode.NetworkStreamDriver>());
+            m_ServerDriver = drvQuery.GetSingletonRW<Unity.Netcode.NetworkStreamDriver>().ValueRW;
 
-            using (var debugQuery = m_ServerWorld.EntityManager.CreateEntityQuery(ComponentType.ReadWrite<NetDebug>()))
+            using (var debugQuery = m_ServerWorld.EntityManager.CreateEntityQuery(ComponentType.ReadWrite<Unity.Netcode.NetDebug>()))
             {
-                var netDebug = debugQuery.GetSingleton<NetDebug>();
-                var driverStore = new NetworkDriverStore();
-                NetworkStreamReceiveSystem.DriverConstructor.CreateServerDriver(m_ServerWorld, ref driverStore, netDebug);
+                var netDebug = debugQuery.GetSingleton<Unity.Netcode.NetDebug>();
+                var driverStore = new Unity.Netcode.NetworkDriverStore();
+                Unity.Netcode.NetworkStreamReceiveSystem.DriverConstructor.CreateServerDriver(m_ServerWorld, ref driverStore, netDebug);
                 m_ServerDriver.ResetDriverStore(m_ServerWorld.Unmanaged, ref driverStore);
             }
         }
@@ -271,10 +271,10 @@ namespace Samples.HelloNetcode
             var stopwatch = new Stopwatch();
             stopwatch.Start();
 
-            var connection = m_ClientWorld.EntityManager.GetComponentData<NetworkStreamConnection>(m_ConnectionEntity);
+            var connection = m_ClientWorld.EntityManager.GetComponentData<Unity.Netcode.NetworkStreamConnection>(m_ConnectionEntity);
 
-            while (connection.CurrentState != ConnectionState.State.Connected &&
-                   connection.CurrentState != ConnectionState.State.Disconnected)
+            while (connection.CurrentState != Unity.Netcode.ConnectionState.State.Connected &&
+                   connection.CurrentState != Unity.Netcode.ConnectionState.State.Disconnected)
             {
                 if (stopwatch.Elapsed.TotalSeconds >= ConnectionTimeoutSeconds)
                 {
@@ -289,7 +289,7 @@ namespace Samples.HelloNetcode
                     throw new Exception("Connect Entity no longer exists. Failed connection");
                 }
 
-                connection = m_ClientWorld.EntityManager.GetComponentData<NetworkStreamConnection>(m_ConnectionEntity);
+                connection = m_ClientWorld.EntityManager.GetComponentData<Unity.Netcode.NetworkStreamConnection>(m_ConnectionEntity);
             }
         }
 
@@ -299,10 +299,10 @@ namespace Samples.HelloNetcode
                 m_ClientWorld.IsCreated &&
                 m_ClientWorld.EntityManager.Exists(m_ConnectionEntity))
             {
-                m_ClientWorld.EntityManager.AddComponent<NetworkStreamRequestDisconnect>(m_ConnectionEntity);
+                m_ClientWorld.EntityManager.AddComponent<Unity.Netcode.NetworkStreamRequestDisconnect>(m_ConnectionEntity);
                 m_ConnectionEntity = default;
 
-                var connectionQuery = m_ClientWorld.EntityManager.CreateEntityQuery(ComponentType.ReadOnly<NetworkStreamConnection>());
+                var connectionQuery = m_ClientWorld.EntityManager.CreateEntityQuery(ComponentType.ReadOnly<Unity.Netcode.NetworkStreamConnection>());
                 while (!connectionQuery.IsEmpty)
                 {
                     await Task.Delay(100);

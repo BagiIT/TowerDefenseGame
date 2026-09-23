@@ -2,14 +2,14 @@
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
-using Unity.NetCode;
+
 using Unity.Transforms;
 using Random = UnityEngine.Random;
 
 [WorldSystemFilter(WorldSystemFilterFlags.ServerSimulation)]
 public partial struct ServerJoinLeaveSystem : ISystem
 {
-    private ComponentLookup<NetworkId> networkIdFromEntity;
+    private ComponentLookup<Unity.Netcode.NetworkId> networkIdFromEntity;
     
     [BurstCompile]
     public void OnCreate(ref SystemState state)
@@ -17,9 +17,9 @@ public partial struct ServerJoinLeaveSystem : ISystem
         state.RequireForUpdate<Spawner>();
         var builder = new EntityQueryBuilder(Allocator.Temp)
             .WithAll<ClientJoinRequestRpc>()
-            .WithAll<ReceiveRpcCommandRequest>();
+            .WithAll<Unity.Netcode.ReceiveRpcCommandRequest>();
         state.RequireForUpdate(state.GetEntityQuery(builder));
-        networkIdFromEntity = state.GetComponentLookup<NetworkId>(true);
+        networkIdFromEntity = state.GetComponentLookup<Unity.Netcode.NetworkId>(true);
     }
 
     [BurstCompile]
@@ -29,14 +29,14 @@ public partial struct ServerJoinLeaveSystem : ISystem
         var ecb = new EntityCommandBuffer(Allocator.Temp);
         networkIdFromEntity.Update(ref state);
 
-        foreach (var (request,reqSrc, reqEntity) in SystemAPI.Query<RefRO<ClientJoinRequestRpc>,RefRO<ReceiveRpcCommandRequest>>().WithEntityAccess())
+        foreach (var (request,reqSrc, reqEntity) in SystemAPI.Query<RefRO<ClientJoinRequestRpc>,RefRO<Unity.Netcode.ReceiveRpcCommandRequest>>().WithEntityAccess())
         {
-            ecb.AddComponent<NetworkStreamInGame>(reqSrc.ValueRO.SourceConnection); 
+            ecb.AddComponent<Unity.Netcode.NetworkStreamInGame>(reqSrc.ValueRO.SourceConnection); 
             var networkId = networkIdFromEntity[reqSrc.ValueRO.SourceConnection];
 
             var player = ecb.Instantiate(prefab);
             ecb.SetComponent(player, LocalTransform.FromPosition(new float3(Random.Range(-10,+10),0,0)));
-            ecb.SetComponent(player, new GhostOwner { NetworkId = networkId.Value });
+            ecb.SetComponent(player, new Unity.Netcode.GhostOwner { NetworkId = networkId.Value });
             //ecb.SetComponent(player, new PlayerName{ Name = request.ValueRO.PlayerName});
             ecb.AppendToBuffer(reqSrc.ValueRO.SourceConnection, new LinkedEntityGroup { Value = player });
             

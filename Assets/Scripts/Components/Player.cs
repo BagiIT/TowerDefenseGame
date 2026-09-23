@@ -1,5 +1,6 @@
 ﻿using Unity.Entities;
 using Unity.Mathematics;
+using Unity.Netcode;
 
 public struct PlayerTag : IComponentData{}
 
@@ -8,11 +9,11 @@ public struct PlayerHover : IComponentData
     public Entity HoverEntity;
 }
 
-public struct PlayerInpuData : IComponentData
+public struct PlayerInpuData : IInputComponentData
 {
-    public bool LeftMouseButtonPressed;
+    public InputEvent LeftMouseButtonPressed;
     public bool LeftMouseButtonHold;
-    public bool RightMouseButtonPressed;
+    public InputEvent RightMouseButtonPressed;
     public bool RightMouseButtonHold;
 }
 
@@ -32,6 +33,7 @@ public struct PlayerBuildCatalogEntry : IBufferElementData
 {
     public int BuildingId;
     public Entity Prefab;
+    public Entity PrefabHologram;
     public byte IsUnlocked;
 }
 

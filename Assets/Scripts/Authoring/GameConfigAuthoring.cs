@@ -5,6 +5,7 @@ using UnityEngine;
 class GameConfigAuthoring : MonoBehaviour
 {
     public GameObject SpatialDatabasePrefab;
+    public GameObject GameStatePrefab;
     
     [Header("General")] 
     public bool AutoInitializeGame = true;
@@ -32,6 +33,7 @@ class GameConfigAuthoringBaker : Baker<GameConfigAuthoring>
         AddComponent(entity, new Config
         {
             SpatialDatabasePrefab = GetEntity(authoring.SpatialDatabasePrefab,TransformUsageFlags.None),
+            GameStatePrefab =  GetEntity(authoring.GameStatePrefab,TransformUsageFlags.None),
             
             SimulationBoundsPadding = authoring.SimulationBoundsPadding,
             SpatialDatabaseSubdivisions = authoring.SpatialDatabaseSubdivisions,

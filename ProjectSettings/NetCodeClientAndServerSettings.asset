@@ -15,7 +15,7 @@ MonoBehaviour:
   FilterSettings:
     ExcludedBakingSystemAssemblies: []
   AdditionalScriptingDefines: []
-  GlobalNetCodeConfig: {fileID: 11400000, guid: 2cf4e36d5c9e62b43989c1e9ece004e9, type: 2}
+  GlobalNetcodeConfig: {fileID: 11400000, guid: 2cf4e36d5c9e62b43989c1e9ece004e9, type: 2}
   CurrentImportanceSuggestions:
   - MinValue: 1
     MaxValue: 4

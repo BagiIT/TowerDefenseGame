@@ -1,7 +1,7 @@
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
-using Unity.NetCode;
+
 using Unity.Transforms;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -46,7 +46,7 @@ public class SpatialDatabaseDebug : MonoBehaviour
         {
             foreach (var world in World.All)
             {
-                if (world.IsServer())
+                if (Unity.Netcode.ClientServerWorldExtensions.IsServer(world))
                     return world;
             }
 

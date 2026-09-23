@@ -771,10 +771,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: -7769859538572236113, guid: 6ab8170e0cbb3bf42a4b0c785781aa33, type: 3}
-      propertyPath: MouseLayerHover.m_Bits
-      value: 384
-      objectReference: {fileID: 0}
     - target: {fileID: 6794809822895395398, guid: 6ab8170e0cbb3bf42a4b0c785781aa33, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -836,14 +832,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Spawner
       objectReference: {fileID: 0}
-    - target: {fileID: 7872707591355129331, guid: 4a907a1df4fcad44298a71e44cb7d1bf, type: 3}
-      propertyPath: TowerNumber
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 7872707591355129331, guid: 4a907a1df4fcad44298a71e44cb7d1bf, type: 3}
-      propertyPath: PlayerPrefab
-      value: 
-      objectReference: {fileID: 4534444484116478492, guid: 5d7adda8831388a4ba934aa3bfce6408, type: 3}
     - target: {fileID: 7872707591355129331, guid: 4a907a1df4fcad44298a71e44cb7d1bf, type: 3}
       propertyPath: TowerSpawnPoint
       value: 

@@ -45,6 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameConfigAuthoring
   SpatialDatabasePrefab: {fileID: 3090895925618925367, guid: 511ff54fb0688ad4bb909bd546524a30, type: 3}
+  GameStatePrefab: {fileID: 4101932156093558480, guid: f4ebf256220623741928ce5ac834574e, type: 3}
   AutoInitializeGame: 1
   UseFixedSimulationDeltaTime: 1
   FixedDeltaTime: 0.0333333
@@ -58,4 +59,4 @@ MonoBehaviour:
   GridCellSize: 2
   MouseLayerHover:
     serializedVersion: 2
-    m_Bits: 128
+    m_Bits: 384

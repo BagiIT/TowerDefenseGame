@@ -1,6 +1,7 @@
 using Unity.Burst;
 using Unity.Entities;
 using Unity.Mathematics;
+
 using Unity.Transforms;
 using UnityEngine;
 
@@ -20,19 +21,24 @@ partial struct MouseSyncSystem : ISystem
     
     public void OnUpdate(ref SystemState state)
     {
-        Config config = SystemAPI.GetSingleton<Config>();
-        PlayerMouseData pData = SystemAPI.GetSingleton<PlayerMouseData>();
-        PlayerAction playerAction = SystemAPI.GetSingleton<PlayerAction>();
-        if(playerAction.ActiveHologram == Entity.Null || pData.IsValid == false)
-            return;
-        LocalTransform transform = state.EntityManager.GetComponentData<LocalTransform>(playerAction.ActiveHologram);
-        
-        float3 targetPosition = new float3((pData.TileCoord.x + 0.5f) * config.GridCellSize, pData.MousePosition.y,
-            (pData.TileCoord.y + 0.5f) * config.GridCellSize);
-        float t = math.saturate(SystemAPI.Time.DeltaTime * 30f);
-        transform.Position = math.lerp(transform.Position, targetPosition, t);
-        
-        state.EntityManager.SetComponentData(playerAction.ActiveHologram, transform);
+        foreach (var (playerTag, pData, playerAction) in SystemAPI
+                     .Query<PlayerTag, RefRO<PlayerMouseData>, RefRO<PlayerAction>>().WithAll<Unity.Netcode.GhostOwnerIsLocal>())
+        {
+            Config config = SystemAPI.GetSingleton<Config>();
+            if (playerAction.ValueRO.ActiveHologram == Entity.Null || pData.ValueRO.IsValid == false)
+                return;
+            LocalTransform transform =
+                state.EntityManager.GetComponentData<LocalTransform>(playerAction.ValueRO.ActiveHologram);
+
+            float3 targetPosition = new float3((pData.ValueRO.TileCoord.x + 0.5f) * config.GridCellSize, pData.ValueRO.MousePosition.y,
+                (pData.ValueRO.TileCoord.y + 0.5f) * config.GridCellSize);
+            float t = math.saturate(SystemAPI.Time.DeltaTime * 30f);
+            transform.Position = math.lerp(transform.Position, targetPosition, t);
+
+            
+            
+            state.EntityManager.SetComponentData(playerAction.ValueRO.ActiveHologram, transform);
+        }
     }
 
     [BurstCompile]

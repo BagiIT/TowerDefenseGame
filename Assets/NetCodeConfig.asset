@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: abd30ee0214cf6a45b2d76765a4615b1, type: 3}
   m_Name: NetCodeConfig
   m_EditorClassIdentifier: Unity.NetCode::Unity.NetCode.NetCodeConfig
-  IsGlobalConfig: 1
+  m_IsGlobalConfig: 1
   EnableClientServerBootstrap: 0
+  HostWorldModeSelection: 0
   ClientServerTickRate:
     SimulationTickRate: 60
     PredictedFixedStepSimulationTickRatio: 1
@@ -37,6 +38,7 @@ MonoBehaviour:
     NumAdditionalCommandsToSend: 2
     MaxPredictionStepBatchSizeRepeatedTick: 0
     MaxPredictionStepBatchSizeFirstTimeTick: 0
+    AlwaysRollbackAllPredictedGhosts: 0
     PredictionLoopUpdateMode: 0
     InterpolationDelayJitterScale: 1.25
     InterpolationDelayMaxDeltaTicksFraction: 0.1

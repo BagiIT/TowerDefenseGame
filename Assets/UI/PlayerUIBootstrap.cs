@@ -2,7 +2,9 @@ using System;
 using TMPro;
 using TMPro.EditorUtilities;
 using Unity.Entities;
+using Unity.NetCode;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 [RequireComponent(typeof(PanelRenderer))]

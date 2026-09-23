@@ -1,12 +1,12 @@
 using System;
 using Unity.Entities;
-using Unity.NetCode;
+
 using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 [UnityEngine.Scripting.Preserve]
-public partial class GameBootstrap : ClientServerBootstrap
+public partial class GameBootstrap : Unity.Netcode.ClientServerBootstrap
 {
     public override bool Initialize(string defaultWorldName)
     {
@@ -40,10 +40,15 @@ public partial class GameBootstrap : ClientServerBootstrap
 
             if (RequestedPlayType == PlayType.Client)
             {
+                //return false;
                 CreateClientWorld("ClientWorld");
             }else if (RequestedPlayType == PlayType.ClientAndServer)
             {
                 CreateDefaultClientServerWorlds();
+            }
+            else if (RequestedPlayType == PlayType.Server)
+            {
+                CreateServerWorld("ServerWorld");
             }
             // Create the appropriate worlds, which we can then load sub-scenes directly into:
             

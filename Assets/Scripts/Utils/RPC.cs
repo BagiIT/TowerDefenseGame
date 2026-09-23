@@ -1,8 +1,8 @@
 ﻿
 using Unity.Collections;
-using Unity.NetCode;
 
-public struct ClientJoinRequestRpc : IRpcCommand
+
+public struct ClientJoinRequestRpc : Unity.Netcode.IRpcCommand
 {
     public FixedString64Bytes PlayerName;
 }

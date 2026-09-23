@@ -1,6 +1,6 @@
 ﻿using Unity.Collections;
 using Unity.Entities;
-using Unity.NetCode;
+
 using UnityEngine;
 
 [WorldSystemFilter(WorldSystemFilterFlags.ClientSimulation | WorldSystemFilterFlags.ThinClientSimulation)]
@@ -9,18 +9,18 @@ public partial struct ClientRequestJoinSystem : ISystem
     public void OnCreate(ref SystemState state)
     {
         var builder = new EntityQueryBuilder(Allocator.Temp)
-            .WithAll<NetworkId>()
-            .WithNone<NetworkStreamInGame>();
+            .WithAll<Unity.Netcode.NetworkId>()
+            .WithNone<Unity.Netcode.NetworkStreamInGame>();
         state.RequireForUpdate(state.GetEntityQuery(builder));
     }
 
     public void OnUpdate(ref SystemState state)
     {
         var commandBuffer = new EntityCommandBuffer(Allocator.Temp);
-        foreach (var (id, entity) in SystemAPI.Query<RefRO<NetworkId>>().WithEntityAccess()
-                     .WithNone<NetworkStreamInGame>())
+        foreach (var (id, entity) in SystemAPI.Query<RefRO<Unity.Netcode.NetworkId>>().WithEntityAccess()
+                     .WithNone<Unity.Netcode.NetworkStreamInGame>())
         {
-            commandBuffer.AddComponent<NetworkStreamInGame>(entity);
+            commandBuffer.AddComponent<Unity.Netcode.NetworkStreamInGame>(entity);
             var req = commandBuffer.CreateEntity();
             var playerName = GameSettings.Instance.PlayerName;
             
@@ -30,7 +30,7 @@ public partial struct ClientRequestJoinSystem : ISystem
             Debug.Log($"PlayerUsernames that i client sent a rpc request {clientJoinRequestRpc.PlayerName} from {GameSettings.Instance.PlayerName}");
 #endif
             commandBuffer.AddComponent(req, clientJoinRequestRpc);
-            commandBuffer.AddComponent(req, new SendRpcCommandRequest { TargetConnection = entity });
+            commandBuffer.AddComponent(req, new Unity.Netcode.SendRpcCommandRequest { TargetConnection = entity });
         }
 
         commandBuffer.Playback(state.EntityManager);

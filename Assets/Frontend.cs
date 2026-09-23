@@ -4,10 +4,10 @@ using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
-using Unity.NetCode;
+
 using Unity.Entities;
 using Unity.Mathematics;
-using Unity.NetCode.HostMigration;
+using Unity.Netcode.HostMigration;
 using Unity.Networking.Transport;
 using Unity.Services.Authentication;
 using Unity.Services.Core;
@@ -95,7 +95,7 @@ namespace Samples.HelloNetcode
             SceneName = "Frontend";
             SamplePicker.value = LastSamplePickerDropdownValue;
             PopulateSampleDropdown(SamplePicker.value);
-            ClientServerButton.gameObject.SetActive(ClientServerBootstrap.RequestedPlayType == ClientServerBootstrap.PlayType.ClientAndServer);
+            ClientServerButton.gameObject.SetActive(Unity.Netcode.ClientServerBootstrap.RequestedPlayType == Unity.Netcode.ClientServerBootstrap.PlayType.ClientAndServer);
             OnStart();
         }
 
@@ -130,9 +130,9 @@ namespace Samples.HelloNetcode
 
         async Task StartClientServer()
         {
-            if (ClientServerBootstrap.RequestedPlayType != ClientServerBootstrap.PlayType.ClientAndServer)
+            if (Unity.Netcode.ClientServerBootstrap.RequestedPlayType != Unity.Netcode.ClientServerBootstrap.PlayType.ClientAndServer)
             {
-                Debug.LogError($"Creating client/server worlds is not allowed if playmode is set to {ClientServerBootstrap.RequestedPlayType}");
+                Debug.LogError($"Creating client/server worlds is not allowed if playmode is set to {Unity.Netcode.ClientServerBootstrap.RequestedPlayType}");
                 return;
             }
 
@@ -158,7 +158,7 @@ namespace Samples.HelloNetcode
                 //m_Session.SessionMigrated += OnSessionMigrated;
                 //m_Session.SessionHostChanged += OnHostChanged;
                 if (EnableHostMigration.isOn)
-                    ClientServerBootstrap.ServerWorld.EntityManager.CreateSingleton<EnableHostMigration>();
+                    Unity.Netcode.ClientServerBootstrap.ServerWorld.EntityManager.CreateSingleton<EnableHostMigration>();
             }
             catch (Exception e)
             {
@@ -166,26 +166,26 @@ namespace Samples.HelloNetcode
                 return;
             }
 
-            LoadScenes(ClientServerBootstrap.ServerWorld);
+            LoadScenes(Unity.Netcode.ClientServerBootstrap.ServerWorld);
             //await SetHudSessionName();
         }
 
         protected void StartIpPortClientServer()
         {
-            var server = ClientServerBootstrap.CreateServerWorld("ServerWorld");
-            var client = ClientServerBootstrap.CreateClientWorld("ClientWorld");
+            var server = Unity.Netcode.ClientServerBootstrap.CreateServerWorld("ServerWorld");
+            var client = Unity.Netcode.ClientServerBootstrap.CreateClientWorld("ClientWorld");
 
             LoadScenes(server);
 
             var port = ParsePortOrDefault(Port.text);
             NetworkEndpoint ep = NetworkEndpoint.AnyIpv4.WithPort(port);
-            using var serverDriverQuery = server.EntityManager.CreateEntityQuery(ComponentType.ReadWrite<NetworkStreamDriver>());
-            ref var serverDriver = ref serverDriverQuery.GetSingletonRW<NetworkStreamDriver>().ValueRW;
+            using var serverDriverQuery = server.EntityManager.CreateEntityQuery(ComponentType.ReadWrite<Unity.Netcode.NetworkStreamDriver>());
+            ref var serverDriver = ref serverDriverQuery.GetSingletonRW<Unity.Netcode.NetworkStreamDriver>().ValueRW;
             serverDriver.RequireConnectionApproval = m_RequireConnectionApproval;
             serverDriver.Listen(ep);
             ep = NetworkEndpoint.LoopbackIpv4.WithPort(port);
-            using var clientDriverQuery = client.EntityManager.CreateEntityQuery(ComponentType.ReadWrite<NetworkStreamDriver>());
-            clientDriverQuery.GetSingletonRW<NetworkStreamDriver>().ValueRW.Connect(client.EntityManager, ep);
+            using var clientDriverQuery = client.EntityManager.CreateEntityQuery(ComponentType.ReadWrite<Unity.Netcode.NetworkStreamDriver>());
+            clientDriverQuery.GetSingletonRW<Unity.Netcode.NetworkStreamDriver>().ValueRW.Connect(client.EntityManager, ep);
         }
         
 /*
@@ -287,17 +287,17 @@ namespace Samples.HelloNetcode
                 return;
             }
 
-            LoadScenes(ClientServerBootstrap.ClientWorld);
+            LoadScenes(Unity.Netcode.ClientServerBootstrap.ClientWorld);
             //await SetHudSessionName();
         }
 
         protected void ConnectToIpPortServer()
         {
-            var client = ClientServerBootstrap.CreateClientWorld("ClientWorld");
+            var client = Unity.Netcode.ClientServerBootstrap.CreateClientWorld("ClientWorld");
             LoadScenes(client);
             var ep = NetworkEndpoint.Parse(Address.text, ParsePortOrDefault(Port.text));
-            using var drvQuery = client.EntityManager.CreateEntityQuery(ComponentType.ReadWrite<NetworkStreamDriver>());
-            drvQuery.GetSingletonRW<NetworkStreamDriver>().ValueRW.Connect(client.EntityManager, ep);
+            using var drvQuery = client.EntityManager.CreateEntityQuery(ComponentType.ReadWrite<Unity.Netcode.NetworkStreamDriver>());
+            drvQuery.GetSingletonRW<Unity.Netcode.NetworkStreamDriver>().ValueRW.Connect(client.EntityManager, ep);
         }
 
         public void LoadScenes(World world)

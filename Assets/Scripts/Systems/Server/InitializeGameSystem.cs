@@ -1,6 +1,7 @@
 using Unity.Burst;
 using Unity.Entities;
 using Unity.Mathematics;
+
 using Unity.Transforms;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -13,11 +14,14 @@ partial struct InitializeGameSystem : ISystem
     //public uint _noneDeterministicSeed;
     //private EntityQuery _shipQuery;
     private Unity.Mathematics.Random _random;
+    private ComponentLookup<Unity.Netcode.NetworkId> networkIdFromEntity;
     
     [BurstCompile]
     public void OnCreate(ref SystemState state)
     {
         state.RequireForUpdate<Config>();
+        networkIdFromEntity = state.GetComponentLookup<Unity.Netcode.NetworkId>(true);
+        
         _random = Unity.Mathematics.Random.CreateFromIndex(12345u);
     }
 
@@ -33,13 +37,11 @@ partial struct InitializeGameSystem : ISystem
             SystemAPI.SetSingleton(config);
 
             var gameIsSimulating = SystemAPI.QueryBuilder().WithAll<GameIsSimulating>().Build();
-            
             if(gameIsSimulating.CalculateEntityCount() > 0)
                 return;
-
             
-            state.EntityManager.AddComponentData(state.EntityManager.CreateEntity(), new GameIsSimulating());
-
+            state.EntityManager.Instantiate(config.GameStatePrefab);
+            
             //spawn towers
             foreach (var spawner in SystemAPI.Query<RefRO<Spawner>>())
             {
