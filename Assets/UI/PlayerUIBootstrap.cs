@@ -109,7 +109,7 @@ public class PlayerUIBootstrap : MonoBehaviour
     {
        cardContainer.Clear();
        var db = Database.Instance.Buildings_DB.Buildings;
-       var playerSlots = _entityManager.GetBuffer<PlayerBuildCatalogEntry>(_player,true);
+       var playerSlots = _entityManager.GetBuffer<BuildCatalogEntry>(_player,true);
        for (int i = 0; i < playerSlots.Length; i++)
        {
            var entry = playerSlots[i];

@@ -1,8 +1,17 @@
 ﻿
 using Unity.Collections;
+using Unity.Mathematics;
+using Unity.Netcode;
 
 
 public struct ClientJoinRequestRpc : Unity.Netcode.IRpcCommand
 {
     public FixedString64Bytes PlayerName;
+}
+
+public struct ClientBuildRequestRpc : IRpcCommand
+{
+    public int BuildingIndex;
+    public float3 BuildPosition;
+    public quaternion BuildRotation;
 }

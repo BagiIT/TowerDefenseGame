@@ -1,11 +1,14 @@
 using Unity.Entities;
+using Unity.Netcode;
 using UnityEngine;
 
 public struct Health : IComponentData
 {
-    public float MaxHealth;
-    public float CurrentHealth;
-    public bool IsDead => CurrentHealth <= 0;
+   [GhostField] public float MaxHealth;
+   [GhostField]public float CurrentHealth;
+   [GhostField] public Entity LastDeltDamageBy;
+   public bool IsDead => CurrentHealth <= 0;
+   
 }
 class HealthAuthoring : MonoBehaviour
 {

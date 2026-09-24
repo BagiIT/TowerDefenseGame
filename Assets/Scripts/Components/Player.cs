@@ -4,17 +4,14 @@ using Unity.Netcode;
 
 public struct PlayerTag : IComponentData{}
 
-public struct PlayerHover : IComponentData
-{
-    public Entity HoverEntity;
-}
-
 public struct PlayerInpuData : IInputComponentData
 {
     public InputEvent LeftMouseButtonPressed;
     public bool LeftMouseButtonHold;
     public InputEvent RightMouseButtonPressed;
     public bool RightMouseButtonHold;
+
+    public byte SnapToGridHold;
 }
 
 public struct PlayerAction : IComponentData
@@ -26,15 +23,7 @@ public struct PlayerAction : IComponentData
 
 public struct PlayerCurrency : IComponentData
 {
-    public float Value;
-}
-
-public struct PlayerBuildCatalogEntry : IBufferElementData
-{
-    public int BuildingId;
-    public Entity Prefab;
-    public Entity PrefabHologram;
-    public byte IsUnlocked;
+   [GhostField]public float Value;
 }
 
 public struct PlayerMouseData : IComponentData

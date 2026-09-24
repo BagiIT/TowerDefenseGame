@@ -23,20 +23,20 @@ partial struct DeathSystem : ISystem
         _playerQ = SystemAPI.QueryBuilder().WithAll<PlayerCurrency, PlayerTag>().Build();
         state.RequireForUpdate<GameIsSimulating>();
         state.RequireForUpdate<PlayerCurrency>();
-        state.RequireForUpdate<VFXExplosionSingleton>();
+        state.RequireForUpdate<VFXExplosionRequestEnty>();
         state.RequireForUpdate<BeginSimulationEntityCommandBufferSystem.Singleton>();
     }
 
     //[BurstCompile]
     public void OnUpdate(ref SystemState state)
     {
-        VFXExplosionSingleton vfxExplosionSingleton = SystemAPI.GetSingletonRW<VFXExplosionSingleton>().ValueRW;
+        var vfxExplosionSingleton = SystemAPI.GetSingletonBuffer<VFXExplosionRequestEnty>();
         //Entity playerEntity = _playerQ.GetSingletonEntity();
-        
+
         UnitDeathJob unitDeathJob = new UnitDeathJob
         {
             //PlayerEntity =  playerEntity,
-            ExplosionsManager = vfxExplosionSingleton.Manager,
+            ExplosionsManager = vfxExplosionSingleton,
             CurrencyLookup = SystemAPI.GetComponentLookup<PlayerCurrency>(false),
             ECB = SystemAPI.GetSingleton<BeginSimulationEntityCommandBufferSystem.Singleton>().CreateCommandBuffer(state.WorldUnmanaged)
         };
@@ -50,35 +50,33 @@ partial struct DeathSystem : ISystem
         state.Dependency = finalizedDeathJob.ScheduleParallel(state.Dependency);
     }
     
-    [BurstCompile(FloatPrecision.High,FloatMode.Deterministic)]
+    //[BurstCompile(FloatPrecision.High,FloatMode.Deterministic)]
     public partial struct UnitDeathJob : IJobEntity
     {
         //public Entity PlayerEntity;
         public ComponentLookup<PlayerCurrency> CurrencyLookup;
 
-        public VFXManager<VFXExplosionRequest> ExplosionsManager;
+        public DynamicBuffer<VFXExplosionRequestEnty> ExplosionsManager;
         
         public EntityCommandBuffer ECB;
         public void Execute(Entity entity, in LocalTransform transform, in Unit unit, in Health health)
         {
             if (health.IsDead)
             {
+                //vfx
                 {
-                    ExplosionsManager.AddRequest(new VFXExplosionRequest
+                    ExplosionsManager.Add(new VFXExplosionRequestEnty
                     {
                         Position = transform.Position,
-                        Scale = 1f
+                        Scale = 5f
                     }); 
                 }
-                //PlayerCurrency currency = CurrencyLookup[PlayerEntity];
-                //currency.Value += unit.UnitData.Value.KillScore;
-                //CurrencyLookup[PlayerEntity] = currency;
-                
-                //vfx
-
                 //other stuff.
 
                 //add to score
+                PlayerCurrency currency = CurrencyLookup[health.LastDeltDamageBy];
+                currency.Value += unit.UnitData.Value.KillScore;
+                CurrencyLookup[health.LastDeltDamageBy] = currency;
             }
         }
     }

@@ -12,6 +12,7 @@ public struct GameIsSimulating : IComponentData, IEnableableComponent
 public struct Config :IComponentData
 {
     public Entity GameStatePrefab;
+    public Entity VFXManagerPrefab;
     
     public Entity SpatialDatabasePrefab;
     public bool BuildSpatialDatabaseParallel;
@@ -24,6 +25,7 @@ public struct Config :IComponentData
 
     public int GridCellSize;
 
+    public uint BuildSurfaceLayers;
     public uint MouseHoverLayers;
 }
 

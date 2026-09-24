@@ -53,7 +53,7 @@ partial struct InitializeGameSystem : ISystem
 
                     float3 spawnPosition = spawner.ValueRO.TowerSpawnPoint + new float3(offset.x, 0f, offset.y);
                     Entity tower = state.EntityManager.Instantiate(spawner.ValueRO.TowwerPrefab);
-                    Debug.Log($"{tower} {spawner.ValueRO.TowwerPrefab} should be made");
+                    
                     state.EntityManager.SetComponentData(tower, LocalTransform.FromPositionRotationScale(
                         spawnPosition,
                         quaternion.identity,
@@ -76,6 +76,13 @@ partial struct InitializeGameSystem : ISystem
                             1f));
                 }
             }
+
+            if (!SystemAPI.TryGetSingletonBuffer<VFXBulletRequestEnty>(out var bulletBuffer))
+            {
+                state.EntityManager.Instantiate(config.VFXManagerPrefab);
+            }
+            
+            //create networkMapSingleton
             
             
             

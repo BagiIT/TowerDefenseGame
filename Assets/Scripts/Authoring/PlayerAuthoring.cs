@@ -23,10 +23,10 @@ class PlayerAuthoringBaker : Baker<PlayerAuthoring>
         var e = GetEntity(TransformUsageFlags.Dynamic);
         
         var entries = authoring.database.Buildings;
-        var inv = AddBuffer<PlayerBuildCatalogEntry>(e);
+        var inv = AddBuffer<BuildCatalogEntry>(e);
         for (int i = 0; i < entries.Length; i++)
         {
-            inv.Add(new PlayerBuildCatalogEntry
+            inv.Add(new BuildCatalogEntry
             {
                 Prefab = GetEntity(entries[i].Prefab,TransformUsageFlags.Dynamic),
                 PrefabHologram =  GetEntity(entries[i].PrefabHologram,TransformUsageFlags.Dynamic),
@@ -34,11 +34,6 @@ class PlayerAuthoringBaker : Baker<PlayerAuthoring>
                 BuildingId = entries[i].Definition.Id,
             });
         }
-        
-        AddComponent(e, new PlayerHover
-        {
-            HoverEntity = Entity.Null,
-        });
         AddComponent(e, new PlayerAction
         {
             Action = 0,

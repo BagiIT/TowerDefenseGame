@@ -6,6 +6,7 @@ class GameConfigAuthoring : MonoBehaviour
 {
     public GameObject SpatialDatabasePrefab;
     public GameObject GameStatePrefab;
+    public GameObject VFXManagerLink;
     
     [Header("General")] 
     public bool AutoInitializeGame = true;
@@ -22,7 +23,9 @@ class GameConfigAuthoring : MonoBehaviour
     public int GridCellSize;
 
     [Header("Layers")] 
-    public LayerMask MouseLayerHover;
+    public LayerMask BuildSurfaceLayerMask;
+
+    public LayerMask MouseHoverLayerMask;
 }
 
 class GameConfigAuthoringBaker : Baker<GameConfigAuthoring>
@@ -34,6 +37,7 @@ class GameConfigAuthoringBaker : Baker<GameConfigAuthoring>
         {
             SpatialDatabasePrefab = GetEntity(authoring.SpatialDatabasePrefab,TransformUsageFlags.None),
             GameStatePrefab =  GetEntity(authoring.GameStatePrefab,TransformUsageFlags.None),
+            VFXManagerPrefab = GetEntity(authoring.VFXManagerLink,TransformUsageFlags.None),
             
             SimulationBoundsPadding = authoring.SimulationBoundsPadding,
             SpatialDatabaseSubdivisions = authoring.SpatialDatabaseSubdivisions,
@@ -44,7 +48,8 @@ class GameConfigAuthoringBaker : Baker<GameConfigAuthoring>
             
             GridCellSize = authoring.GridCellSize,
             
-            MouseHoverLayers = GameUtil.BakeLayerMask(authoring.MouseLayerHover),
+            BuildSurfaceLayers = GameUtil.BakeLayerMask(authoring.BuildSurfaceLayerMask),
+            MouseHoverLayers = GameUtil.BakeLayerMask(authoring.MouseHoverLayerMask),
         });
         
         AddComponent(entity,new SimulationRate

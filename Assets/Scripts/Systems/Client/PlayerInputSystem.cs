@@ -10,17 +10,10 @@ using UnityEngine.InputSystem;
 [UpdateInGroup(typeof(GhostInputSystemGroup))]
 public partial class PlayerInputSystem : SystemBase
 {
-    private Entity _lastHitEntity;
-    private Camera cam;
-    
-    private PlayerHover  _playerHover;
-    private Entity _player;
-
     public InputSystem_Actions Input;
     
     protected override void OnCreate()
     {
-        _lastHitEntity = Entity.Null;
         RequireForUpdate<Config>();
         RequireForUpdate<GameIsSimulating>();
         base.OnCreate();
@@ -30,23 +23,10 @@ public partial class PlayerInputSystem : SystemBase
     {
         foreach (var playerTag in SystemAPI.Query<PlayerTag>().WithAll<Unity.Netcode.GhostOwnerIsLocal>())
         {
-            cam = Camera.main;
-
-            foreach (var (tag, hover, e) in SystemAPI.Query<RefRO<PlayerTag>, PlayerHover>().WithEntityAccess())
-            {
-                _playerHover = hover;
-                _player = e;
-                break;
-            }
-
             //input setup
             Input = new InputSystem_Actions();
             Input.Enable();
             Input.Player.Enable();
-
-
-            //other game stuff
-            Application.targetFrameRate = 72;
 
             Events.OnButtonClick += OnUiButtonClick;
         }
@@ -73,62 +53,35 @@ public partial class PlayerInputSystem : SystemBase
         foreach (var (playerTag,playerMouseData,playerInpuData,playerAction,entity) in 
                  SystemAPI.Query<RefRO<PlayerTag>,RefRW<PlayerMouseData>,RefRW<PlayerInpuData>,RefRW<PlayerAction>>().WithAll<Unity.Netcode.GhostOwnerIsLocal>().WithEntityAccess())
         {
-            if (cam == null)
-                return;
-
-            Config config = SystemAPI.GetSingleton<Config>();
-            PhysicsWorldSingleton ph = SystemAPI.GetSingleton<PhysicsWorldSingleton>();
-
-            UnityEngine.Ray screenRay = cam.ScreenPointToRay(Mouse.current.position.ReadValue());
-
-            bool pointerBlocked = UIInputState.PointerOverClickable;
-
-            PlayerMouseData hover = new PlayerMouseData
-            {
-                IsValid = false,
-                MousePosition = float2.zero,
-                MouseToWorld = float3.zero,
-                TileCoord = int2.zero,
-            };
-
-            RaycastInput input = new RaycastInput
-            {
-                Start = screenRay.origin,
-                End = screenRay.origin + screenRay.direction * 1000f,
-                Filter = new CollisionFilter
-                {
-                    BelongsTo = ~0u,
-                    CollidesWith = config.MouseHoverLayers,
-                    GroupIndex = 0
-                }
-            };
-
-            if (!pointerBlocked && ph.CastRay(input, out Unity.Physics.RaycastHit hit))
-            {
-                float3 worldPos = hit.Position;
-                Entity hitEntity = hit.Entity;
-
-                float localX = worldPos.x / config.GridCellSize;
-                float localZ = worldPos.z / config.GridCellSize;
-
-                int tileX = Mathf.FloorToInt(localX);
-                int tileZ = Mathf.FloorToInt(localZ);
-
-                hover.IsValid = true;
-                hover.MouseToWorld = worldPos;
-                hover.TileCoord = new int2(tileX, tileZ);
-                hover.HoverEntity = hitEntity;
-            }
-
-            EntityManager.SetComponentData(entity, hover);
-
             bool isLeftMouseButtonHold = Mouse.current.leftButton.isPressed;
             bool isRightMouseButtonHold = Mouse.current.rightButton.isPressed;
 
             if(Mouse.current.leftButton.wasPressedThisFrame)
+            {
                 playerInpuData.ValueRW.LeftMouseButtonPressed.Set();
-            if(Mouse.current.rightButton.wasPressedThisFrame)
+            }
+            else
+            {
+                playerInpuData.ValueRW.LeftMouseButtonPressed = default;
+            }
+            if (Mouse.current.rightButton.wasPressedThisFrame)
+            {
                 playerInpuData.ValueRW.RightMouseButtonPressed.Set();
+            }
+            else
+            {
+                playerInpuData.ValueRW.RightMouseButtonPressed = default;
+            }
+
+            if (Keyboard.current.leftShiftKey.isPressed)
+            {
+                playerInpuData.ValueRW.SnapToGridHold = 1;
+            }
+            else
+            {
+                playerInpuData.ValueRW.SnapToGridHold = 0;
+            }
+                
 
             playerInpuData.ValueRW.LeftMouseButtonHold = isLeftMouseButtonHold;
             playerInpuData.ValueRW.RightMouseButtonHold = isRightMouseButtonHold;
@@ -153,13 +106,12 @@ public partial class PlayerInputSystem : SystemBase
 
             if (Keyboard.current.xKey.wasPressedThisFrame)
             {
-                VFXBulletSingleton vfxBulletSingletonSingleton = SystemAPI.GetSingletonRW<VFXBulletSingleton>().ValueRW;
-
-                vfxBulletSingletonSingleton.Manager.AddRequest(new VFXBulletRequest
+                var vfxBulletSingletonSingleton = SystemAPI.GetSingletonRW<VFXExplosionSingleton>().ValueRW;
+                Debug.Log(vfxBulletSingletonSingleton + " adding to it");
+                vfxBulletSingletonSingleton.Manager.AddRequest(new VFXExplosionRequest
                 {
-                    Start = Vector3.zero,
-                    End = Vector3.zero + Vector3.forward * 10f,
-                    Color = new Vector3(120, 120, 0)
+                    Scale = 2f,
+                    Position = Vector3.zero
                 });
             }
         }
