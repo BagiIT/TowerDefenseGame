@@ -39,5 +39,21 @@ public class GameSettings : INotifyBindablePropertyChanged
         }
         
     }
-    
+
+    private string m_PlayerCurrency;
+    [CreateProperty]
+    public string PlayerCurency
+    {
+        get => m_PlayerCurrency;
+        set
+        {
+            if (m_PlayerCurrency == value)
+            {
+                return;
+            }
+            m_PlayerCurrency = value;
+            Notify();
+        }
+    }
+
 }

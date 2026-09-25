@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Unity.Burst;
 using Unity.Burst.Intrinsics;
 using Unity.Entities;
@@ -32,11 +33,12 @@ partial struct DeathSystem : ISystem
     {
         var vfxExplosionSingleton = SystemAPI.GetSingletonBuffer<VFXExplosionRequestEnty>();
         //Entity playerEntity = _playerQ.GetSingletonEntity();
-
+        var clientsMap = SystemAPI.GetSingletonBuffer<ClientsMap>();
         UnitDeathJob unitDeathJob = new UnitDeathJob
         {
             //PlayerEntity =  playerEntity,
             ExplosionsManager = vfxExplosionSingleton,
+            ClientsMap =  clientsMap,
             CurrencyLookup = SystemAPI.GetComponentLookup<PlayerCurrency>(false),
             ECB = SystemAPI.GetSingleton<BeginSimulationEntityCommandBufferSystem.Singleton>().CreateCommandBuffer(state.WorldUnmanaged)
         };
@@ -55,11 +57,18 @@ partial struct DeathSystem : ISystem
     {
         //public Entity PlayerEntity;
         public ComponentLookup<PlayerCurrency> CurrencyLookup;
-
+        
+        [ReadOnly(true)]
+        public DynamicBuffer<ClientsMap> ClientsMap;
+        
         public DynamicBuffer<VFXExplosionRequestEnty> ExplosionsManager;
         
         public EntityCommandBuffer ECB;
-        public void Execute(Entity entity, in LocalTransform transform, in Unit unit, in Health health)
+        public void Execute(
+            Entity entity, 
+            in LocalTransform transform, 
+            in Unit unit, 
+            in Health health)
         {
             if (health.IsDead)
             {
@@ -71,12 +80,25 @@ partial struct DeathSystem : ISystem
                         Scale = 5f
                     }); 
                 }
+                int killerNetworkId = health.LastDeltDamageBy;
+
+                if (killerNetworkId >= ClientsMap.Length)
+                    return;
+                
+                Entity killerPlayerEntity =
+                    ClientsMap[killerNetworkId].PlayerEntity;
+                if (killerPlayerEntity == Entity.Null)
+                    return;
+                if (!CurrencyLookup.HasComponent(killerPlayerEntity))
+                    return;
+                
+                
                 //other stuff.
 
                 //add to score
-                PlayerCurrency currency = CurrencyLookup[health.LastDeltDamageBy];
+                PlayerCurrency currency = CurrencyLookup[killerPlayerEntity];
                 currency.Value += unit.UnitData.Value.KillScore;
-                CurrencyLookup[health.LastDeltDamageBy] = currency;
+                CurrencyLookup[killerPlayerEntity] = currency;
             }
         }
     }

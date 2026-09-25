@@ -1,7 +1,13 @@
 ﻿using System.Runtime.CompilerServices;
 using Unity.Collections.LowLevel.Unsafe;
+using Unity.Entities;
 using UnityEngine;
 using Random = Unity.Mathematics.Random;
+
+public struct FixedRandom : IComponentData
+{
+    public Random Random;
+}
 
 public static class GameUtil
 {
@@ -38,5 +44,9 @@ public static class GameUtil
     {
         return UnsafeUtility.As<int, uint>(ref val);
     }
+    
+    public static bool IsServerPlatform => Application.platform == RuntimePlatform.LinuxServer
+                                           || Application.platform == RuntimePlatform.WindowsServer
+                                           || Application.platform == RuntimePlatform.OSXServer;
 }
     

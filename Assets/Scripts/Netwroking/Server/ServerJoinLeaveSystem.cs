@@ -14,6 +14,7 @@ public partial struct ServerJoinLeaveSystem : ISystem
     [BurstCompile]
     public void OnCreate(ref SystemState state)
     {
+        state.Enabled = false;
         state.RequireForUpdate<Spawner>();
         var builder = new EntityQueryBuilder(Allocator.Temp)
             .WithAll<ClientJoinRequestRpc>()
@@ -25,6 +26,7 @@ public partial struct ServerJoinLeaveSystem : ISystem
     [BurstCompile]
     public void OnUpdate(ref SystemState state)
     {
+        state.Enabled = false;
         var prefab = SystemAPI.GetSingleton<Spawner>().PlayerPrefab;
         var ecb = new EntityCommandBuffer(Allocator.Temp);
         networkIdFromEntity.Update(ref state);

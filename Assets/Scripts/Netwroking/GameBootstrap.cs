@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 [UnityEngine.Scripting.Preserve]
-public partial class GameBootstrap : Unity.Netcode.ClientServerBootstrap
+public class GameBootstrap : Unity.Netcode.ClientServerBootstrap
 {
     public override bool Initialize(string defaultWorldName)
     {
@@ -16,7 +16,7 @@ public partial class GameBootstrap : Unity.Netcode.ClientServerBootstrap
         var activeScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
         var isFrontend = activeScene.Contains("MainMenu");
 
-        if (IsServerPlatform)
+        if (GameUtil.IsServerPlatform)
         {
             if (isFrontend)
             {
@@ -44,7 +44,8 @@ public partial class GameBootstrap : Unity.Netcode.ClientServerBootstrap
                 CreateClientWorld("ClientWorld");
             }else if (RequestedPlayType == PlayType.ClientAndServer)
             {
-                CreateDefaultClientServerWorlds();
+                CreateServerWorld("ServerWorld");
+                CreateClientWorld("ClientWorld");
             }
             else if (RequestedPlayType == PlayType.Server)
             {
@@ -64,7 +65,5 @@ public partial class GameBootstrap : Unity.Netcode.ClientServerBootstrap
         return true;
     }
 
-    private static bool IsServerPlatform => Application.platform == RuntimePlatform.LinuxServer
-                                            || Application.platform == RuntimePlatform.WindowsServer
-                                            || Application.platform == RuntimePlatform.OSXServer;
+    
 }

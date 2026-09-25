@@ -31,6 +31,7 @@ public class CameraMovement : MonoBehaviour
 
     private void OnDisable()
     {
+        input.Player.Disable();
         input.Disable();
     }
 

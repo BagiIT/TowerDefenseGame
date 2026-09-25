@@ -1,8 +1,11 @@
 using System;
 using TMPro;
 using TMPro.EditorUtilities;
+using Unity.Collections;
 using Unity.Entities;
+using Unity.Netcode;
 using Unity.NetCode;
+using Unity.Properties;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -14,6 +17,7 @@ public class PlayerUIBootstrap : MonoBehaviour
     
     private VisualElement root;
     private VisualElement cardContainer;
+    private Label PlayerCurrencyLabel;
     
     private World _world;
     private EntityManager  _entityManager;
@@ -74,6 +78,7 @@ public class PlayerUIBootstrap : MonoBehaviour
         uiVersion = version;
         
         cardContainer = rootElement.Q<VisualElement>("PlayerCardHolder");
+        PlayerCurrencyLabel = rootElement.Q<Label>("PlayerCurrency");
         _uiReady = cardContainer != null;
         _refreshRequested = true;
 
@@ -87,12 +92,14 @@ public class PlayerUIBootstrap : MonoBehaviour
             return;
         
         _entityManager = _world.EntityManager;
-        _playerQuery = _entityManager.CreateEntityQuery(ComponentType.ReadOnly<PlayerTag>());
+        _playerQuery = _entityManager.CreateEntityQuery(ComponentType.ReadOnly<PlayerTag>(), ComponentType.ReadOnly<GhostOwnerIsLocal>());
         _queryReady = true;
         if(_playerQuery.CalculateEntityCount() != 1)
             return;
         
-        _player = _playerQuery.GetSingletonEntity();
+        var players = _playerQuery.ToEntityArray(Allocator.Temp);
+        _player = players[0];
+        Debug.Log(_player + "UI Got player entity");
         _ecsReady = true;
         _refreshRequested = true;
     }
@@ -100,7 +107,13 @@ public class PlayerUIBootstrap : MonoBehaviour
     {
         if(!_uiReady || !_ecsReady ||  !_refreshRequested)  
             return;
-        
+        Debug.Log(PlayerCurrencyLabel);
+        PlayerCurrencyLabel.SetBinding("text",new DataBinding
+        {
+            dataSource = GameSettings.Instance,
+            dataSourcePath = new PropertyPath(nameof(GameSettings.Instance.PlayerCurency)),
+            bindingMode = BindingMode.ToTarget
+        });
         _refreshRequested = false;
         RebuildItems();
     }
@@ -127,8 +140,6 @@ public class PlayerUIBootstrap : MonoBehaviour
            {
                UIInputState.PointerOverClickable = false;
            });
-
-           
        }
     }
 

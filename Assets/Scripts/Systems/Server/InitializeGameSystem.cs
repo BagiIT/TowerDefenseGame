@@ -45,6 +45,7 @@ partial struct InitializeGameSystem : ISystem
             //spawn towers
             foreach (var spawner in SystemAPI.Query<RefRO<Spawner>>())
             {
+                /*
                 for (int i = 0; i < spawner.ValueRO.TowerSpawnNumber; i++)
                 {
                     float2 direction = _random.NextFloat2Direction();
@@ -58,7 +59,7 @@ partial struct InitializeGameSystem : ISystem
                         spawnPosition,
                         quaternion.identity,
                         1f));
-                }
+                }*/
 
                 for (int i = 0; i < spawner.ValueRO.UnitSpawnNumber; i++)
                 {

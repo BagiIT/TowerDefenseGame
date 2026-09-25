@@ -1,3 +1,4 @@
-<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False" authoring-id="25399032">
     <ui:VisualElement name="PlayerCardHolder" style="flex-grow: 1; position: absolute; bottom: 25px; left: auto; right: auto; align-items: center; align-self: center; min-height: 200px; flex-direction: row;"/>
+    <ui:Label text="text" name="PlayerCurrency" style="left: 10px; top: 10px; position: absolute; padding-top: 12px; padding-right: 12px; padding-bottom: 12px; padding-left: 12px; font-size: 41px; color: rgb(255, 255, 255); -unity-text-align: middle-left; -unity-font-style: bold; background-color: rgba(0, 0, 0, 0.518); border-top-left-radius: 12px; border-top-right-radius: 12px; border-bottom-right-radius: 12px; border-bottom-left-radius: 12px;"/>
 </ui:UXML>

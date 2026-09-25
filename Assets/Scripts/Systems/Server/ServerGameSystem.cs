@@ -1,0 +1,158 @@
+﻿using System;
+using Unity.Burst;
+using Unity.Collections;
+using Unity.Entities;
+using Unity.Mathematics;
+using Unity.Netcode;
+using Unity.Transforms;
+using UnityEngine;
+using Random = Unity.Mathematics.Random;
+
+[WorldSystemFilter(WorldSystemFilterFlags.ServerSimulation)]
+public partial struct ServerGameSystem : ISystem
+{
+    private ComponentLookup<JoinedClient> _joinedClientLookup;
+    
+    [BurstCompile]
+    public void OnCreate(ref SystemState state)
+    {
+        state.RequireForUpdate<Spawner>();
+        state.RequireForUpdate<NetworkStreamDriver>();
+        state.RequireForUpdate<ClientsMap>();
+        
+        Entity randomEntity = state.EntityManager.CreateEntity();
+        state.EntityManager.AddComponentData(randomEntity, new FixedRandom
+        {
+            Random = Random.CreateFromIndex((uint)DateTime.Now.Millisecond),
+        });
+
+        var mapSingleton = state.EntityManager.CreateSingletonBuffer<ClientsMap>();
+        state.EntityManager.GetBuffer<ClientsMap>(mapSingleton).Add(default); //The server NetworkId is 0
+        _joinedClientLookup = state.GetComponentLookup<JoinedClient>();
+        
+    }
+
+    [BurstCompile]
+    public void OnUpdate(ref SystemState state)
+    {
+        _joinedClientLookup.Update(ref state);
+        var ecb = SystemAPI.GetSingletonRW<BeginSimulationEntityCommandBufferSystem.Singleton>().ValueRW
+            .CreateCommandBuffer(state.WorldUnmanaged);
+        var clientsMap = SystemAPI.GetSingletonBuffer<ClientsMap>();
+        var gameplayMapsEntity = SystemAPI.GetSingletonEntity<ClientsMap>();
+        var connectionEventsForTick = SystemAPI.GetSingleton<NetworkStreamDriver>().ConnectionEventsForTick;
+        RefreshClientsMap(ref state, ecb, clientsMap, connectionEventsForTick);
+
+        if (!SystemAPI.TryGetSingleton(out Spawner spawner))
+        {
+            return;
+        }
+        
+        HandleJoinRequests(ref state, gameplayMapsEntity, spawner.PlayerPrefab, ecb);
+        
+    }
+
+    private void HandleJoinRequests(ref SystemState state, Entity gameplayMapsEntity, Entity spawnerPlayerPrefab, EntityCommandBuffer ecb)
+    {
+        foreach (var (request, rpcReceive, entity) in SystemAPI
+                     .Query<RefRO<ClientJoinRequestRpc>, RefRW<ReceiveRpcCommandRequest>>().WithEntityAccess())
+        {
+            if (SystemAPI.HasComponent<NetworkId>(rpcReceive.ValueRW.SourceConnection) &&
+                !SystemAPI.HasComponent<NetworkStreamInGame>(rpcReceive.ValueRW.SourceConnection))
+            {
+                SpawnPlayerCharacter(ref state, ecb, rpcReceive.ValueRW.SourceConnection, request.ValueRO.PlayerName);
+            }
+            ecb.DestroyEntity(entity);
+        }
+    }
+
+    private void SpawnPlayerCharacter(ref SystemState state, EntityCommandBuffer ecb, Entity connectionEntity, FixedString64Bytes playerName)
+    {
+        var playerPrefab = SystemAPI.GetSingleton<Spawner>().PlayerPrefab;
+        var ownerNetworkId = SystemAPI.GetComponent<NetworkId>(connectionEntity);
+        var playerEntity = ecb.Instantiate(playerPrefab);
+        ecb.SetComponent(playerEntity, new GhostOwner { NetworkId = ownerNetworkId.Value });
+        
+        ecb.SetComponent(playerEntity, LocalTransform.FromPosition(new float3(UnityEngine.Random.Range(-10,+10),0,0)));
+        
+            // Update the clients map
+        var clientsMap = SystemAPI.GetSingletonBuffer<ClientsMap>();
+        clientsMap.ElementAt(ownerNetworkId.Value).PlayerEntity = playerEntity;
+
+        if (!SystemAPI.HasComponent<JoinedClient>(connectionEntity))
+        {
+            // Update the connection's JoinedClient component with the new player entity
+            ecb.AddComponent(connectionEntity, new JoinedClient
+            {
+                PlayerEntity = playerEntity, PlayerName = playerName,
+            });
+        }
+
+        ecb.AppendToBuffer(connectionEntity, new LinkedEntityGroup { Value = playerEntity });
+        ecb.AddComponent(connectionEntity, new NetworkStreamInGame());
+    }
+
+    private void RefreshClientsMap(ref SystemState state, EntityCommandBuffer ecb, DynamicBuffer<ClientsMap> clientsMap, NativeArray<NetcodeConnectionEvent>.ReadOnly connectionEventsForTick)
+    {
+        foreach (var evt in connectionEventsForTick)
+        {
+            if (evt.State == ConnectionState.State.Connected)
+            {
+                var lenghtNeeded = evt.Id.Value + 1;
+                if (clientsMap.Length < lenghtNeeded)
+                {
+                    clientsMap.Resize(lenghtNeeded, NativeArrayOptions.ClearMemory);
+                }
+
+                clientsMap.ElementAt(evt.Id.Value).ConnectionEntity = evt.ConnectionEntity;
+            }
+
+            if (evt.State == ConnectionState.State.Disconnected)
+            {
+                var networkId = evt.Id.Value;
+                Debug.Log($"[Server] Client with NetworkId {networkId} has disconnected.");
+
+                // Find and destroy the player character entity by querying for its GhostOwner.
+                foreach (var (ghostOwner, entity) in SystemAPI.Query<RefRO<GhostOwner>>().WithEntityAccess())
+                {
+                    if (ghostOwner.ValueRO.NetworkId == networkId)
+                    {
+                        Debug.Log($"[Server] Found and destroying PlayerEntity {entity} for disconnected client {networkId}.");
+                        ecb.DestroyEntity(entity);
+                        break;
+                    }
+                }
+                clientsMap.ElementAt(networkId) = default;
+            }
+        }
+        // Entities created via ECB have temporary Entity IDs. Need to refresh this index lookup. So patch them.
+        for (var i = clientsMap.Length - 1; i >= 0; --i)
+        {
+            ref var map = ref clientsMap.ElementAt(i);
+            if (map.OwnerNetworkId.Value == default)
+            {
+                break;
+            }
+
+            ref var dest = ref clientsMap.ElementAt(map.OwnerNetworkId.Value);
+            Patch(map.PlayerEntity, ref dest.PlayerEntity);
+            map = default;
+
+            static void Patch(Entity possibleRemapValue, ref Entity destination)
+            {
+                if (possibleRemapValue != Entity.Null)
+                {
+                    destination = possibleRemapValue;
+                }
+            }
+
+            ;
+        }
+    }
+
+    [BurstCompile]
+    public void OnDestroy(ref SystemState state)
+    {
+
+    }
+}

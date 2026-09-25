@@ -6,7 +6,7 @@ public struct Health : IComponentData
 {
    [GhostField] public float MaxHealth;
    [GhostField]public float CurrentHealth;
-   [GhostField] public Entity LastDeltDamageBy;
+   [GhostField] public int LastDeltDamageBy;
    public bool IsDead => CurrentHealth <= 0;
    
 }

@@ -21,7 +21,7 @@ partial struct TowerAttackSystem : ISystem
         state.RequireForUpdate<EndSimulationEntityCommandBufferSystem.Singleton>();
     }
 
-    [BurstCompile]
+    //[BurstCompile]
     public void OnUpdate(ref SystemState state)
     {
         var vfxBulletSingletonBuffer = SystemAPI.GetSingletonBuffer<VFXBulletRequestEnty>();
@@ -65,7 +65,7 @@ partial struct TowerAttackSystem : ISystem
             in Tower tower,
             in TargetDetection detection,
             in DirectAttack pattack,
-            in NetworkId networkId,
+            in GhostOwner networkId,
             EnabledRefRW<ExecuteAttack> executeAttack)
         {
             if (!LocalToWorldLookup.TryGetComponent(detection.CurrentTarget, out LocalTransform targetTransform))
@@ -90,7 +90,7 @@ partial struct TowerAttackSystem : ISystem
                 
                 float damage = towerData.AttackDamage * pattack.DamageMultiplier;
                 targetHealth.CurrentHealth = math.clamp(targetHealth.CurrentHealth - damage, 0f, targetHealth.MaxHealth);
-                targetHealth.LastDeltDamageBy = towerEntity;
+                targetHealth.LastDeltDamageBy = networkId.NetworkId;
                 HealthLookup[detection.CurrentTarget] = targetHealth;
             }
         }
