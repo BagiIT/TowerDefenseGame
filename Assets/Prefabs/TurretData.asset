@@ -26,6 +26,6 @@ MonoBehaviour:
       DetectionInterval: 0.2
       SelectionType: 1
       ProjectilesPerShoot: 1
-      ResourcesCost: 1
+      ResourcesCost: 5
       BuildTime: 1
       tempValue: 1

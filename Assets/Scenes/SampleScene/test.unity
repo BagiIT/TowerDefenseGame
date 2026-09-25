@@ -779,6 +779,10 @@ PrefabInstance:
       value: 320
       objectReference: {fileID: 0}
     - target: {fileID: -7769859538572236113, guid: 6ab8170e0cbb3bf42a4b0c785781aa33, type: 3}
+      propertyPath: RemoveHoverLayerMask.m_Bits
+      value: 256
+      objectReference: {fileID: 0}
+    - target: {fileID: -7769859538572236113, guid: 6ab8170e0cbb3bf42a4b0c785781aa33, type: 3}
       propertyPath: BuildSurfaceLayerMask.m_Bits
       value: 128
       objectReference: {fileID: 0}

@@ -27,3 +27,5 @@ public struct VFXExplosionRequestEnty : IBufferElementData
     [GhostField] public float3 Position;
     [GhostField] public float Scale;
 }
+
+

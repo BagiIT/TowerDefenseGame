@@ -41,9 +41,18 @@ public partial class PlayerMouseHoverSystem : SystemBase
 
             uint layer;
             if (playerAction.ValueRO.Action == (byte)PlayerActionList.Build)
+            {
                 layer = config.BuildSurfaceLayers;
+            }
+            else if (playerAction.ValueRO.Action == (byte)PlayerActionList.Remove)
+            {
+                layer = config.RemoveHoverLayers;
+            }
             else
+            {
                 layer = config.MouseHoverLayers;
+            }
+                
             
             RaycastInput input = new RaycastInput
             {

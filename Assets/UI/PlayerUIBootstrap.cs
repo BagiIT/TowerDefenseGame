@@ -110,8 +110,8 @@ public class PlayerUIBootstrap : MonoBehaviour
         Debug.Log(PlayerCurrencyLabel);
         PlayerCurrencyLabel.SetBinding("text",new DataBinding
         {
-            dataSource = GameSettings.Instance,
-            dataSourcePath = new PropertyPath(nameof(GameSettings.Instance.PlayerCurency)),
+            dataSource = GameUIState.Instance,
+            dataSourcePath = new PropertyPath(nameof(GameUIState.Instance.PlayerCurency)),
             bindingMode = BindingMode.ToTarget
         });
         _refreshRequested = false;

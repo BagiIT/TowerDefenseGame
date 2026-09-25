@@ -1,5 +1,6 @@
 ﻿
 using Unity.Collections;
+using Unity.Entities;
 using Unity.Mathematics;
 using Unity.Netcode;
 
@@ -14,4 +15,9 @@ public struct ClientBuildRequestRpc : IRpcCommand
     public int BuildingIndex;
     public float3 BuildPosition;
     public quaternion BuildRotation;
+}
+
+public struct ClientRemoveRequestRpc : IRpcCommand
+{
+    public Entity EntityToRemove;
 }

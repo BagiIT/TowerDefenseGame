@@ -12,7 +12,7 @@ public partial class PlayerUISyncSystem : SystemBase
     {
         foreach (var (tag,health,currency,entity) in SystemAPI.Query<PlayerTag,RefRO<Health>,RefRO<PlayerCurrency>>().WithAll<GhostOwnerIsLocal>().WithEntityAccess())
         {
-            GameSettings.Instance.PlayerCurency = currency.ValueRO.Value.ToString();
+            GameUIState.Instance.PlayerCurency = currency.ValueRO.Value.ToString();
         }
     }
 }

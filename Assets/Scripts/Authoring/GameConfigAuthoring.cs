@@ -24,7 +24,7 @@ class GameConfigAuthoring : MonoBehaviour
 
     [Header("Layers")] 
     public LayerMask BuildSurfaceLayerMask;
-
+    public LayerMask RemoveHoverLayerMask;
     public LayerMask MouseHoverLayerMask;
 }
 
@@ -50,6 +50,7 @@ class GameConfigAuthoringBaker : Baker<GameConfigAuthoring>
             
             BuildSurfaceLayers = GameUtil.BakeLayerMask(authoring.BuildSurfaceLayerMask),
             MouseHoverLayers = GameUtil.BakeLayerMask(authoring.MouseHoverLayerMask),
+            RemoveHoverLayers = GameUtil.BakeLayerMask(authoring.RemoveHoverLayerMask),
         });
         
         AddComponent(entity,new SimulationRate

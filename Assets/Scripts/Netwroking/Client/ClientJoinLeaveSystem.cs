@@ -22,12 +22,12 @@ public partial struct ClientRequestJoinSystem : ISystem
         {
             commandBuffer.AddComponent<Unity.Netcode.NetworkStreamInGame>(entity);
             var req = commandBuffer.CreateEntity();
-            var playerName = GameSettings.Instance.PlayerName;
+            var playerName = GameUIState.Instance.PlayerName;
             
             var clientJoinRequestRpc = new ClientJoinRequestRpc();
             clientJoinRequestRpc.PlayerName.CopyFromTruncated(playerName);
 #if UNITY_EDITOR
-            Debug.Log($"PlayerUsernames that i client sent a rpc request {clientJoinRequestRpc.PlayerName} from {GameSettings.Instance.PlayerName}");
+            Debug.Log($"PlayerUsernames that i client sent a rpc request {clientJoinRequestRpc.PlayerName} from {GameUIState.Instance.PlayerName}");
 #endif
             commandBuffer.AddComponent(req, clientJoinRequestRpc);
             commandBuffer.AddComponent(req, new Unity.Netcode.SendRpcCommandRequest { TargetConnection = entity });

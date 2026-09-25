@@ -26,6 +26,7 @@ public struct Config :IComponentData
     public int GridCellSize;
 
     public uint BuildSurfaceLayers;
+    public uint RemoveHoverLayers;
     public uint MouseHoverLayers;
 }
 

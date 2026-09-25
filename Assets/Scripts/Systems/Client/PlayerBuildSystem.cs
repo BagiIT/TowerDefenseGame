@@ -5,6 +5,7 @@ using Unity.Mathematics;
 using Unity.Netcode;
 using Unity.Rendering;
 using Unity.Transforms;
+using UnityEngine;
 
 [WorldSystemFilter(WorldSystemFilterFlags.ClientSimulation)]
 public partial struct PlayerBuildSystem : ISystem
@@ -19,8 +20,7 @@ public partial struct PlayerBuildSystem : ISystem
         CurrentCatalogIndex = -1;
         state.RequireForUpdate<GameIsSimulating>();
     }
-
-    [BurstCompile]
+    
     public void OnUpdate(ref SystemState state)
     {
         var ecb = new EntityCommandBuffer(Allocator.Temp);
@@ -85,6 +85,16 @@ public partial struct PlayerBuildSystem : ISystem
                     break;
                 case PlayerActionList.Remove:
                     CleanUp(ecb, paction);
+                    if (pinputData.ValueRO.LeftMouseButtonPressed.IsSet && mouseData.ValueRO.HoverEntity != Entity.Null)
+                    {
+                        Debug.Log($"Player remove case with none empty hover entity");
+                        var req = ecb.CreateEntity();
+                        var clientRemoveRequestRpc = new ClientRemoveRequestRpc();
+                        clientRemoveRequestRpc.EntityToRemove = mouseData.ValueRO.HoverEntity;
+                        ecb.AddComponent(req, clientRemoveRequestRpc);
+                        ecb.AddComponent(req, new SendRpcCommandRequest());
+                        pinputData.ValueRW.LeftMouseButtonPressed = default;
+                    }
                     break;
             }
         }
