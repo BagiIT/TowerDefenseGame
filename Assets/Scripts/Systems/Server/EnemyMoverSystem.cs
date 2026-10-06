@@ -1,51 +1,91 @@
+using System.IO;
 using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
 using Unity.Transforms;
+using UnityEngine;
 
 [BurstCompile]
 [UpdateInGroup(typeof(SimulationSystemGroup))]
 [WorldSystemFilter(WorldSystemFilterFlags.ServerSimulation)]
 public partial struct WaypointFollowSystem : ISystem
 {
+    private Entity PathAEntity;
+    private Entity PathBEntity;
+    
     [BurstCompile]
     public void OnCreate(ref SystemState state)
     {
         state.RequireForUpdate<PathWaypoint>();
+        state.RequireForUpdate<GameIsSimulating>();
     }
 
-    [BurstCompile]
+    //[BurstCompile]
     public void OnUpdate(ref SystemState state)
     {
+        if (PathAEntity == Entity.Null || PathBEntity == Entity.Null)
+        {
+            foreach (var (path,entity) in SystemAPI.Query<RefRO<PathData>>().WithEntityAccess())
+            {
+                switch ((Faction)path.ValueRO.FactionPath)
+                {
+                    case Faction.PlayerA:
+                        PathAEntity = entity;
+                        break;
+
+                    case Faction.PlayerB:
+                        PathBEntity = entity;
+                        break;
+                }
+            }
+        }
         // This assumes exactly one entity contains the waypoint buffer.
-        Entity pathEntity = SystemAPI.GetSingletonEntity<PathWaypoint>();
         var job = new FollowWaypointsJob
         {
             DeltaTime = SystemAPI.Time.DeltaTime,
-            PathEntity = pathEntity,
+            PathAEntity = PathAEntity,
+            PathBEntity = PathBEntity,
+            PathData = SystemAPI.GetComponentLookup<PathData>(true),
             WaypointLookup = SystemAPI.GetBufferLookup<PathWaypoint>(true)
         };
         
         state.Dependency = job.ScheduleParallel(state.Dependency);
     }
 
-    [BurstCompile]
+    //[BurstCompile]
     public partial struct FollowWaypointsJob : IJobEntity
     {
-
         public float DeltaTime;
-        public Entity PathEntity;
+     
+        public Entity PathAEntity;
+        public Entity PathBEntity;
+        private Entity PathEntity;
+        
+        [ReadOnly] public ComponentLookup<PathData> PathData;
         [ReadOnly] public BufferLookup<PathWaypoint> WaypointLookup;
-        public void Execute(Entity entity ,ref LocalTransform transform, ref PathFollower pathFollower, in Unit unit)
+        public void Execute(Entity entity ,ref LocalTransform transform, ref PathFollower pathFollower, in Unit unit, in ActorFaction aFaction)
         {
             if (pathFollower.IsComplete != 0)
             {
                 return;
             }
-            if (!WaypointLookup.TryGetBuffer(
-                    PathEntity,
-                    out DynamicBuffer<PathWaypoint> waypoints) ||
+
+            switch ((Faction)aFaction.Value)
+            {
+                case  Faction.PlayerA:
+                    PathEntity = PathAEntity;
+                    break;
+                case Faction.PlayerB:
+                    PathEntity = PathBEntity;
+                    break;
+            }
+            //Debug.Log($"Faction {(Faction)aFaction.Value} for unti {entity} is Path {PathEntity}");
+            if (PathEntity == Entity.Null)
+            {
+                return;
+            }
+            if (!WaypointLookup.TryGetBuffer(PathEntity, out DynamicBuffer<PathWaypoint> waypoints) ||
                 waypoints.Length == 0)
             {
                 return;

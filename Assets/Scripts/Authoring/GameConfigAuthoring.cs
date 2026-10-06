@@ -7,6 +7,10 @@ class GameConfigAuthoring : MonoBehaviour
     public GameObject SpatialDatabasePrefab;
     public GameObject GameStatePrefab;
     public GameObject VFXManagerLink;
+
+    [Header("TempSpawnPointsForSide")] 
+    public Transform StartA;
+    public Transform StartB;
     
     [Header("General")] 
     public bool AutoInitializeGame = true;
@@ -47,6 +51,9 @@ class GameConfigAuthoringBaker : Baker<GameConfigAuthoring>
             MustInitializeGame = authoring.AutoInitializeGame,
             
             GridCellSize = authoring.GridCellSize,
+            
+            StartPositionA = authoring.StartA.position,
+            StartPositionB =  authoring.StartB.position,
             
             BuildSurfaceLayers = GameUtil.BakeLayerMask(authoring.BuildSurfaceLayerMask),
             MouseHoverLayers = GameUtil.BakeLayerMask(authoring.MouseHoverLayerMask),

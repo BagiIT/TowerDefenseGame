@@ -84,6 +84,8 @@ public class SpatialDatabaseDebug : MonoBehaviour
             var detecte = entityManager.GetComponentData<TargetDetection>(towerEntities[i]);
             Gizmos.color = TowerRangeColor;
             Gizmos.DrawWireSphere(position, tower.TowerData.Value.DetectionRange);
+            Gizmos.color = Color.darkOrange;
+            Gizmos.DrawWireSphere(position, tower.TowerData.Value.AttackRange);
             if (detecte.CurrentTarget != Entity.Null)
             {
                 Gizmos.color = Color.blue;

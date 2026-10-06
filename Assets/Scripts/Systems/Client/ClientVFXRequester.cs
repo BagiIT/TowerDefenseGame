@@ -19,7 +19,7 @@ public partial struct ClientVFXRequester : ISystem
 
     }
 
-    [BurstCompile]
+    //[BurstCompile]
     public void OnUpdate(ref SystemState state)
     {
         if (!SystemAPI.TryGetSingletonRW(out RefRW<VFXBulletSingleton> bulletManager))
@@ -38,6 +38,7 @@ public partial struct ClientVFXRequester : ISystem
             });
         }
         bulletBuffer.Clear();
+        
         if (!SystemAPI.TryGetSingletonRW(out RefRW<VFXExplosionSingleton> explosionManager))
             return;
         if (!SystemAPI.TryGetSingletonBuffer(out DynamicBuffer<VFXExplosionRequestEnty> explosionBuffer))

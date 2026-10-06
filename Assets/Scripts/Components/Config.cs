@@ -9,6 +9,11 @@ public struct GameIsSimulating : IComponentData, IEnableableComponent
 {
     
 }
+
+public struct GameReady : IComponentData,IEnableableComponent{}
+
+public struct GameStateTag : IComponentData{}
+
 public struct Config :IComponentData
 {
     public Entity GameStatePrefab;
@@ -25,6 +30,9 @@ public struct Config :IComponentData
 
     public int GridCellSize;
 
+    public float3 StartPositionA;
+    public float3 StartPositionB;
+    
     public uint BuildSurfaceLayers;
     public uint RemoveHoverLayers;
     public uint MouseHoverLayers;

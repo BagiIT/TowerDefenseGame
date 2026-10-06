@@ -105,16 +105,16 @@ public partial class PlayerInputSystem : SystemBase
                 playerAction.ValueRW.Action = (byte)PlayerActionList.Remove;
             }
 
-            /*if (Keyboard.current.xKey.wasPressedThisFrame)
+            if (Keyboard.current.xKey.wasPressedThisFrame)
             {
                 var vfxBulletSingletonSingleton = SystemAPI.GetSingletonRW<VFXExplosionSingleton>().ValueRW;
                 Debug.Log(vfxBulletSingletonSingleton + " adding to it");
                 vfxBulletSingletonSingleton.Manager.AddRequest(new VFXExplosionRequest
                 {
-                    Scale = 2f,
+                    Scale = 1f,
                     Position = Vector3.zero
                 });
-            }*/
+            }
         }
     }
 }

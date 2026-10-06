@@ -19,7 +19,7 @@ MonoBehaviour:
   TowerObj:
     Data:
       DetectionRange: 4
-      AttackRange: 2
+      AttackRange: 4
       AttackDelay: 1
       AttackDamage: 1
       DotProdThresholdForTargetInSight: 0.5

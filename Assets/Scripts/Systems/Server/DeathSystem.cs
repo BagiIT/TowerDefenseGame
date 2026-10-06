@@ -32,6 +32,7 @@ partial struct DeathSystem : ISystem
     public void OnUpdate(ref SystemState state)
     {
         var vfxExplosionSingleton = SystemAPI.GetSingletonBuffer<VFXExplosionRequestEnty>();
+        vfxExplosionSingleton.Clear();
         //Entity playerEntity = _playerQ.GetSingletonEntity();
         var clientsMap = SystemAPI.GetSingletonBuffer<ClientsMap>();
         UnitDeathJob unitDeathJob = new UnitDeathJob
@@ -77,16 +78,17 @@ partial struct DeathSystem : ISystem
                     ExplosionsManager.Add(new VFXExplosionRequestEnty
                     {
                         Position = transform.Position,
-                        Scale = 5f
+                        Scale = 1f
                     }); 
                 }
                 int killerNetworkId = health.LastDeltDamageBy;
-
+                if(killerNetworkId == -1)
+                    return;
+                
                 if (killerNetworkId >= ClientsMap.Length)
                     return;
                 
-                Entity killerPlayerEntity =
-                    ClientsMap[killerNetworkId].PlayerEntity;
+                Entity killerPlayerEntity = ClientsMap[killerNetworkId].PlayerEntity;
                 if (killerPlayerEntity == Entity.Null)
                     return;
                 if (!CurrencyLookup.HasComponent(killerPlayerEntity))

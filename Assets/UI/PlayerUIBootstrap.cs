@@ -18,6 +18,7 @@ public class PlayerUIBootstrap : MonoBehaviour
     private VisualElement root;
     private VisualElement cardContainer;
     private Label PlayerCurrencyLabel;
+    private Label playerHealthLabel;
     
     private World _world;
     private EntityManager  _entityManager;
@@ -79,6 +80,8 @@ public class PlayerUIBootstrap : MonoBehaviour
         
         cardContainer = rootElement.Q<VisualElement>("PlayerCardHolder");
         PlayerCurrencyLabel = rootElement.Q<Label>("PlayerCurrency");
+        playerHealthLabel = rootElement.Q<Label>("PlayerHealth");
+            
         _uiReady = cardContainer != null;
         _refreshRequested = true;
 
@@ -99,7 +102,7 @@ public class PlayerUIBootstrap : MonoBehaviour
         
         var players = _playerQuery.ToEntityArray(Allocator.Temp);
         _player = players[0];
-        Debug.Log(_player + "UI Got player entity");
+        
         _ecsReady = true;
         _refreshRequested = true;
     }
@@ -107,11 +110,18 @@ public class PlayerUIBootstrap : MonoBehaviour
     {
         if(!_uiReady || !_ecsReady ||  !_refreshRequested)  
             return;
-        Debug.Log(PlayerCurrencyLabel);
+        
         PlayerCurrencyLabel.SetBinding("text",new DataBinding
         {
             dataSource = GameUIState.Instance,
             dataSourcePath = new PropertyPath(nameof(GameUIState.Instance.PlayerCurency)),
+            bindingMode = BindingMode.ToTarget
+        });
+        
+        playerHealthLabel.SetBinding("text",new DataBinding
+        {
+            dataSource = GameUIState.Instance,
+            dataSourcePath = new PropertyPath(nameof(GameUIState.Instance.PlayerHealth)),
             bindingMode = BindingMode.ToTarget
         });
         _refreshRequested = false;

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5829439127197746201}
   - component: {fileID: 7487033683987493048}
   - component: {fileID: -2356628862148635317}
+  - component: {fileID: 772273871639664855}
   m_Layer: 0
   m_Name: PlayerEntity
   m_TagString: Untagged
@@ -100,3 +101,16 @@ MonoBehaviour:
   MaxSendRate: 0
   SingleWorldHostInterpolationSmoothing: 1
   prefabId: c9154215b84dc5a4f84e0c33b527f834
+--- !u!114 &772273871639664855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1715823181807221215}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d11b8d9d7f0d19d499b873643c8ba801, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FactionAuthoring
+  Faction: 0

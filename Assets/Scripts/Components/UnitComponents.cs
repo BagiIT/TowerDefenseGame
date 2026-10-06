@@ -21,6 +21,8 @@ public struct Unit : IComponentData
     public float3 NavigationTargetPosition;
     public float NavigationTargetRadius;
 
+    public Entity TargetPlayerEntity;
+    
     public float MaxSpeedMultiplier;
     
     public BlobAssetReference<UnitData> UnitData;

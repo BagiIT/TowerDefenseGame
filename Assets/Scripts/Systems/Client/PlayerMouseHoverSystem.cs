@@ -4,6 +4,7 @@ using Unity.Netcode;
 using Unity.Physics;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Collider = Unity.Physics.Collider;
 
 
 [WorldSystemFilter(WorldSystemFilterFlags.ClientSimulation)]
@@ -66,11 +67,30 @@ public partial class PlayerMouseHoverSystem : SystemBase
                 }
                 //Filter = CollisionFilter.Default
             };
-            
+
             if (!pointerBlocked && ph.CollisionWorld.CastRay(input, out Unity.Physics.RaycastHit hit))
             {
+
                 float3 worldPos = hit.Position;
                 Entity hitEntity = hit.Entity;
+
+                if (SystemAPI.HasComponent<PhysicsCollider>(hitEntity))
+                {
+                    PhysicsCollider physicsCollider =
+                        SystemAPI.GetComponent<PhysicsCollider>(hitEntity);
+
+                    CollisionFilter hitFilter =
+                        physicsCollider.Value.Value.GetCollisionFilter();
+
+                    uint hitLayers = hitFilter.BelongsTo;
+                    if ((hitLayers & (1u << 9)) != 0)
+                    {
+                        Debug.Log("hitting path layer");
+                        // Hit a build surface
+                        EntityManager.SetComponentData(entity, new PlayerMouseData());
+                        return;
+                    }
+                }
 
                 float localX = worldPos.x / config.GridCellSize;
                 float localZ = worldPos.z / config.GridCellSize;
@@ -84,11 +104,9 @@ public partial class PlayerMouseHoverSystem : SystemBase
                 playerMouseData.ValueRW.HoverEntity = hitEntity;
                 return;
             }
-            else
-            {
-                EntityManager.SetComponentData(entity, new PlayerMouseData());
+
+            EntityManager.SetComponentData(entity, new PlayerMouseData());
                 return;
-            }
         }
     }
 }

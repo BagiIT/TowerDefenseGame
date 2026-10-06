@@ -9,6 +9,7 @@ using UnityEngine;
 using Random = Unity.Mathematics.Random;
 
 [WorldSystemFilter(WorldSystemFilterFlags.ServerSimulation)]
+[UpdateBefore(typeof(InitializeGameSystem))]
 public partial struct ServerGameSystem : ISystem
 {
     private ComponentLookup<JoinedClient> _joinedClientLookup;
@@ -16,6 +17,7 @@ public partial struct ServerGameSystem : ISystem
     [BurstCompile]
     public void OnCreate(ref SystemState state)
     {
+        state.RequireForUpdate<GameStateTag>();
         state.RequireForUpdate<Spawner>();
         state.RequireForUpdate<NetworkStreamDriver>();
         state.RequireForUpdate<ClientsMap>();
@@ -32,13 +34,25 @@ public partial struct ServerGameSystem : ISystem
         
     }
 
-    [BurstCompile]
+    [BurstDiscard]
     public void OnUpdate(ref SystemState state)
     {
         _joinedClientLookup.Update(ref state);
+        
         var ecb = SystemAPI.GetSingletonRW<BeginSimulationEntityCommandBufferSystem.Singleton>().ValueRW
             .CreateCommandBuffer(state.WorldUnmanaged);
         var clientsMap = SystemAPI.GetSingletonBuffer<ClientsMap>();
+        
+        if (clientsMap.Length == 3)
+        {
+            if(clientsMap[1].PlayerEntity != Entity.Null && clientsMap[2].PlayerEntity != Entity.Null)
+            {
+                Debug.Log($"Client map at 2 now setting gameReady");
+                var game = SystemAPI.GetSingletonEntity<GameStateTag>();
+                SystemAPI.SetComponentEnabled<GameReady>(game,true);
+            }
+        }
+        
         var gameplayMapsEntity = SystemAPI.GetSingletonEntity<ClientsMap>();
         var connectionEventsForTick = SystemAPI.GetSingleton<NetworkStreamDriver>().ConnectionEventsForTick;
         RefreshClientsMap(ref state, ecb, clientsMap, connectionEventsForTick);
@@ -74,7 +88,13 @@ public partial struct ServerGameSystem : ISystem
         ecb.SetComponent(playerEntity, new GhostOwner { NetworkId = ownerNetworkId.Value });
         
         ecb.SetComponent(playerEntity, LocalTransform.FromPosition(new float3(UnityEngine.Random.Range(-10,+10),0,0)));
-        
+        if (ownerNetworkId.Value == 1)
+        {
+            ecb.SetComponent(playerEntity, new ActorFaction{Value = Faction.PlayerA});
+        }else if (ownerNetworkId.Value == 2)
+        {
+            ecb.SetComponent(playerEntity, new ActorFaction{Value = Faction.PlayerB});
+        }
             // Update the clients map
         var clientsMap = SystemAPI.GetSingletonBuffer<ClientsMap>();
         clientsMap.ElementAt(ownerNetworkId.Value).PlayerEntity = playerEntity;
@@ -87,6 +107,8 @@ public partial struct ServerGameSystem : ISystem
                 PlayerEntity = playerEntity, PlayerName = playerName,
             });
         }
+
+        
 
         ecb.AppendToBuffer(connectionEntity, new LinkedEntityGroup { Value = playerEntity });
         ecb.AddComponent(connectionEntity, new NetworkStreamInGame());

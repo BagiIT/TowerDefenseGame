@@ -195,6 +195,7 @@ GameObject:
   - component: {fileID: 8778370158584063039}
   - component: {fileID: 3977132619572229662}
   - component: {fileID: 6287873654772366861}
+  - component: {fileID: 6154595932074626778}
   - component: {fileID: 8894777226021418488}
   - component: {fileID: 1363860723747832440}
   - component: {fileID: 5198192003830143550}
@@ -317,6 +318,19 @@ MonoBehaviour:
       BuildTime: 1
       KillScore: 50
       tempValue: 0
+--- !u!114 &6154595932074626778
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4359951419825772642}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d11b8d9d7f0d19d499b873643c8ba801, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FactionAuthoring
+  Faction: 0
 --- !u!114 &8894777226021418488
 MonoBehaviour:
   m_ObjectHideFlags: 0

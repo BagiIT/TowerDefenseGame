@@ -1,4 +1,18 @@
 using Unity.Entities;
+using Unity.Netcode;
+
+public enum Faction : byte
+{
+    None,
+    Server,
+    PlayerA,
+    PlayerB,
+}
+
+public struct ActorFaction : IComponentData
+{
+    [GhostField] public Faction Value;
+}
 
 public struct ActorType : IComponentData
 {
@@ -7,6 +21,11 @@ public struct ActorType : IComponentData
     // Ships
     public const byte Turret = 0;
     public const byte Enemy = 1;
+}
+
+public struct RangeVisualEntity : IComponentData
+{
+    public Entity Value;
 }
 
 public struct Targetable : IComponentData

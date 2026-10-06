@@ -13,15 +13,16 @@ partial struct InitializeGameSystem : ISystem
 {
     //public uint _noneDeterministicSeed;
     //private EntityQuery _shipQuery;
+    private float spawnDelay;
     private Unity.Mathematics.Random _random;
     private ComponentLookup<Unity.Netcode.NetworkId> networkIdFromEntity;
     
-    [BurstCompile]
+    //[BurstCompile]
     public void OnCreate(ref SystemState state)
     {
         state.RequireForUpdate<Config>();
         networkIdFromEntity = state.GetComponentLookup<Unity.Netcode.NetworkId>(true);
-        
+        spawnDelay = 0.1f;
         _random = Unity.Mathematics.Random.CreateFromIndex(12345u);
     }
 
@@ -30,51 +31,58 @@ partial struct InitializeGameSystem : ISystem
     {
         if (SystemAPI.TryGetSingleton(out Config config))
         {
+            if (!SystemAPI.TryGetSingletonEntity<GameStateTag>(out var GameState))
+            {
+                state.EntityManager.Instantiate(config.GameStatePrefab);
+            }
             if(!config.MustInitializeGame)
                 return;
             
+            if (SystemAPI.TryGetSingletonEntity<GameStateTag>(out var stateEntity))
+            {
+                if (!SystemAPI.IsComponentEnabled<GameReady>(stateEntity))
+                {
+                    return;
+                }
+            }
+            
             config.MustInitializeGame = false;
             SystemAPI.SetSingleton(config);
-
-            var gameIsSimulating = SystemAPI.QueryBuilder().WithAll<GameIsSimulating>().Build();
-            if(gameIsSimulating.CalculateEntityCount() > 0)
-                return;
+            SystemAPI.SetComponentEnabled<GameIsSimulating>(stateEntity,true);
             
-            state.EntityManager.Instantiate(config.GameStatePrefab);
+            var clientsMap = SystemAPI.GetSingletonBuffer<ClientsMap>();
             
             //spawn towers
             foreach (var spawner in SystemAPI.Query<RefRO<Spawner>>())
             {
-                /*
-                for (int i = 0; i < spawner.ValueRO.TowerSpawnNumber; i++)
-                {
-                    float2 direction = _random.NextFloat2Direction();
-                    float distance = math.sqrt(_random.NextFloat()) * 3f;
-                    float2 offset = direction * distance;
-
-                    float3 spawnPosition = spawner.ValueRO.TowerSpawnPoint + new float3(offset.x, 0f, offset.y);
-                    Entity tower = state.EntityManager.Instantiate(spawner.ValueRO.TowwerPrefab);
-                    
-                    state.EntityManager.SetComponentData(tower, LocalTransform.FromPositionRotationScale(
-                        spawnPosition,
-                        quaternion.identity,
-                        1f));
-                }*/
-
                 for (int i = 0; i < spawner.ValueRO.UnitSpawnNumber; i++)
                 {
-                    float2 direction = _random.NextFloat2Direction();
-                    float distance = math.sqrt(_random.NextFloat()) * 3f;
-                    float2 offset = direction * distance;
-
-                    float3 spawnPosition = spawner.ValueRO.UnitSpawnPoint + new float3(offset.x, 0f, offset.y);
-
                     Entity enemy = state.EntityManager.Instantiate(spawner.ValueRO.UnitPrefab);
+                    
+                    var random = Random.Range(1, clientsMap.Length);
+                    var target = clientsMap.ElementAt(random).PlayerEntity;
+                    Debug.Log(random + " " + target);
+                    var unit = state.EntityManager.GetComponentData<Unit>(enemy);
 
+                    unit.TargetPlayerEntity = target;
+                    state.EntityManager.SetComponentData(enemy, unit);
+                    var faction = state.EntityManager.GetComponentData<ActorFaction>(target).Value;
+                    state.EntityManager.SetComponentData(enemy,new ActorFaction
+                    {
+                        Value = faction
+                    });
+                    float3 spawnPosition;
+                    if (faction == Faction.PlayerA)
+                    {
+                        spawnPosition = config.StartPositionA;
+                    }
+                    else
+                    {
+                        spawnPosition = config.StartPositionB;
+                    }
+                    spawnPosition += new float3(Random.Range(-2,2),0,Random.Range(-2,2));
                     state.EntityManager.SetComponentData(enemy, LocalTransform.FromPositionRotationScale(
-                            spawnPosition,
-                            quaternion.identity,
-                            1f));
+                            spawnPosition, quaternion.identity, 1f));
                 }
             }
 
@@ -84,8 +92,6 @@ partial struct InitializeGameSystem : ISystem
             }
             
             //create networkMapSingleton
-            
-            
             
             float3 simulationCubeHalfExtents = config.SimulationBoundsPadding;
             

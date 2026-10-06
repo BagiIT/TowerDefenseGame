@@ -55,5 +55,21 @@ public class GameUIState : INotifyBindablePropertyChanged
             Notify();
         }
     }
+    
+    private string m_PlayerHealth;
+    [CreateProperty]
+    public string PlayerHealth
+    {
+        get => m_PlayerHealth;
+        set
+        {
+            if (m_PlayerHealth == value)
+            {
+                return;
+            }
+            m_PlayerHealth = value;
+            Notify();
+        }
+    }
 
 }

@@ -119,6 +119,63 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1001 &143177915
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1444789008837497128, guid: 5d4771f453bcaee45b46783793644346, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 21.911097
+      objectReference: {fileID: 0}
+    - target: {fileID: 1444789008837497128, guid: 5d4771f453bcaee45b46783793644346, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.5500002
+      objectReference: {fileID: 0}
+    - target: {fileID: 1444789008837497128, guid: 5d4771f453bcaee45b46783793644346, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 15.716064
+      objectReference: {fileID: 0}
+    - target: {fileID: 1444789008837497128, guid: 5d4771f453bcaee45b46783793644346, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1444789008837497128, guid: 5d4771f453bcaee45b46783793644346, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1444789008837497128, guid: 5d4771f453bcaee45b46783793644346, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1444789008837497128, guid: 5d4771f453bcaee45b46783793644346, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1444789008837497128, guid: 5d4771f453bcaee45b46783793644346, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1444789008837497128, guid: 5d4771f453bcaee45b46783793644346, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1444789008837497128, guid: 5d4771f453bcaee45b46783793644346, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6520537996607066115, guid: 5d4771f453bcaee45b46783793644346, type: 3}
+      propertyPath: m_Name
+      value: Archer
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5d4771f453bcaee45b46783793644346, type: 3}
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -1068,13 +1125,13 @@ VisualEffect:
         m_Overridden: 1
     m_Vector2f:
       m_Array:
-      - m_Value: {x: 5, y: 20}
+      - m_Value: {x: 15, y: 20}
         m_Name: SplatSpeed
         m_Overridden: 1
-      - m_Value: {x: 1, y: 2}
+      - m_Value: {x: 0.1, y: 0.4}
         m_Name: SplatSize
         m_Overridden: 1
-      - m_Value: {x: 1, y: 5}
+      - m_Value: {x: 0.5, y: 1}
         m_Name: SplatLifetime
         m_Overridden: 1
     m_Vector3f:
@@ -1091,11 +1148,14 @@ VisualEffect:
       m_Array: []
     m_Int:
       m_Array:
-      - m_Value: 6
+      - m_Value: 20
         m_Name: SplatMinCount
         m_Overridden: 1
-      - m_Value: 12
+      - m_Value: 20
         m_Name: SplatMaxCount
+        m_Overridden: 1
+      - m_Value: 0
+        m_Name: SpawnRequestsCount
         m_Overridden: 1
     m_Matrix4x4f:
       m_Array: []
@@ -1184,3 +1244,4 @@ SceneRoots:
   - {fileID: 1273042784}
   - {fileID: 749638816}
   - {fileID: 1067485780}
+  - {fileID: 143177915}
