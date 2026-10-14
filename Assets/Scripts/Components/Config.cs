@@ -1,16 +1,13 @@
 ﻿
 using Unity.Entities;
 using Unity.Mathematics;
+using Unity.Netcode;
 
 
-[Unity.Netcode.GhostComponent]
-[Unity.Netcode.GhostEnabledBit]
-public struct GameIsSimulating : IComponentData, IEnableableComponent
-{
-    
-}
-
-public struct GameReady : IComponentData,IEnableableComponent{}
+[GhostComponent]
+public struct GameIsSimulating : IComponentData {}
+[GhostComponent]
+public struct GameReady : IComponentData{}
 
 public struct GameStateTag : IComponentData{}
 
@@ -18,6 +15,7 @@ public struct Config :IComponentData
 {
     public Entity GameStatePrefab;
     public Entity VFXManagerPrefab;
+    public Entity WaveManagerPrefab;
     
     public Entity SpatialDatabasePrefab;
     public bool BuildSpatialDatabaseParallel;

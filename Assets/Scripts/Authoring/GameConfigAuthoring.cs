@@ -7,6 +7,7 @@ class GameConfigAuthoring : MonoBehaviour
     public GameObject SpatialDatabasePrefab;
     public GameObject GameStatePrefab;
     public GameObject VFXManagerLink;
+    public GameObject WaveManagerPrefab;
 
     [Header("TempSpawnPointsForSide")] 
     public Transform StartA;
@@ -42,6 +43,7 @@ class GameConfigAuthoringBaker : Baker<GameConfigAuthoring>
             SpatialDatabasePrefab = GetEntity(authoring.SpatialDatabasePrefab,TransformUsageFlags.None),
             GameStatePrefab =  GetEntity(authoring.GameStatePrefab,TransformUsageFlags.None),
             VFXManagerPrefab = GetEntity(authoring.VFXManagerLink,TransformUsageFlags.None),
+            WaveManagerPrefab = GetEntity(authoring.WaveManagerPrefab,TransformUsageFlags.None),
             
             SimulationBoundsPadding = authoring.SimulationBoundsPadding,
             SpatialDatabaseSubdivisions = authoring.SpatialDatabaseSubdivisions,

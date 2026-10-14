@@ -47,9 +47,10 @@ public partial struct ServerGameSystem : ISystem
         {
             if(clientsMap[1].PlayerEntity != Entity.Null && clientsMap[2].PlayerEntity != Entity.Null)
             {
-                Debug.Log($"Client map at 2 now setting gameReady");
+//                Debug.Log($"Client map at 2 now setting gameReady");
                 var game = SystemAPI.GetSingletonEntity<GameStateTag>();
-                SystemAPI.SetComponentEnabled<GameReady>(game,true);
+                state.EntityManager.AddComponent<GameReady>(game);
+                return;
             }
         }
         

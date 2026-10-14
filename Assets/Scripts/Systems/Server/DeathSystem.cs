@@ -21,6 +21,7 @@ partial struct DeathSystem : ISystem
     [BurstCompile]
     public void OnCreate(ref SystemState state)
     {
+        state.RequireForUpdate<ActiveWaveData>();
         _playerQ = SystemAPI.QueryBuilder().WithAll<PlayerCurrency, PlayerTag>().Build();
         state.RequireForUpdate<GameIsSimulating>();
         state.RequireForUpdate<PlayerCurrency>();
@@ -41,6 +42,8 @@ partial struct DeathSystem : ISystem
             ExplosionsManager = vfxExplosionSingleton,
             ClientsMap =  clientsMap,
             CurrencyLookup = SystemAPI.GetComponentLookup<PlayerCurrency>(false),
+            WaveManager = SystemAPI.GetSingletonEntity<ActiveWaveData>(),
+            ActiveLookup = SystemAPI.GetComponentLookup<ActiveWaveData>(false),
             ECB = SystemAPI.GetSingleton<BeginSimulationEntityCommandBufferSystem.Singleton>().CreateCommandBuffer(state.WorldUnmanaged)
         };
         state.Dependency = unitDeathJob.Schedule(state.Dependency);
@@ -58,11 +61,14 @@ partial struct DeathSystem : ISystem
     {
         //public Entity PlayerEntity;
         public ComponentLookup<PlayerCurrency> CurrencyLookup;
+        public ComponentLookup<ActiveWaveData> ActiveLookup;
         
         [ReadOnly(true)]
         public DynamicBuffer<ClientsMap> ClientsMap;
         
         public DynamicBuffer<VFXExplosionRequestEnty> ExplosionsManager;
+
+        public Entity WaveManager;
         
         public EntityCommandBuffer ECB;
         public void Execute(
@@ -96,7 +102,10 @@ partial struct DeathSystem : ISystem
                 
                 
                 //other stuff.
-
+                var wave = ActiveLookup[WaveManager];
+                wave.CurrentWaveEnemyLeft--;
+                ActiveLookup[WaveManager] = wave;
+                
                 //add to score
                 PlayerCurrency currency = CurrencyLookup[killerPlayerEntity];
                 currency.Value += unit.UnitData.Value.KillScore;

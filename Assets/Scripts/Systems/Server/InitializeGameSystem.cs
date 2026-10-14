@@ -35,23 +35,43 @@ partial struct InitializeGameSystem : ISystem
             {
                 state.EntityManager.Instantiate(config.GameStatePrefab);
             }
+            if (!SystemAPI.TryGetSingletonBuffer<VFXBulletRequestEnty>(out var bulletBuffer))
+            {
+                state.EntityManager.Instantiate(config.VFXManagerPrefab);
+            }
+            
+            //create networkMapSingleton
+            if (!SystemAPI.TryGetSingleton<SpatialDatabaseSingleton>(out var spatialDatabaseSingleton))
+            {
+                float3 simulationCubeHalfExtents = config.SimulationBoundsPadding;
+
+                Entity runtimeResourcesEntity = state.EntityManager.CreateEntity();
+                state.EntityManager.AddComponentData(runtimeResourcesEntity, new SpatialDatabaseSingleton());
+
+                CreateTargetableSpatialDatabase(ref state, in config, simulationCubeHalfExtents);
+            }
+            
+            if (!SystemAPI.TryGetSingletonEntity<WaveManager>(out var wavesingelton))
+            {
+                state.EntityManager.Instantiate(config.WaveManagerPrefab);
+            }
+
             if(!config.MustInitializeGame)
                 return;
             
-            if (SystemAPI.TryGetSingletonEntity<GameStateTag>(out var stateEntity))
+            if (!SystemAPI.TryGetSingletonEntity<GameReady>(out var stateEntity))
             {
-                if (!SystemAPI.IsComponentEnabled<GameReady>(stateEntity))
-                {
-                    return;
-                }
+                return;
             }
             
             config.MustInitializeGame = false;
+            
+            
+            
             SystemAPI.SetSingleton(config);
-            SystemAPI.SetComponentEnabled<GameIsSimulating>(stateEntity,true);
+            state.EntityManager.AddComponent<GameIsSimulating>(GameState);
             
-            var clientsMap = SystemAPI.GetSingletonBuffer<ClientsMap>();
-            
+            /*
             //spawn towers
             foreach (var spawner in SystemAPI.Query<RefRO<Spawner>>())
             {
@@ -84,21 +104,7 @@ partial struct InitializeGameSystem : ISystem
                     state.EntityManager.SetComponentData(enemy, LocalTransform.FromPositionRotationScale(
                             spawnPosition, quaternion.identity, 1f));
                 }
-            }
-
-            if (!SystemAPI.TryGetSingletonBuffer<VFXBulletRequestEnty>(out var bulletBuffer))
-            {
-                state.EntityManager.Instantiate(config.VFXManagerPrefab);
-            }
-            
-            //create networkMapSingleton
-            
-            float3 simulationCubeHalfExtents = config.SimulationBoundsPadding;
-            
-            Entity runtimeResourcesEntity = state.EntityManager.CreateEntity();
-            state.EntityManager.AddComponentData(runtimeResourcesEntity, new SpatialDatabaseSingleton());
-            
-            CreateTargetableSpatialDatabase(ref state, in config,simulationCubeHalfExtents);
+            }*/
         }
     }
 

@@ -1900,6 +1900,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 5370112594074798882, guid: ff8d95873df90d1409febe93a50c56af, type: 3}
     - target: {fileID: -7769859538572236113, guid: 6ab8170e0cbb3bf42a4b0c785781aa33, type: 3}
+      propertyPath: WaveManagerPrefab
+      value: 
+      objectReference: {fileID: 6829417367807632028, guid: 3b18f34169bcdc2448a20d837118abc0, type: 3}
+    - target: {fileID: -7769859538572236113, guid: 6ab8170e0cbb3bf42a4b0c785781aa33, type: 3}
       propertyPath: MouseHoverLayerMask.m_Bits
       value: 320
       objectReference: {fileID: 0}

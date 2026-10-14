@@ -1,3 +1,4 @@
+using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
 using Unity.Netcode;
@@ -26,6 +27,25 @@ public struct VFXExplosionRequestEnty : IBufferElementData
 {
     [GhostField] public float3 Position;
     [GhostField] public float Scale;
+}
+
+public struct WaveManager : IComponentData
+{
+    [GhostField] public int CurrentWaveIndex;
+
+    public byte WaveActive;
+
+    public float WaveScaleValue;
+    public float WaveResetTime;
+}
+
+public struct ActiveWaveData : IComponentData
+{
+    public int CurrentEnemySpawnedCount;
+    public int CurrentWaveEnemyCount; //To spawn in whole wave
+    public int CurrentWaveEnemyLeft; //Left alive //active amount
+    
+    public float WaveSpawnFrequency;
 }
 
 
