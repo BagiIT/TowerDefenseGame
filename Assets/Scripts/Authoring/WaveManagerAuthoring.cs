@@ -3,8 +3,6 @@ using UnityEngine;
 
 public class WaveManagerAuthoring : MonoBehaviour
 {
-    
-    
     private class WaveManagerAuthoringBaker : Baker<WaveManagerAuthoring>
     {
         public override void Bake(WaveManagerAuthoring authoring)
@@ -14,13 +12,17 @@ public class WaveManagerAuthoring : MonoBehaviour
             {
                 CurrentWaveIndex = 0,
                 WaveActive = 0,
-                WaveResetTime = 0f,
+                WaveResetTime = 2f,
                 WaveScaleValue = 1
             });
             AddComponent(e, new ActiveWaveData
             {
-                CurrentWaveEnemyCount = 0,
-                CurrentWaveEnemyLeft = 0,
+                PlayerAWaveEnemyCount = 0,
+                PlayerAEnemyLeft = 0,
+                
+                PlayerBWaveEnemyCount = 0,
+                PlayerBEnemyLeft = 0,
+                
                 WaveSpawnFrequency = 0f
             });
         }

@@ -41,6 +41,12 @@ public struct WaveManager : IComponentData
 
 public struct ActiveWaveData : IComponentData
 {
+    public int PlayerAWaveEnemyCount;
+    public int PlayerAEnemyLeft;
+
+    public int PlayerBWaveEnemyCount;
+    public int PlayerBEnemyLeft;
+    
     public int CurrentEnemySpawnedCount;
     public int CurrentWaveEnemyCount; //To spawn in whole wave
     public int CurrentWaveEnemyLeft; //Left alive //active amount

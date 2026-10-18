@@ -95,6 +95,9 @@ public partial struct ConstructionSystem : ISystem
             var e = ecb.Instantiate(building.Prefab);
             ecb.SetComponent(e, new GhostOwner { NetworkId = networkId.Value });
             ecb.SetComponent(e, LocalTransform.FromPosition(request.ValueRO.BuildPosition));
+            
+            var playerFaction = state.EntityManager.GetComponentData<ActorFaction>(playerEntity).Value;
+            ecb.SetComponent(e, new ActorFaction { Value = playerFaction });
             ecb.DestroyEntity(reqEntity);
         }
     }

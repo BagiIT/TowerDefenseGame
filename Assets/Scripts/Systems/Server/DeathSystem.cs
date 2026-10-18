@@ -21,9 +21,9 @@ partial struct DeathSystem : ISystem
     [BurstCompile]
     public void OnCreate(ref SystemState state)
     {
+        state.RequireForUpdate<GameIsSimulating>();
         state.RequireForUpdate<ActiveWaveData>();
         _playerQ = SystemAPI.QueryBuilder().WithAll<PlayerCurrency, PlayerTag>().Build();
-        state.RequireForUpdate<GameIsSimulating>();
         state.RequireForUpdate<PlayerCurrency>();
         state.RequireForUpdate<VFXExplosionRequestEnty>();
         state.RequireForUpdate<BeginSimulationEntityCommandBufferSystem.Singleton>();
@@ -44,6 +44,7 @@ partial struct DeathSystem : ISystem
             CurrencyLookup = SystemAPI.GetComponentLookup<PlayerCurrency>(false),
             WaveManager = SystemAPI.GetSingletonEntity<ActiveWaveData>(),
             ActiveLookup = SystemAPI.GetComponentLookup<ActiveWaveData>(false),
+            FactionLookup = SystemAPI.GetComponentLookup<ActorFaction>(),
             ECB = SystemAPI.GetSingleton<BeginSimulationEntityCommandBufferSystem.Singleton>().CreateCommandBuffer(state.WorldUnmanaged)
         };
         state.Dependency = unitDeathJob.Schedule(state.Dependency);
@@ -62,6 +63,7 @@ partial struct DeathSystem : ISystem
         //public Entity PlayerEntity;
         public ComponentLookup<PlayerCurrency> CurrencyLookup;
         public ComponentLookup<ActiveWaveData> ActiveLookup;
+        public ComponentLookup<ActorFaction> FactionLookup;
         
         [ReadOnly(true)]
         public DynamicBuffer<ClientsMap> ClientsMap;
@@ -87,6 +89,7 @@ partial struct DeathSystem : ISystem
                         Scale = 1f
                     }); 
                 }
+                
                 int killerNetworkId = health.LastDeltDamageBy;
                 if(killerNetworkId == -1)
                     return;
@@ -103,7 +106,16 @@ partial struct DeathSystem : ISystem
                 
                 //other stuff.
                 var wave = ActiveLookup[WaveManager];
-                wave.CurrentWaveEnemyLeft--;
+                Debug.Log(FactionLookup[killerPlayerEntity].Value);
+                switch (FactionLookup[killerPlayerEntity].Value)
+                {
+                    case Faction.PlayerA:
+                        wave.PlayerAEnemyLeft--;
+                        break;
+                    case Faction.PlayerB:
+                        wave.PlayerBEnemyLeft--;
+                        break;
+                }
                 ActiveLookup[WaveManager] = wave;
                 
                 //add to score

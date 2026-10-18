@@ -71,13 +71,14 @@ partial struct BuildSpatialDatabaseSystem : ISystem
     {
         public CachedSpatialDatabaseUnsafeParallel CachedSpatialDatabase;
 
-        public void Execute(Entity entity, in LocalToWorld ltw, in ActorType actorType)
+        public void Execute(Entity entity, in LocalToWorld ltw, in ActorType actorType, in ActorFaction actorFaction)
         {
             SpatialDatabaseElement element = new SpatialDatabaseElement
             {
                 Entity = entity,
                 Position = ltw.Position,
-                Team = actorType.Type,
+                Type = actorType.Type,
+                Team =  (byte)actorFaction.Value,
             };
             
             SpatialDatabase.AddToDataBaseParallel(in CachedSpatialDatabase._SpatialDatabase,

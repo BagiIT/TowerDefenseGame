@@ -32,6 +32,67 @@ Transform:
   - {fileID: 332537016537535460}
   m_Father: {fileID: 1444789008837497128}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &5060619991603198103
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3556580973868259807}
+  - component: {fileID: 5406492064750748948}
+  m_Layer: 8
+  m_Name: Decal Projector
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3556580973868259807
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5060619991603198103}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1444789008837497128}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5406492064750748948
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5060619991603198103}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0777d029ed3dffa4692f417d4aba19ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.DecalProjector
+  m_Material: {fileID: 2100000, guid: 606151b0d2421734d84ccf52e019008f, type: 2}
+  m_DrawDistance: 1000
+  m_FadeScale: 0.9
+  m_StartAngleFade: 180
+  m_EndAngleFade: 180
+  m_UVScale: {x: 1, y: 1}
+  m_UVBias: {x: 0, y: 0}
+  m_RenderingLayerMask:
+    serializedVersion: 0
+    m_Bits: 256
+  m_ScaleMode: 0
+  m_Offset: {x: 0, y: 0, z: 0.5}
+  m_Size: {x: 1, y: 1, z: 1}
+  m_FadeFactor: 1
+  m_VisibleInScene: 1
+  version: 1
+  m_DecalLayerMask: 1
 --- !u!1 &5417256677389515752
 GameObject:
   m_ObjectHideFlags: 0
@@ -140,6 +201,7 @@ GameObject:
   - component: {fileID: 5111644265739599824}
   - component: {fileID: 613669505999643638}
   - component: {fileID: 7371365393618361678}
+  - component: {fileID: 3009770934557965406}
   m_Layer: 8
   m_Name: Tesla
   m_TagString: Untagged
@@ -161,6 +223,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4975009192610000508}
+  - {fileID: 3556580973868259807}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &4231740489573284545
@@ -234,7 +297,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05d4342617beb0e44a3de9c66addac5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TypeAuthoring
-  IsTargetableByAttacks: 1
+  IsTargetableByAttacks: 0
 --- !u!114 &3854001470308032278
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248,6 +311,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerAuthoring
   TowerData: {fileID: 11400000, guid: 09954a3d203ed484488ee1e546036d35, type: 2}
+  RangeVisualGO: {fileID: 5060619991603198103}
 --- !u!114 &5111644265739599824
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -300,3 +364,16 @@ MonoBehaviour:
   MaxSendRate: 0
   SingleWorldHostInterpolationSmoothing: 1
   prefabId: 086ee835f9a09d948828bef555e76b25
+--- !u!114 &3009770934557965406
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6520537996607066115}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d11b8d9d7f0d19d499b873643c8ba801, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FactionAuthoring
+  Faction: 0

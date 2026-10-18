@@ -28,7 +28,7 @@ public struct UnitQueryCollector : ISpatialQueryCollector
         for (int i = cell.StartIndex; i < cell.StartIndex + cell.GetValidElementsCount(); i++)
         {
             SpatialDatabaseElement element = elements[i];
-            if (element.Team != QuerierTeam)
+            if (element.Team == QuerierTeam && element.Team >=2)
             {
                 float distSq = math.distancesq(QuerierPosition, element.Position);
                 if (distSq < ClosestEnemyDistanceSq)

@@ -16,13 +16,14 @@ public partial struct PlayerBuildSystem : ISystem
     [BurstCompile]
     public void OnCreate(ref SystemState state)
     {
+        state.RequireForUpdate<GameIsSimulating>();
         hologram =  Entity.Null;
         CurrentCatalogIndex = -1;
-        state.RequireForUpdate<GameIsSimulating>();
     }
     
     public void OnUpdate(ref SystemState state)
     {
+        
         var ecb = new EntityCommandBuffer(Allocator.Temp);
         foreach (var (tag,mouseData,paction,pinputData, entity) in SystemAPI.Query<PlayerTag,RefRW<PlayerMouseData>,RefRW<PlayerAction>,RefRW<PlayerInpuData>>().WithAll<GhostOwnerIsLocal>().WithEntityAccess())
         {

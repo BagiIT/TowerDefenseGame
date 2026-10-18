@@ -4,6 +4,7 @@ using Unity.Entities;
 using Unity.Mathematics;
 
 using Unity.Transforms;
+using UnityEngine;
 using Random = UnityEngine.Random;
 
 [WorldSystemFilter(WorldSystemFilterFlags.ServerSimulation)]
@@ -39,9 +40,7 @@ public partial struct ServerJoinLeaveSystem : ISystem
             var player = ecb.Instantiate(prefab);
             ecb.SetComponent(player, LocalTransform.FromPosition(new float3(Random.Range(-10,+10),0,0)));
             ecb.SetComponent(player, new Unity.Netcode.GhostOwner { NetworkId = networkId.Value });
-            //ecb.SetComponent(player, new PlayerName{ Name = request.ValueRO.PlayerName});
             ecb.AppendToBuffer(reqSrc.ValueRO.SourceConnection, new LinkedEntityGroup { Value = player });
-            
             ecb.DestroyEntity(reqEntity);
         }
         ecb.Playback(state.EntityManager);

@@ -119,63 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1001 &143177915
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1444789008837497128, guid: 5d4771f453bcaee45b46783793644346, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 21.911097
-      objectReference: {fileID: 0}
-    - target: {fileID: 1444789008837497128, guid: 5d4771f453bcaee45b46783793644346, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.5500002
-      objectReference: {fileID: 0}
-    - target: {fileID: 1444789008837497128, guid: 5d4771f453bcaee45b46783793644346, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 15.716064
-      objectReference: {fileID: 0}
-    - target: {fileID: 1444789008837497128, guid: 5d4771f453bcaee45b46783793644346, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1444789008837497128, guid: 5d4771f453bcaee45b46783793644346, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1444789008837497128, guid: 5d4771f453bcaee45b46783793644346, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1444789008837497128, guid: 5d4771f453bcaee45b46783793644346, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1444789008837497128, guid: 5d4771f453bcaee45b46783793644346, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1444789008837497128, guid: 5d4771f453bcaee45b46783793644346, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1444789008837497128, guid: 5d4771f453bcaee45b46783793644346, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6520537996607066115, guid: 5d4771f453bcaee45b46783793644346, type: 3}
-      propertyPath: m_Name
-      value: Archer
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 5d4771f453bcaee45b46783793644346, type: 3}
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -238,8 +181,8 @@ Camera:
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
-  orthographic: 0
-  orthographic size: 5
+  orthographic: 1
+  orthographic size: 20
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -263,13 +206,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: -10}
+  m_LocalRotation: {x: 0.5, y: -0.5, z: 0.5, w: 0.5}
+  m_LocalPosition: {x: 0, y: 30, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 90, y: -90, z: 0}
 --- !u!114 &330585547
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -321,7 +264,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1c6dc17b85d07db4a801e3763c69cce1, type: 3}
   m_Name: 
@@ -568,6 +511,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerUIBootstrap
   cardAsset: {fileID: 9197481963319205126, guid: b8c514de33570bb4d8837da3777a9f4d, type: 3}
+  leftData: {fileID: 11400000, guid: 8dbddbc61384cb543b30916b9025fd36, type: 2}
+  rightData: {fileID: 11400000, guid: db9e90a7834453142a09263502b5f4a4, type: 2}
 --- !u!1 &783214952
 GameObject:
   m_ObjectHideFlags: 0
@@ -1244,4 +1189,3 @@ SceneRoots:
   - {fileID: 1273042784}
   - {fileID: 749638816}
   - {fileID: 1067485780}
-  - {fileID: 143177915}

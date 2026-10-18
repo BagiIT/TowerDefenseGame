@@ -14,7 +14,7 @@ public partial struct ServerGameSystem : ISystem
 {
     private ComponentLookup<JoinedClient> _joinedClientLookup;
     
-    [BurstCompile]
+    //[BurstCompile]
     public void OnCreate(ref SystemState state)
     {
         state.RequireForUpdate<GameStateTag>();
@@ -23,9 +23,10 @@ public partial struct ServerGameSystem : ISystem
         state.RequireForUpdate<ClientsMap>();
         
         Entity randomEntity = state.EntityManager.CreateEntity();
+        uint seed = unchecked((uint)DateTime.UtcNow.Ticks);
         state.EntityManager.AddComponentData(randomEntity, new FixedRandom
         {
-            Random = Random.CreateFromIndex((uint)DateTime.Now.Millisecond),
+            Random = Random.CreateFromIndex(seed),
         });
 
         var mapSingleton = state.EntityManager.CreateSingletonBuffer<ClientsMap>();
@@ -49,7 +50,7 @@ public partial struct ServerGameSystem : ISystem
             {
 //                Debug.Log($"Client map at 2 now setting gameReady");
                 var game = SystemAPI.GetSingletonEntity<GameStateTag>();
-                state.EntityManager.AddComponent<GameReady>(game);
+                SystemAPI.SetComponentEnabled<GameReadyTag>(game,true);
                 return;
             }
         }
@@ -96,6 +97,9 @@ public partial struct ServerGameSystem : ISystem
         {
             ecb.SetComponent(playerEntity, new ActorFaction{Value = Faction.PlayerB});
         }
+        
+        ecb.SetName(playerEntity, playerName);
+        ecb.SetComponent(playerEntity, new PlayerName{Name = playerName});
             // Update the clients map
         var clientsMap = SystemAPI.GetSingletonBuffer<ClientsMap>();
         clientsMap.ElementAt(ownerNetworkId.Value).PlayerEntity = playerEntity;

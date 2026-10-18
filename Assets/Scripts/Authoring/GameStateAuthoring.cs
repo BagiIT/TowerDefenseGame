@@ -12,8 +12,9 @@ class GameStateAuthoringBaker : Baker<GameStateAuthoring>
     {
         var e = GetEntity(TransformUsageFlags.None);
         AddComponent(e, new GameStateTag());
-        //AddComponent(e,new GameIsSimulating());
-        //AddComponent(e, new GameReady());
-        
+        AddComponent(e,new GameIsSimulatingTag());
+        AddComponent(e, new GameReadyTag());
+        SetComponentEnabled<GameIsSimulatingTag>(e,false);
+        SetComponentEnabled<GameReadyTag>(e,false);
     }
 }

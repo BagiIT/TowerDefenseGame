@@ -1,6 +1,7 @@
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
+using Unity.Netcode;
 
 public enum UnitSelectionType : byte
 {
@@ -32,7 +33,6 @@ public struct TargetDetection : IComponentData
 {
     public Entity CurrentTarget;
     public UnitSelectionType SelectionType; //0 - closest, 1- furtherst, 2- first in range, 3 - lowest health... 
-    
     public float DetectionTimer;
 }
 

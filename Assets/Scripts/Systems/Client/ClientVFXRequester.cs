@@ -12,10 +12,10 @@ public partial struct ClientVFXRequester : ISystem
     [BurstCompile]
     public void OnCreate(ref SystemState state)
     {
-        state.RequireForUpdate<GameIsSimulating>();
         state.RequireForUpdate<VFXBulletRequestEnty>();
         state.RequireForUpdate<VFXExplosionRequestEnty>();
         state.RequireForUpdate<VFXBulletSingleton>();
+        state.RequireForUpdate<GameIsSimulating>();
 
     }
 

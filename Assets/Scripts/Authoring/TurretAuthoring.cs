@@ -20,6 +20,7 @@ class TurretAuthoringBaker : Baker<TurretAuthoring>
             SelectionType = authoring.TowerAuthoring.TowerData.TowerObj.Data.SelectionType,
             CurrentTarget = Entity.Null
         });
+        
         AddComponent(entity,new AttackCooldown
         {
             AttackTimer = authoring.TowerAuthoring.TowerData.TowerObj.Data.AttackDelay

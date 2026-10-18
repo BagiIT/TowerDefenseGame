@@ -59,17 +59,16 @@ partial struct InitializeGameSystem : ISystem
             if(!config.MustInitializeGame)
                 return;
             
-            if (!SystemAPI.TryGetSingletonEntity<GameReady>(out var stateEntity))
+            if (SystemAPI.TryGetSingletonEntity<GameStateTag>(out var stateEntity))
             {
-                return;
+                if (!SystemAPI.IsComponentEnabled<GameReadyTag>(stateEntity))
+                {
+                    return;
+                }
             }
-            
             config.MustInitializeGame = false;
-            
-            
-            
             SystemAPI.SetSingleton(config);
-            state.EntityManager.AddComponent<GameIsSimulating>(GameState);
+            SystemAPI.SetComponentEnabled<GameIsSimulatingTag>(GameState, true);
             
             /*
             //spawn towers

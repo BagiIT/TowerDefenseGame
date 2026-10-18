@@ -5,9 +5,14 @@ using Unity.Netcode;
 
 
 [GhostComponent]
-public struct GameIsSimulating : IComponentData {}
+[GhostEnabledBit]
+public struct GameIsSimulatingTag : IComponentData, IEnableableComponent {}
 [GhostComponent]
+[GhostEnabledBit]
+public struct GameReadyTag : IComponentData, IEnableableComponent{}
+
 public struct GameReady : IComponentData{}
+public struct GameIsSimulating : IComponentData{}
 
 public struct GameStateTag : IComponentData{}
 

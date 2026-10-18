@@ -2,6 +2,7 @@
 using Unity.Mathematics;
 using Unity.Netcode;
 using Unity.Physics;
+using Unity.Services.Matchmaker.Models;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Collider = Unity.Physics.Collider;
@@ -38,12 +39,22 @@ public partial class PlayerMouseHoverSystem : SystemBase
             PhysicsWorldSingleton ph = SystemAPI.GetSingleton<PhysicsWorldSingleton>();
             
             UnityEngine.Ray screenRay = cam.ScreenPointToRay(Mouse.current.position.ReadValue());
-            bool pointerBlocked = UIInputState.PointerOverClickable;
+            bool pointerBlocked = UIInputState.PointerOverClickable || UIInputState.PointerOverEnemy;
 
             uint layer;
             if (playerAction.ValueRO.Action == (byte)PlayerActionList.Build)
             {
                 layer = config.BuildSurfaceLayers;
+                if(UIInputState.PointerOverEnemy)
+                {
+                    PlayerUIBootstrap.Instance.AddClass(PlayerUIBootstrap.Instance.EnemyPanel, PlayerUIBootstrap.PanelBlockClass);
+                }
+                else
+                {
+                    PlayerUIBootstrap.Instance.RemoveClass(PlayerUIBootstrap.Instance.EnemyPanel, PlayerUIBootstrap.PanelBlockClass);
+                }
+                    
+                    
             }
             else if (playerAction.ValueRO.Action == (byte)PlayerActionList.Remove)
             {

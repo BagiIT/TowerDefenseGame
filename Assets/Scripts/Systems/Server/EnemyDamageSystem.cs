@@ -1,5 +1,8 @@
 ﻿using Unity.Burst;
 using Unity.Entities;
+using Unity.Netcode;
+using Unity.VisualScripting;
+using UnityEngine;
 
 [WorldSystemFilter(WorldSystemFilterFlags.ServerSimulation)]
 public partial struct EnemyDamageSystem : ISystem
@@ -12,7 +15,7 @@ public partial struct EnemyDamageSystem : ISystem
         HealthLookup = state.GetComponentLookup<Health>();
     }
 
-    [BurstCompile]
+    //[BurstCompile]
     public void OnUpdate(ref SystemState state)
     {
         HealthLookup.Update(ref state);
@@ -22,11 +25,11 @@ public partial struct EnemyDamageSystem : ISystem
             {
                 //at the end of line do damage
                 var data = tag.UnitData.Value;
-                var towerHealth = HealthLookup[tag.TargetPlayerEntity];
-                towerHealth.CurrentHealth -= 10;
-                HealthLookup[tag.TargetPlayerEntity] = towerHealth;
+                var playerHealth = HealthLookup[tag.TargetPlayerEntity];
+                playerHealth.CurrentHealth -= 10;
+                HealthLookup[tag.TargetPlayerEntity] = playerHealth;
                 health.ValueRW.CurrentHealth = 0;
-                health.ValueRW.LastDeltDamageBy = -1;
+                health.ValueRW.LastDeltDamageBy = state.EntityManager.GetComponentData<GhostOwner>(tag.TargetPlayerEntity).NetworkId;
             }
         }
     }

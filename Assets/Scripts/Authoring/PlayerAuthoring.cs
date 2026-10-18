@@ -54,5 +54,10 @@ class PlayerAuthoringBaker : Baker<PlayerAuthoring>
             MouseToWorld = float3.zero,
             TileCoord = int2.zero
         });
+        
+        AddComponent(e,new PlayerName
+        {
+            Name = ""
+        });
     }
 }

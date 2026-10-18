@@ -22,10 +22,10 @@ partial struct TestDetectionSystem : ISystem
     [BurstCompile]
     public void OnCreate(ref SystemState state)
     {
+        state.RequireForUpdate<GameIsSimulating>();
         _spatialDatabasesQuery = SystemAPI.QueryBuilder()
             .WithAll<SpatialDatabase, SpatialDatabaseCell, SpatialDatabaseElement>().Build();
         state.RequireForUpdate<Config>();
-        state.RequireForUpdate<GameIsSimulating>();
         state.RequireForUpdate<SpatialDatabaseSingleton>();
         state.RequireForUpdate(_spatialDatabasesQuery);
         state.RequireForUpdate<BeginSimulationEntityCommandBufferSystem.Singleton>();
@@ -71,6 +71,7 @@ partial struct TestDetectionSystem : ISystem
             in LocalTransform transform,
             in ActorType type,
             ref TargetDetection targetDetection,
+            ref ActorFaction towerFaction,
             EnabledRefRW<ExecuteAttack> attack,
             in Tower tower,
             ref AttackCooldown attackCooldown)
@@ -92,8 +93,8 @@ partial struct TestDetectionSystem : ISystem
             }
             if (targetDetection.DetectionTimer <= 0f)
             {
-                UnitQueryCollector collector = new UnitQueryCollector(entity, transform.Position, type.Type,
-                    data.DetectionRange, (byte)targetDetection.SelectionType);
+                UnitQueryCollector collector = new UnitQueryCollector(querierEntity: entity, querierPosition:transform.Position,querierTeam: (byte)towerFaction.Value,
+                    detectionRange:data.DetectionRange, unitSelectionType: (byte)targetDetection.SelectionType);
 
                 SpatialDatabase.QueryAABBCellProximityOrder(
                     in CachedSpatialDatabase._SpatialDatabase,
