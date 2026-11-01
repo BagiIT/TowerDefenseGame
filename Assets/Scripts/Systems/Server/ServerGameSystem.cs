@@ -14,6 +14,9 @@ public partial struct ServerGameSystem : ISystem
 {
     private ComponentLookup<JoinedClient> _joinedClientLookup;
 
+    private bool _requestDisconnect;
+    private int _disconnectedId;
+    private bool editor;
     public void OnCreate(ref SystemState state)
     {
         state.RequireForUpdate<NetworkStreamDriver>();
@@ -26,6 +29,10 @@ public partial struct ServerGameSystem : ISystem
             Random = Random.CreateFromIndex(seed),
         });
 
+        _requestDisconnect = false;
+        _disconnectedId = -1;
+        editor = false;
+        
         var mapSingleton = state.EntityManager.CreateSingletonBuffer<ClientsMap>();
         state.EntityManager.GetBuffer<ClientsMap>(mapSingleton).Add(default);
         _joinedClientLookup = state.GetComponentLookup<JoinedClient>();
@@ -45,11 +52,17 @@ public partial struct ServerGameSystem : ISystem
         var connectionEventsForTick = SystemAPI.GetSingleton<NetworkStreamDriver>().ConnectionEventsForTick;
         RefreshClientsMap(ref state, ecb, clientsMap, connectionEventsForTick);
 
-        if (!SystemAPI.HasSingleton<GameSceneReady>()) return;
-        if (!SystemAPI.TryGetSingleton(out Spawner spawner)) return;
+        if (SystemAPI.HasSingleton<GameSceneReady>() && SystemAPI.TryGetSingleton(out Spawner spawner))
+        {
+            CheckGameReady(ref state, clientsMap);
+            HandleJoinRequests(ref state, spawner.PlayerPrefab, ecb);
+        }
 
-        CheckGameReady(ref state, clientsMap);
-        HandleJoinRequests(ref state, spawner.PlayerPrefab, ecb);
+        if (_requestDisconnect)
+        {
+            _requestDisconnect = false;
+            NetcodeConnectionBridge.RaiseClientDisconnected(_disconnectedId);
+        }
     }
 
     private void SyncExistingConnections(ref SystemState state, DynamicBuffer<ClientsMap> clientsMap)
@@ -67,29 +80,23 @@ public partial struct ServerGameSystem : ISystem
 
     private void CheckGameReady(ref SystemState state, DynamicBuffer<ClientsMap> clientsMap)
     {
-        if(!SystemAPI.TryGetSingletonEntity<GameStateTag>(out var game))
+        if (!SystemAPI.TryGetSingletonEntity<GameStateTag>(out var game))
             return;
-        
-        if (clientsMap.Length < 3)
+
+        int players = 0;
+        for (int i = 1; i < clientsMap.Length; i++)
+            if (clientsMap[i].ConnectionEntity != Entity.Null)
+                players++;
+
+        if (players < 2)
         {
             if (SystemAPI.IsComponentEnabled<GameIsSimulatingTag>(game))
                 SystemAPI.SetComponentEnabled<GameIsSimulatingTag>(game, false);
-            
-            if (SystemAPI.IsComponentEnabled<GameReadyTag>(game))
-                SystemAPI.SetComponentEnabled<GameReadyTag>(game, false);
-            return;
-        }
-        if (clientsMap[1].PlayerEntity == Entity.Null || clientsMap[2].PlayerEntity == Entity.Null)
-        {
-            if (SystemAPI.IsComponentEnabled<GameIsSimulatingTag>(game))
-                SystemAPI.SetComponentEnabled<GameIsSimulatingTag>(game, false);
-            
             if (SystemAPI.IsComponentEnabled<GameReadyTag>(game))
                 SystemAPI.SetComponentEnabled<GameReadyTag>(game, false);
             return;
         }
 
-        
         if (!SystemAPI.IsComponentEnabled<GameReadyTag>(game))
             SystemAPI.SetComponentEnabled<GameReadyTag>(game, true);
     }
@@ -164,12 +171,15 @@ public partial struct ServerGameSystem : ISystem
             if (evt.State == ConnectionState.State.Disconnected)
             {
                 var networkId = evt.Id.Value;
-                Debug.Log($"[Server] Client with NetworkId {networkId} has disconnected.");
+                _requestDisconnect = true;
+                _disconnectedId = networkId;
 
                 foreach (var (ghostOwner, entity) in SystemAPI.Query<RefRO<GhostOwner>>().WithEntityAccess())
                 {
+                    Debug.Log($"Ghost owner {ghostOwner.ValueRO.NetworkId} + checking network {networkId}");
                     if (ghostOwner.ValueRO.NetworkId == networkId)
                     {
+                        
                         Debug.Log($"[Server] Found and destroying PlayerEntity {entity} for disconnected client {networkId}.");
                         ecb.DestroyEntity(entity);
                         break;

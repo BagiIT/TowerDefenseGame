@@ -30,5 +30,6 @@ class SpawnerAuthoringBaker : Baker<SpawnerAuthoring>
             TowerSpawnPoint = authoring.TowerSpawnPoint.position,
             UnitSpawnPoint = authoring.gameObject.transform.position
         });
+        AddComponent(entity, new GameSceneReady());
     }
 }

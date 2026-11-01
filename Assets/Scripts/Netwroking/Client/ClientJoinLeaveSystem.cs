@@ -17,6 +17,7 @@ public partial struct ClientRequestJoinSystem : ISystem
 
     public void OnUpdate(ref SystemState state)
     {
+        Debug.Log("CleitnRequestsk,dsmk");
         var commandBuffer = new EntityCommandBuffer(Allocator.Temp);
         foreach (var (id, entity) in SystemAPI.Query<RefRO<Unity.Netcode.NetworkId>>().WithEntityAccess()
                      .WithNone<Unity.Netcode.NetworkStreamInGame>())

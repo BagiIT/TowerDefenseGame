@@ -10,7 +10,10 @@ using Unity.Scenes;
 using Unity.Services.Core;
 using Unity.Services.Multiplayer;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.EnhancedTouch;
 using UnityEngine.SceneManagement;
+using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 
 public struct GameSceneReady : IComponentData { }
 
@@ -42,6 +45,8 @@ public class SessionGameStarter : MonoBehaviour
     [SerializeField]bool _readyInFlight;
     [SerializeField]bool _adding;
     [SerializeField]bool _starting;
+    
+    float _twoFingerTime;
 
     void Awake()
     {
@@ -49,15 +54,30 @@ public class SessionGameStarter : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         if (loadingUi != null) loadingUi.SetActive(false);
-        
-        
+    }
+    
+    void OnEnable()  => EnhancedTouchSupport.Enable();
+    void OnDisable() => EnhancedTouchSupport.Disable();
+    
+    void OnNetcodeClientDisconnected(int networkId)
+    {
+        if (!_started || _session == null || ending) return;
+        Debug.Log($"[Netcode] Client {networkId} disconnected. Ending match.");
+        _ = EndMatch();
     }
 
 
     private void Update()
     {
+        if(NetcodeConnectionBridge.TryConsume(out var networkId))
+            OnNetcodeClientDisconnected(networkId);
+        
+        
         if (!endedFlag) return;
         endedFlag = false;
+
+
+       
         //MatchEnded?.Invoke();
     }
 
@@ -203,6 +223,7 @@ public class SessionGameStarter : MonoBehaviour
         
         _session.PlayerJoined -= OnPlayerJoined;
         _session.PlayerPropertiesChanged -= Check;
+        
         _session.Changed -= Check;
         _session = null;
     }
@@ -333,6 +354,7 @@ public class SessionGameStarter : MonoBehaviour
 
     void Check()
     {
+        Debug.Log(_session.PlayerCount);
         if (_adding && IsSynced())
         {
             Debug.Log("Synced with session, hiding loading UI.");
@@ -342,7 +364,7 @@ public class SessionGameStarter : MonoBehaviour
 
         if (_started || _session == null || !_readySent) return;
         if (_session.PlayerCount < _session.MaxPlayers) return;
-
+        
         var me = _session.CurrentPlayer.Id;
         foreach (var player in _session.Players)
         {

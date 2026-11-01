@@ -1402,9 +1402,17 @@ MonoBehaviour:
   gameSceneName: Game
   subSceneName: test
   sessionType: 
-  timeoutSeconds: 30
+  timeoutSeconds: 5
   hideUiOnJoin: 1
   showLoadingWhileStarting: 0
+  ending: 0
+  endedFlag: 0
+  _started: 0
+  _subscribed: 0
+  _readySent: 0
+  _readyInFlight: 1
+  _adding: 0
+  _starting: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

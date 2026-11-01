@@ -1,4 +1,5 @@
-﻿using System.Runtime.CompilerServices;
+﻿using System;
+using System.Runtime.CompilerServices;
 using Unity.Collections.LowLevel.Unsafe;
 using Unity.Entities;
 using UnityEngine;
@@ -7,6 +8,29 @@ using Random = Unity.Mathematics.Random;
 public struct FixedRandom : IComponentData
 {
     public Random Random;
+}
+
+public static class NetcodeConnectionBridge
+{
+    static bool _pending;
+    static int _networkId;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetState() { _pending = false; }
+
+    public static void RaiseClientDisconnected(int networkId)
+    {
+        _networkId = networkId;
+        _pending = true;
+    }
+
+    public static bool TryConsume(out int networkId)
+    {
+        networkId = _networkId;
+        var had = _pending;
+        _pending = false;
+        return had;
+    }
 }
 
 public static class GameUtil
