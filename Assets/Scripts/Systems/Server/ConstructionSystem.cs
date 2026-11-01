@@ -16,6 +16,7 @@ public partial struct ConstructionSystem : ISystem
     [BurstCompile]
     public void OnCreate(ref SystemState state)
     {
+        state.RequireForUpdate<GameIsSimulating>();
         state.RequireForUpdate<EndSimulationEntityCommandBufferSystem.Singleton>();
         networkIdFromEntity = state.GetComponentLookup<Unity.Netcode.NetworkId>(true);
         _ghostOwnerFromEntity = state.GetComponentLookup<GhostOwner>(true);

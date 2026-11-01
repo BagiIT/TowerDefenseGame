@@ -20,5 +20,5 @@
         </ui:VisualElement>
         <ui:VisualElement style="flex-grow: 1; align-self: stretch; justify-content: flex-start;"/>
     </ui:VisualElement>
-    <ui:VisualElement name="PlayerCardHolder" style="flex-grow: 1; position: absolute; bottom: 25px; left: auto; right: auto; align-items: center; align-self: center; min-height: 200px; flex-direction: row;"/>
+    <ui:VisualElement name="PlayerCardHolder" style="flex-grow: 1; position: absolute; bottom: 25px; left: auto; right: auto; align-items: center; align-self: center; min-height: 200px; flex-direction: row; display: flex;"/>
 </ui:UXML>

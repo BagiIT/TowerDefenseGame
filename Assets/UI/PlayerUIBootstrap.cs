@@ -115,9 +115,8 @@ public class PlayerUIBootstrap : MonoBehaviour
 
         _uiVersion = version;
 
-        _cardContainer =
-            root.Q<VisualElement>("PlayerCardHolder");
-
+        _cardContainer = root.Q<VisualElement>("PlayerCardHolder");
+        
         _leftPanel = root.Q<VisualElement>("PlayerABlocker");
 
         _rightPanel =
@@ -482,7 +481,7 @@ public class PlayerUIBootstrap : MonoBehaviour
                 UIInputState.PointerOverClickable = false;
             });
         }
-
+        
         _refreshRequested = false;
     }
 

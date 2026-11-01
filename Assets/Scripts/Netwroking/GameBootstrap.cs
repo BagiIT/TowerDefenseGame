@@ -10,12 +10,16 @@ public class GameBootstrap : Unity.Netcode.ClientServerBootstrap
 {
     public override bool Initialize(string defaultWorldName)
     {
-        if (!DetermineIfBootstrappingEnabled())
-            return false;
+        
 
         var activeScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
         var isFrontend = activeScene.Contains("MainMenu");
-
+        Debug.Log($"[Bootstrap] Scene: '{activeScene}', Frontend: {isFrontend}");
+        
+        if (!DetermineIfBootstrappingEnabled())
+            return false;
+        
+        
         if (GameUtil.IsServerPlatform)
         {
             if (isFrontend)
@@ -56,10 +60,10 @@ public class GameBootstrap : Unity.Netcode.ClientServerBootstrap
 
             // We're not in the frontend, so load directly into whatever gameplay scene is chosen by the above bootstrap flow.
             // We may need to change scene here, so do so:
-            if (activeScene != "MainMenu")
+            /*if (activeScene != "MainMenu")
             {
                 SceneManager.LoadScene(activeScene, LoadSceneMode.Single);
-            }
+            }*/
         }
 
         return true;

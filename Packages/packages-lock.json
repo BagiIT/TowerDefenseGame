@@ -1,7 +1,7 @@
 {
   "dependencies": {
     "com.unity.ai.navigation": {
-      "version": "2.0.15",
+      "version": "2.0.16",
       "depth": 0,
       "source": "registry",
       "dependencies": {
@@ -31,6 +31,13 @@
       "depth": 0,
       "source": "builtin",
       "dependencies": {}
+    },
+    "com.unity.device-simulator.devices": {
+      "version": "1.0.1",
+      "depth": 0,
+      "source": "registry",
+      "dependencies": {},
+      "url": "https://packages.unity.com"
     },
     "com.unity.entities": {
       "version": "6.7.0",
@@ -142,12 +149,12 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.netcode": {
-      "version": "7.0.0",
+      "version": "7.1.0",
       "depth": 0,
       "source": "registry",
       "dependencies": {
         "com.unity.entities": "6.7.0",
-        "com.unity.transport": "6.5.0",
+        "com.unity.transport": "6.7.0",
         "com.unity.modules.animation": "1.0.0"
       },
       "url": "https://packages.unity.com"
@@ -214,7 +221,7 @@
       }
     },
     "com.unity.scriptablebuildpipeline": {
-      "version": "4.0.0",
+      "version": "4.0.1",
       "depth": 2,
       "source": "registry",
       "dependencies": {
@@ -271,19 +278,19 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.services.multiplayer": {
-      "version": "2.3.3",
+      "version": "2.4.1",
       "depth": 0,
       "source": "registry",
       "dependencies": {
-        "com.unity.transport": "2.7.3",
-        "com.unity.collections": "2.6.7",
-        "com.unity.services.qos": "1.4.1",
+        "com.unity.transport": "2.7.4",
+        "com.unity.collections": "2.6.8",
+        "com.unity.services.qos": "1.5.1",
         "com.unity.services.core": "1.18.0",
         "com.unity.services.wire": "1.5.1",
         "com.unity.services.deployment": "1.7.2",
         "com.unity.nuget.newtonsoft-json": "3.2.2",
         "com.unity.modules.unitywebrequest": "1.0.0",
-        "com.unity.services.authentication": "3.7.0"
+        "com.unity.services.authentication": "3.8.0"
       },
       "url": "https://packages.unity.com"
     },
@@ -301,7 +308,7 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.services.wire": {
-      "version": "1.6.0",
+      "version": "1.6.1",
       "depth": 1,
       "source": "registry",
       "dependencies": {

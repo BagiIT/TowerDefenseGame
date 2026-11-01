@@ -12,6 +12,7 @@ public partial struct ClientRequestJoinSystem : ISystem
             .WithAll<Unity.Netcode.NetworkId>()
             .WithNone<Unity.Netcode.NetworkStreamInGame>();
         state.RequireForUpdate(state.GetEntityQuery(builder));
+        state.RequireForUpdate<GameSceneReady>();
     }
 
     public void OnUpdate(ref SystemState state)

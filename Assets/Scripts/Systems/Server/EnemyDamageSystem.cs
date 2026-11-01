@@ -12,6 +12,7 @@ public partial struct EnemyDamageSystem : ISystem
     [BurstCompile]
     public void OnCreate(ref SystemState state)
     {
+        state.RequireForUpdate<GameIsSimulating>();
         HealthLookup = state.GetComponentLookup<Health>();
     }
 
@@ -25,6 +26,8 @@ public partial struct EnemyDamageSystem : ISystem
             {
                 //at the end of line do damage
                 var data = tag.UnitData.Value;
+                if(tag.TargetPlayerEntity == Entity.Null) return;
+                
                 var playerHealth = HealthLookup[tag.TargetPlayerEntity];
                 playerHealth.CurrentHealth -= 10;
                 HealthLookup[tag.TargetPlayerEntity] = playerHealth;
