@@ -50,7 +50,7 @@
     background-color: rgba(115, 26, 26, 0.784);
 }
 
-.player-side-wrong{
+.player-side-wrong {
     background-color: rgba(115, 26, 26, 0);
     transition-property: background-color;
     transition-duration: 150ms;

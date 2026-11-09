@@ -315,7 +315,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fbafb2cc1c44854a25d5e61fd58e1ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EntityNameAuthoring
-  Name: 
+  TowerData: {fileID: 11400000, guid: ee047564b70d0e746a05d3b17b386628, type: 2}
 --- !u!114 &3029756329088828198
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -394,6 +394,7 @@ MonoBehaviour:
   OptimizationMode: 0
   Importance: 1
   MaxSendRate: 0
+  SnapshotHistorySize: 0
   SingleWorldHostInterpolationSmoothing: 1
   prefabId: 5d4771f453bcaee45b46783793644346
 --- !u!114 &5989045911722954674
@@ -477,7 +478,7 @@ MonoBehaviour:
     serializedVersion: 0
     m_Bits: 256
   m_ScaleMode: 0
-  m_Offset: {x: 0, y: 0, z: 0.5}
+  m_Offset: {x: 0, y: 0, z: 0}
   m_Size: {x: 1, y: 1, z: 1}
   m_FadeFactor: 1
   m_VisibleInScene: 1

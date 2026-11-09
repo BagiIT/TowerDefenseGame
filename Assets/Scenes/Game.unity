@@ -180,7 +180,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 60
+  field of view: 62.9
   orthographic: 1
   orthographic size: 20
   m_Depth: -1
@@ -485,7 +485,7 @@ PanelRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   serializedVersion: 1
-  m_PanelSettings: {fileID: 11400000, guid: 417b8519e22707846a48f01d545c0ee9, type: 2}
+  m_PanelSettings: {fileID: 11400000, guid: 1553d88103130e94e9fda7eb5db70ce8, type: 2}
   sourceAsset: {fileID: 9197481963319205126, guid: 704a8a8041aee4342ac347476e7decec, type: 3}
   m_ParentUI: {fileID: 0}
   m_WorldSpaceSizeMode: 1
@@ -513,6 +513,9 @@ MonoBehaviour:
   cardAsset: {fileID: 9197481963319205126, guid: b8c514de33570bb4d8837da3777a9f4d, type: 3}
   leftData: {fileID: 11400000, guid: 8dbddbc61384cb543b30916b9025fd36, type: 2}
   rightData: {fileID: 11400000, guid: db9e90a7834453142a09263502b5f4a4, type: 2}
+  PanelInfoBaseClass: ui-card-info
+  PanelInfoBlockClass: ui-card-info-show
+  _selectedEntityInfoData: {fileID: 11400000, guid: 2913637e46e096242a09250b1dc306f8, type: 2}
 --- !u!1 &783214952
 GameObject:
   m_ObjectHideFlags: 0

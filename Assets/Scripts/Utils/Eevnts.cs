@@ -1,4 +1,5 @@
 using System;
+using Unity.Entities;
 using Unity.Scripting.LifecycleManagement;
 
 public static partial class UIInputState
@@ -11,3 +12,5 @@ public static class Events
 {
     public static Action<int> OnButtonClick;
 }
+
+public struct CleareSelectedEvent : IComponentData{}

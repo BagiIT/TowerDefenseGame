@@ -22,20 +22,23 @@ public class PlayerUIBootstrap : MonoBehaviour
     public PlayerUISO LeftData => leftData;
     public PlayerUISO RightData => rightData;
 
-    // Change these if your SO uses different property names.
-    private const string NamePath = "PlayerName";
-    private const string HealthPath = "PlayerHealth";
-    private const string CurrencyPath = "PlayerCurrency";
-
     public const string PanelBlockClass = "player-side-wrong-block";
     private const string PanelBaseClass = "player-side-wrong";
-
+    
+    public string PanelInfoBaseClass = "ui-card-info";
+    public string PanelInfoBlockClass = "ui-card-info-show";
+    
+    
     private PanelRenderer _panelRenderer;
 
     private VisualElement _leftPanel;
     private VisualElement _rightPanel;
     public VisualElement EnemyPanel;
     private VisualElement _cardContainer;
+
+    public VisualElement InfoCardRoot;
+
+    private Button _leaveBtn;
 
     private Label _currencyLabel;
     private Label _factionLabel;
@@ -49,6 +52,8 @@ public class PlayerUIBootstrap : MonoBehaviour
     private Entity _rightEntity = Entity.Null;
 
     private PlayerUISO _boundCurrencyData;
+    [SerializeField] public SelectedEntityInfoCardSO _selectedEntityInfoData;
+    public SelectedEntityInfoCardSO SelectedEntityInfoCardSo => _selectedEntityInfoData;
 
     private bool _uiReady;
     private bool _queryReady;
@@ -93,22 +98,15 @@ public class PlayerUIBootstrap : MonoBehaviour
 
             TryInitializeECS();
         }
-
+        
         if (_queryReady)
             RefreshPlayers();
 
         if (_uiReady && _refreshRequested)
             RebuildItems();
     }
-
-    // -----------------------------------------------
-    // PANEL RENDERER
-    // -----------------------------------------------
-
-    private void OnUiReload(
-        PanelRenderer renderer,
-        VisualElement root,
-        int version)
+    
+    private void OnUiReload(PanelRenderer renderer, VisualElement root, int version)
     {
         if (_uiVersion == version && _uiReady)
             return;
@@ -116,23 +114,57 @@ public class PlayerUIBootstrap : MonoBehaviour
         _uiVersion = version;
 
         _cardContainer = root.Q<VisualElement>("PlayerCardHolder");
-        
         _leftPanel = root.Q<VisualElement>("PlayerABlocker");
-
-        _rightPanel =
-            root.Q<VisualElement>("PlayerBBlocker");
-
+        _rightPanel = root.Q<VisualElement>("PlayerBBlocker");
         _currencyLabel = root.Q<Label>("PlayerCurrency");
-
         _factionLabel = root.Q<Label>("PlayerFaction");
-
+        
+        InfoCardRoot = root.Q<VisualElement>("SelectedInformationCard");
+        InfoCardRoot.pickingMode = PickingMode.Ignore;
+        
+        _leaveBtn = root.Q<Button>("leaveBtn");
+        
         _uiReady = true;
         _refreshRequested = true;
+
+        _leaveBtn.clicked += () =>
+        {
+            var sessionManager = FindAnyObjectByType<SessionGameStarter>();
+            if (sessionManager != null)
+            {
+                NetcodeConnectionBridge.RaiseClientDisconnected(_entityManager.GetComponentData<GhostOwner>(_player).NetworkId);
+            }
+            else
+            {
+                var em = _world.EntityManager;
+
+                using var query = em.CreateEntityQuery(ComponentType.ReadWrite<NetworkStreamConnection>());
+
+                if (!query.IsEmpty)
+                {
+                    var connection = query.GetSingletonEntity();
+                    em.AddComponent<NetworkStreamRequestDisconnect>(connection);
+                }
+            }
+        };
+        
+        _cardContainer.RegisterCallback<PointerEnterEvent>(_ =>
+        {
+            UIInputState.PointerOverClickable = true;
+        });
+
+        _cardContainer.RegisterCallback<PointerLeaveEvent>(_ =>
+        {
+            UIInputState.PointerOverClickable = false;
+        });
+
+        _cardContainer.style.display = DisplayStyle.Flex;
 
         // Fixed bindings: faction -> corresponding SO.
         BindSidePanel(_leftPanel, leftData);
         BindSidePanel(_rightPanel, rightData);
 
+        SetupInfoPanel(InfoCardRoot);
         // A new visual tree needs its currency binding.
         _boundCurrencyData = null;
         
@@ -141,9 +173,18 @@ public class PlayerUIBootstrap : MonoBehaviour
         RefreshLocalUI();
     }
 
-    private static void BindSidePanel(
-        VisualElement panel,
-        PlayerUISO data)
+    private void SetupInfoPanel(VisualElement infoCardRoot)
+    {
+        infoCardRoot.dataSource = _selectedEntityInfoData;
+        infoCardRoot.style.display = DisplayStyle.None;
+        Button closeBtn = infoCardRoot.Query<Button>("closeBtn");
+        closeBtn.clicked += () =>
+        {
+            _selectedEntityInfoData.UiClose = true;
+        };
+    }
+
+    private static void BindSidePanel(VisualElement panel, PlayerUISO data)
     {
         if (panel == null)
             return;
@@ -187,10 +228,7 @@ public class PlayerUIBootstrap : MonoBehaviour
             _world = world;
             _entityManager = world.EntityManager;
 
-            _playerQuery = _entityManager.CreateEntityQuery(
-                ComponentType.ReadOnly<PlayerTag>(),
-                ComponentType.ReadOnly<ActorFaction>()
-            );
+            _playerQuery = _entityManager.CreateEntityQuery(ComponentType.ReadOnly<PlayerTag>(), ComponentType.ReadOnly<ActorFaction>());
 
             _queryReady = true;
             _refreshRequested = true;
@@ -209,13 +247,11 @@ public class PlayerUIBootstrap : MonoBehaviour
         Entity newRight = Entity.Null;
         Entity newLocal = Entity.Null;
 
-        using var players =
-            _playerQuery.ToEntityArray(Allocator.Temp);
+        using var players = _playerQuery.ToEntityArray(Allocator.Temp);
 
         foreach (var entity in players)
         {
-            Faction faction = (Faction)_entityManager
-                .GetComponentData<ActorFaction>(entity).Value;
+            Faction faction = (Faction)_entityManager.GetComponentData<ActorFaction>(entity).Value;
 
             switch (faction)
             {
@@ -233,8 +269,7 @@ public class PlayerUIBootstrap : MonoBehaviour
 
             // Only the locally owned player has its
             // GhostOwnerIsLocal component enabled.
-            if (_entityManager.HasComponent<GhostOwnerIsLocal>(entity) &&
-                _entityManager.IsComponentEnabled<GhostOwnerIsLocal>(entity))
+            if (_entityManager.HasComponent<GhostOwnerIsLocal>(entity) && _entityManager.IsComponentEnabled<GhostOwnerIsLocal>(entity))
             {
                 newLocal = entity;
             }
@@ -331,7 +366,6 @@ public class PlayerUIBootstrap : MonoBehaviour
         // Bind only when the local SO changes.
         if (ownerData != _boundCurrencyData)
         {
-            
             _boundCurrencyData = ownerData;
 
             if (_currencyLabel != null)
@@ -470,16 +504,6 @@ public class PlayerUIBootstrap : MonoBehaviour
             _cardContainer.Add(item);
 
             item.RegisterCallback<ClickEvent>(OnCardClicked);
-
-            item.RegisterCallback<PointerEnterEvent>(_ =>
-            {
-                UIInputState.PointerOverClickable = true;
-            });
-
-            item.RegisterCallback<PointerLeaveEvent>(_ =>
-            {
-                UIInputState.PointerOverClickable = false;
-            });
         }
         
         _refreshRequested = false;

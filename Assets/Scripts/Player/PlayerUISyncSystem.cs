@@ -1,14 +1,19 @@
 ﻿using Unity.Burst;
 using Unity.Entities;
 using Unity.Netcode;
+using Unity.Transforms;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
 
 
 [WorldSystemFilter(WorldSystemFilterFlags.ClientSimulation)]
 [UpdateInGroup(typeof(PresentationSystemGroup))]
 public partial class PlayerUISyncSystem : SystemBase
 {
+    private Entity _prevSelected = Entity.Null;
+    
     protected override void OnUpdate()
     {
         var ui = PlayerUIBootstrap.Instance;
@@ -27,13 +32,75 @@ public partial class PlayerUISyncSystem : SystemBase
 
             if (data.PlayerName != playerName.ValueRO.Name.ToString())
             {
-                Debug.Log("Setting name TO : " + playerName.ValueRO.Name);
                 data.PlayerName = playerName.ValueRO.Name.ToString();
             }
-                
-            
-            
             data.PlayerCurency = currency.ValueRO.Value.ToString();
+        }
+        Entity currentSelected = Entity.Null;
+
+        foreach (var (selectedTag, type,transform,nameBlob, entity) in SystemAPI.Query<Selected, ActorType, RefRO<LocalToWorld>,RefRO<EntityName>>().WithEntityAccess())
+        {
+            currentSelected = entity;
+
+            if (entity != _prevSelected)
+            {
+                
+                ui._selectedEntityInfoData.UIDirty = true;
+            }
+
+            
+            Vector3 screenPos = Camera.main.WorldToScreenPoint(transform.ValueRO.Position);
+            if (screenPos.z > 0)
+            {
+                ui.SelectedEntityInfoCardSo.Position = RuntimePanelUtils.ScreenToPanel(ui.InfoCardRoot.panel,
+                    new Vector2(screenPos.x, Screen.height - screenPos.y));
+                ui.SelectedEntityInfoCardSo.Show = true;
+            }
+            else
+            {
+                ui.SelectedEntityInfoCardSo.Show = false;
+            }
+
+            if (ui.SelectedEntityInfoCardSo.UIDirty)
+            {
+                //set new selected entities data
+                ui.SelectedEntityInfoCardSo.EntityName = nameBlob.ValueRO.NameData.Value.Name.ToString();
+                if (SystemAPI.TryGetComponent(entity, out Tower tower))
+                {
+                    //tower entity
+                    var baseData = tower.TowerData;
+                    if (EntityManager.HasComponent<DirectAttack>(entity))
+                    {
+                        var da = EntityManager.GetComponentData<DirectAttack>(entity);
+                        ui.SelectedEntityInfoCardSo.SetDamage(baseData.Value.AttackDamage * da.DamageMultiplier);
+                    }
+                }
+            }
+           
+            
+            break;
+        }
+
+        if (currentSelected == Entity.Null)
+        {
+            ui.SelectedEntityInfoCardSo.Show = false;
+            ui.RemoveClass(ui.InfoCardRoot, ui.PanelInfoBlockClass);
+        }
+
+        if (_prevSelected != currentSelected)
+        {
+            ui.SelectedEntityInfoCardSo.Show = true;
+            ui.AddClass(ui.InfoCardRoot, ui.PanelInfoBlockClass);
+            _prevSelected = currentSelected;
+        }
+
+
+        if (ui.SelectedEntityInfoCardSo.UiClose)
+        {
+            ui.SelectedEntityInfoCardSo.UiClose = false;
+            EntityManager.CreateEntity(typeof(CleareSelectedEvent));
+            ui.SelectedEntityInfoCardSo.Show = false;
+            ui.RemoveClass(ui.InfoCardRoot, ui.PanelInfoBlockClass);
         }
     }
 }

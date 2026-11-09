@@ -166,7 +166,6 @@ partial class MouseSyncSystem : SystemBase
         var data = EntityManager.GetComponentData<Tower>(CurrentHoverEntity).TowerData.Value;
 
         targetSize = new float3((data.AttackRange * 2f),(data.AttackRange * 2f),1f);
-        Debug.Log(targetSize);
         hoverTime += SystemAPI.Time.DeltaTime;
         
         if (hoverTime < HoverTimeRequired)
@@ -180,24 +179,40 @@ partial class MouseSyncSystem : SystemBase
     
     private void HideCurrentRange()
     {
+        
         if (DecalProjector == null)
             return;
-
+        Debug.Log(DecalProjector.size);
         SetRangeVisual(ref DecalProjector, float3.zero);
         if (math.lengthsq(DecalProjector.size) <= 0.001f)
         {
             DecalProjector.size = Vector3.zero;
             DecalProjector = null;
         }
+        
+        
     }
 
     private void SetRangeVisual(ref DecalProjector projector, float3 size)
     {
         if (projector == null)
             return;
-        
+
         float delta = math.saturate(SystemAPI.Time.DeltaTime * 30f);
-        projector.size = math.lerp(projector.size, size, delta);
+
+        float3 result = math.lerp(
+            (float3)projector.size,
+            size,
+            delta
+        );
+
+        if (math.lengthsq(size) < 0.001f &&
+            math.lengthsq(result) < 0.001f)
+        {
+            result = float3.zero;
+        }
+
+        projector.size = (Vector3)result;
     }
 
 

@@ -273,41 +273,7 @@ public class SessionGameStarter : MonoBehaviour
             endedFlag = true;
         }
     }
-
-    private void OnApplicationPause(bool pauseStatus)
-    {
-        #if UNITY_ANDROID || UNITY_IOS
-            if(_session == null)return;
-
-            if (pauseStatus)
-            {
-                backgroundedAt = DateTime.UtcNow;
-                cts = new CancellationTokenSource();
-                _ = BackgroundTimer(cts.Token);
-            }
-            else
-            {
-                cts?.Cancel();
-                if ((DateTime.UtcNow - backgroundedAt).TotalSeconds >= timeoutSeconds)
-                    _ = EndMatch();
-            }
-        
-        #endif
-    }
-
-    async Task BackgroundTimer(CancellationToken cancellationToken)
-    {
-        try
-        {
-            await Task.Delay(TimeSpan.FromSeconds(timeoutSeconds), cancellationToken).ConfigureAwait(false);
-            await EndMatch();
-        }catch(TaskCanceledException){}
-    }
-
-    private void OnApplicationQuit()
-    {
-        EndMatch();
-    }
+    
 
     void OnSessionRemoved(ISession session)
     {

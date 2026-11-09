@@ -1,4 +1,6 @@
-﻿using Unity.Burst;
+﻿using System.Resources;
+using TMPro;
+using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
@@ -6,11 +8,13 @@ using Unity.Netcode;
 using Unity.Rendering;
 using Unity.Transforms;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 [WorldSystemFilter(WorldSystemFilterFlags.ClientSimulation)]
 public partial struct PlayerBuildSystem : ISystem
 {
     private Entity hologram;
+    private Entity _currentSelectedEntity;
     private int CurrentCatalogIndex;
     
     [BurstCompile]
@@ -18,6 +22,7 @@ public partial struct PlayerBuildSystem : ISystem
     {
         state.RequireForUpdate<GameIsSimulating>();
         hologram =  Entity.Null;
+        _currentSelectedEntity = Entity.Null;
         CurrentCatalogIndex = -1;
     }
     
@@ -39,13 +44,43 @@ public partial struct PlayerBuildSystem : ISystem
                 {
                     CleanUp(ecb,paction);
                 }
+
+
+                if (pinputData.ValueRO.LeftMouseButtonPressed.IsSet && _currentSelectedEntity != Entity.Null)
+                {
+                    if (mouseData.ValueRO.HoverEntity == Entity.Null)
+                    {
+                        //no hover entity click
+                        ClearSelecetedEntity(ref state);
+                        break;
+                    }
+                }
+
                 continue;
+            }
+            
+            if ((PlayerActionList)paction.ValueRO.Action != PlayerActionList.None &&
+                _currentSelectedEntity != Entity.Null)
+            {
+                ClearSelecetedEntity(ref state);
             }
 
             switch ((PlayerActionList)paction.ValueRO.Action)
             {
                 case PlayerActionList.None:
                     CleanUp(ecb, paction);
+                    if (pinputData.ValueRO.LeftMouseButtonPressed.IsSet)
+                    {
+                        if (_currentSelectedEntity != mouseData.ValueRO.HoverEntity)
+                        {
+                            //check if the new hover can be selected
+                            if(state.EntityManager.HasComponent<Selected>(mouseData.ValueRO.HoverEntity))
+                            {
+                                ToggleSelectedEntity(ref state, mouseData.ValueRO.HoverEntity);
+                                break;
+                            }
+                        }
+                    }
                     break;
                 case  PlayerActionList.Build:
                     float3 targetPos = new float3((mouseData.ValueRO.TileCoord.x), mouseData.ValueRO.MousePosition.y,
@@ -99,6 +134,12 @@ public partial struct PlayerBuildSystem : ISystem
                     break;
             }
         }
+
+        foreach (var (req, entity) in SystemAPI.Query<RefRO<CleareSelectedEvent>>().WithEntityAccess())
+        {
+            ClearSelecetedEntity(ref state);
+            ecb.DestroyEntity(entity);
+        }
         ecb.Playback(state.EntityManager);
     }
 
@@ -139,6 +180,11 @@ public partial struct PlayerBuildSystem : ISystem
             {
                 entityManager.SetComponentEnabled<MaterialMeshInfo>(child.Value, false);
             }
+
+            if (entityManager.HasComponent<CompanionComponent<DecalProjector>>(child.Value))
+            {
+                entityManager.GetComponentData<CompanionComponent<DecalProjector>>(child.Value).CompanionRef.Value.size = Vector3.zero;
+            }
         }
     }
     private void ShowHologram(EntityManager entityManager, Entity hologram)
@@ -162,5 +208,20 @@ public partial struct PlayerBuildSystem : ISystem
         
         ecb.SetComponent(hologram,LocalTransform.FromPosition(initPosition));
         ecb.AddComponent(hologram, new Hologram());
+    }
+
+    private void ToggleSelectedEntity(ref SystemState state, Entity newTargert)
+    {
+        if(_currentSelectedEntity != Entity.Null)
+            state.EntityManager.SetComponentEnabled<Selected>(_currentSelectedEntity,false);
+        state.EntityManager.SetComponentEnabled<Selected>(newTargert, true);
+        _currentSelectedEntity = newTargert;
+    }
+
+    private void ClearSelecetedEntity(ref SystemState state)
+    {
+        if(_currentSelectedEntity != Entity.Null)
+            state.EntityManager.SetComponentEnabled<Selected>(_currentSelectedEntity,false);
+        _currentSelectedEntity =  Entity.Null;
     }
 }

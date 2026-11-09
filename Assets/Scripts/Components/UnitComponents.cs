@@ -46,6 +46,17 @@ public struct Tower : IComponentData
     public BlobAssetReference<TowerData> TowerData;
 }
 
+public struct TowerUpgrade : IComponentData
+{
+    public BlobAssetReference<TowerUpgradeData> TowerUpgradeData;
+}
+
+public struct TowerUpgradeStats : IComponentData
+{
+    public int PathAIndex;
+    public int PathBIndex;
+}
+
 public struct DirectAttack : IComponentData
 {
     public float DamageMultiplier;
@@ -81,3 +92,5 @@ public struct ExecuteAttack : IComponentData, IEnableableComponent
 { }
 public struct Initialize : IComponentData, IEnableableComponent
 { }
+
+public struct Selected : IComponentData ,IEnableableComponent{}

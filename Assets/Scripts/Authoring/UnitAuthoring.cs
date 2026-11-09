@@ -6,7 +6,6 @@ using UnityEngine;
 [RequireComponent(typeof(HealthAuthoring))]
 [RequireComponent(typeof(InitializableAuthoring))]
 [RequireComponent(typeof(TypeAuthoring))]
-[RequireComponent(typeof(EntityNameAuthoring))]
 class UnitAuthoring : MonoBehaviour
 {
     public UnitDataObject UnitData;

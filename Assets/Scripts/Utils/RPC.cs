@@ -21,3 +21,9 @@ public struct ClientRemoveRequestRpc : IRpcCommand
 {
     public Entity EntityToRemove;
 }
+
+public struct ClientUpgradeRequestRpc : IRpcCommand
+{
+    public int PathIndex;
+    public int UpgradeIndex;
+}

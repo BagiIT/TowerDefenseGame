@@ -23,10 +23,23 @@ class TowerAuthoringBaker : Baker<TowerAuthoring>
         {
             TowerData = BlobAuthoringUtility.BakeToBlob(this, authoring.TowerData.TowerObj)
         });
+        AddComponent(entity, new TowerUpgradeStats
+        {
+            PathAIndex = 0,
+            PathBIndex = 0,
+        });
+        AddComponent(entity, new TowerUpgrade
+        {
+            TowerUpgradeData = BlobAuthoringUtility.BakeToBlob(this, authoring.TowerData.TowerUpgradeObj)
+        });
+        
+        
         AddComponent(entity, new RangeVisualEntity
         {
             Value = GetEntity(authoring.RangeVisualGO, TransformUsageFlags.Dynamic)
         });
         
+        AddComponent(entity, new Selected());
+        SetComponentEnabled<Selected>(entity, false);
     }
 }
