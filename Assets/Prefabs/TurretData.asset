@@ -16,6 +16,11 @@ MonoBehaviour:
   Name: TestName
   Description: 
   Icon: {fileID: 0}
+  TowerUpgradeObj:
+    PathA:
+    - {fileID: 11400000, guid: f8f84c62a9f1f3a45b125b7ecda151f8, type: 2}
+    PathB:
+    - {fileID: 11400000, guid: b35ef65a4ff3e0f4395f3bb9f038a4e2, type: 2}
   TowerObj:
     Data:
       DetectionRange: 8
