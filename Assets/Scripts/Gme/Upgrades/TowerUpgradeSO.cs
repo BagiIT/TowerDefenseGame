@@ -22,6 +22,7 @@ public struct TowerUpgradeEffectData
 
 public struct TowerUpgradeDefinition
 {
+    public FixedString64Bytes Name;
     public float ResourceCost;
     public TowerUpgradeEffectData Effects;
 }
@@ -64,6 +65,7 @@ public class TowerUpgradeDataObj : IBlobAuthoring<TowerUpgradeData>
 
             entries[i] = new TowerUpgradeDefinition
             {
+                Name =  upgrade.Name,
                 ResourceCost = upgrade.ResourceCost,
                 Effects = upgrade.Effects
             };

@@ -25,8 +25,8 @@ class TowerAuthoringBaker : Baker<TowerAuthoring>
         });
         AddComponent(entity, new TowerUpgradeStats
         {
-            PathAIndex = 0,
-            PathBIndex = 0,
+            PathAIndex = -1,
+            PathBIndex = -1,
         });
         AddComponent(entity, new TowerUpgrade
         {

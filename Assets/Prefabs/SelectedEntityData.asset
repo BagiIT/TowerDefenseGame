@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b1caad4ab8894969a0ffdd04ef3e3b86, type: 3}
   m_Name: SelectedEntityData
   m_EditorClassIdentifier: Assembly-CSharp::SelectedEntityInfoCardSO
-  _enttiyName: 1230rgtgtgHFF
+  _enttiyName: TestName42240
   _show: 1
-  _position: {x: 0, y: 0}
-  _damage: 
+  _position: {x: 818.65497, y: 763.182}
+  _damage: 'Attack Damage : 10.00'
   UiClose: 0
   ECSClose: 0
-  UIDirty: 0
+  UIDirty: 1

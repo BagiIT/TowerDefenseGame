@@ -59,7 +59,7 @@
 }
 
 .ui-card-info {
-    translate: 0 100px;
+    translate: 0 450px;
     transition-timing-function: ease-in-out;
     transition-duration: 150ms;
 }

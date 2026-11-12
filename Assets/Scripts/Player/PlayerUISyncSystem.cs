@@ -69,6 +69,13 @@ public partial class PlayerUISyncSystem : SystemBase
                 {
                     //tower entity
                     var baseData = tower.TowerData;
+
+                    if (EntityManager.HasComponent<TowerUpgradeStats>(entity))
+                    {
+                        var us = EntityManager.GetComponentData<TowerUpgradeStats>(entity);
+                        ui.SelectedEntityInfoCardSo.CurrentUpgradeCount = us.PathAIndex + 1;
+                    }
+                    
                     if (EntityManager.HasComponent<DirectAttack>(entity))
                     {
                         var da = EntityManager.GetComponentData<DirectAttack>(entity);

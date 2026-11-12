@@ -18,6 +18,7 @@ public class SelectedEntityInfoCardSO : ScriptableObject, INotifyBindablePropert
     [SerializeField] private bool _show;
     [SerializeField] private Vector2 _position;
     [SerializeField] private string _damage;
+    [SerializeField] private int _currentUpgradeCount;
     
     public bool UiClose; 
     public bool ECSClose;
@@ -86,6 +87,21 @@ public class SelectedEntityInfoCardSO : ScriptableObject, INotifyBindablePropert
         }
     }
 
+    [CreateProperty]
+    public int CurrentUpgradeCount
+    {
+        get => _currentUpgradeCount;
+        set
+        {
+            if (_currentUpgradeCount == value)
+            {
+                return;
+            }
+            _currentUpgradeCount = value;
+            Notify();
+        }
+    }
+
     public void SetDamage(float value)
     {
         Damage = "Attack Damage : " + value.ToString("F2");
@@ -94,12 +110,13 @@ public class SelectedEntityInfoCardSO : ScriptableObject, INotifyBindablePropert
     
     public void SetEntityName(string enttiyName)
     {
-        _enttiyName =  enttiyName;
+        EntityName =  enttiyName;
     }
 
     public void ResetData()
     {
-        _enttiyName = "";
+        EntityName = "";
+        Damage = "";
     }
     
     

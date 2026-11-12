@@ -53,8 +53,8 @@ public struct TowerUpgrade : IComponentData
 
 public struct TowerUpgradeStats : IComponentData
 {
-    public int PathAIndex;
-    public int PathBIndex;
+    [GhostField]public int PathAIndex;
+    [GhostField]public int PathBIndex;
 }
 
 public struct DirectAttack : IComponentData

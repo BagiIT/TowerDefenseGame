@@ -41,54 +41,83 @@ public partial struct ServerUpgradeSystem : ISystem
             var money = state.EntityManager.GetComponentDataRW<PlayerCurrency>(playerEntity);
             var upgradeProgress = state.EntityManager.GetComponentDataRW<TowerUpgradeStats>(req.ValueRO.TowerEntity);
             var towerUpgrades = state.EntityManager.GetComponentData<TowerUpgrade>(req.ValueRO.TowerEntity);
-            var currentIndex = -1;
-            BlobArray<TowerUpgradeDefinition> path = new BlobArray<TowerUpgradeDefinition>();
+            var nextIndex = -1;
+            
             switch (req.ValueRO.IsPathA)
             {
                 case 0:
-                    path = towerUpgrades.TowerUpgradeData.Value.PathB;
-                    currentIndex = upgradeProgress.ValueRO.PathBIndex;
+                    nextIndex = upgradeProgress.ValueRO.PathBIndex;
+                    nextIndex++;
+                    
+                    if(nextIndex >= towerUpgrades.TowerUpgradeData.Value.PathB.Length)
+                    {
+                        Debug.Log("index above got path lenght");
+                        ecb.DestroyEntity(reqEntity);
+                        continue;
+                    }
+                    
+                    if (money.ValueRO.Value >= towerUpgrades.TowerUpgradeData.Value.PathB[nextIndex].ResourceCost)
+                    {
+                        //can upgrade
+                        money.ValueRW.Value -= towerUpgrades.TowerUpgradeData.Value.PathB[nextIndex].ResourceCost;
+                        Debug.Log(towerUpgrades.TowerUpgradeData.Value.PathB[nextIndex].ResourceCost + " " +towerUpgrades.TowerUpgradeData.Value.PathB[nextIndex].Name);
+                        upgradeProgress.ValueRW.PathBIndex++;
+                        
+                        //apply effects
+                
+                    }
+                    else
+                    {
+                        Debug.Log("money not passed");
+                        //cant upgrade not enough money
+                        ecb.DestroyEntity(reqEntity);
+                        continue;
+                    }
                     break;
                 case 1:
-                    path = towerUpgrades.TowerUpgradeData.Value.PathA;
-                    currentIndex = upgradeProgress.ValueRO.PathAIndex;
+                    nextIndex = upgradeProgress.ValueRO.PathAIndex;
+                    nextIndex++;
+
+                    if(nextIndex >= towerUpgrades.TowerUpgradeData.Value.PathA.Length)
+                    {
+                        Debug.Log("index above got path lenght");
+                        ecb.DestroyEntity(reqEntity);
+                        continue;
+                    }
+                    
+                    if (money.ValueRO.Value >= towerUpgrades.TowerUpgradeData.Value.PathA[nextIndex].ResourceCost)
+                    {
+                        //can upgrade
+                        money.ValueRW.Value -= towerUpgrades.TowerUpgradeData.Value.PathA[nextIndex].ResourceCost;
+                        Debug.Log(towerUpgrades.TowerUpgradeData.Value.PathA[nextIndex].ResourceCost + " " + towerUpgrades.TowerUpgradeData.Value.PathA[nextIndex].Name);
+                        upgradeProgress.ValueRW.PathAIndex++;
+
+                        //apply effects
+
+                    }
+                    else
+                    {
+                        Debug.Log("money not passed");
+                        //cant upgrade not enough money
+                        ecb.DestroyEntity(reqEntity);
+                        continue;
+                    }
                     break;
             }
+            /*
             if (path.Length == 0 )
             {
                 Debug.Log("paht == 0");
                 ecb.DestroyEntity(reqEntity);
                 continue;
             }
-            if(currentIndex >= path.Length)
+            if(nextIndex >= path.Length)
             {
                 Debug.Log("index above got path lenght");
                 ecb.DestroyEntity(reqEntity);
                 continue;
-            }
-            if (money.ValueRO.Value >= path[currentIndex].ResourceCost)
-            {
-                //can upgrade
-                money.ValueRW.Value -= path[currentIndex].ResourceCost;
-                if (req.ValueRO.IsPathA == 1)
-                {
-                    upgradeProgress.ValueRW.PathAIndex++;
-                }
-                else
-                {
-                    upgradeProgress.ValueRW.PathBIndex++;
-                }
-                
-                //apply effects
-                
-            }
-            else
-            {
-                Debug.Log("money not passed");
-                //cant upgrade not enough money
-                ecb.DestroyEntity(reqEntity);
-                continue;
-            }
+            }*/
+            
             
             
             ecb.DestroyEntity(reqEntity);

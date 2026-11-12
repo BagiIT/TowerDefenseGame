@@ -182,6 +182,9 @@ public class PlayerUIBootstrap : MonoBehaviour
         {
             _selectedEntityInfoData.UiClose = true;
         };
+
+        SegmentedBar pathA = infoCardRoot.Query<SegmentedBar>("");
+        SegmentedBar pathB = infoCardRoot.Query<SegmentedBar>("");
     }
 
     private static void BindSidePanel(VisualElement panel, PlayerUISO data)

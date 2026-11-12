@@ -22,18 +22,20 @@
             </ui:Label>
         </ui:VisualElement>
     </ui:VisualElement>
-    <ui:VisualElement name="PlayerCardHolder" style="display: none; background-color: rgba(0, 0, 0, 0.078); border-top-left-radius: 0; border-top-right-radius: 0; margin-left: 0; margin-top: 0; margin-right: 0; margin-bottom: 0; padding-top: 15px; padding-right: 15px; padding-bottom: 0; padding-left: 15px; row-gap: 0; column-gap: 25px; flex-grow: 1; align-items: flex-start; justify-content: center; max-width: 100px; position: relative; border-bottom-right-radius: 0; border-bottom-left-radius: 0; backdrop-filter: blur(10); border-left-width: 2px; border-right-width: 2px; border-left-color: rgb(0, 0, 0); border-right-color: rgb(0, 0, 0); border-top-color: rgb(0, 0, 0); border-bottom-color: rgb(0, 0, 0);">
-        <ui:Instance template="TowerCardPrefab"/>
-        <ui:Instance template="TowerCardPrefab"/>
-        <ui:Instance template="TowerCardPrefab"/>
-    </ui:VisualElement>
     <ui:VisualElement name="leaveHolder" style="position: absolute; right: 0; top: auto; bottom: 0;">
         <ui:Button text="leave&#10;" name="leaveBtn"/>
     </ui:VisualElement>
-    <ui:Instance template="SelectedInfoCard" name="SelectedInformationCard" class="ui-card-info" style="position: absolute; bottom: 0; left: 300px; visibility: visible;">
+    <ui:Instance template="SelectedInfoCard" name="SelectedInformationCard" class="ui-card-info" style="bottom: 0; left: 0; visibility: visible; position: absolute; width: 830px;">
         <Bindings>
             <ui:DataBinding property="style.display" data-source="project://database/Assets/Prefabs/SelectedEntityData.asset?fileID=11400000&amp;guid=2913637e46e096242a09250b1dc306f8&amp;type=2#SelectedEntityData" data-source-path="Show" binding-mode="ToTarget" source-to-ui-converters="BoolToDisplay"/>
         </Bindings>
         <ui:VisualElement style="flex-grow: 1; align-self: stretch; justify-content: flex-start;"/>
     </ui:Instance>
+    <ui:VisualElement name="PlayerCardHolder" style="display: flex; background-color: rgba(0, 0, 0, 0.078); border-top-left-radius: 0; border-top-right-radius: 0; margin-left: 0; margin-top: 0; margin-right: 0; margin-bottom: 0; padding-top: 15px; padding-right: 15px; padding-bottom: 0; padding-left: 15px; row-gap: 0; column-gap: 25px; flex-grow: 1; align-items: flex-start; justify-content: flex-start; max-width: 100px; position: relative; border-bottom-right-radius: 0; border-bottom-left-radius: 0; backdrop-filter: blur(10); border-left-width: 2px; border-right-width: 2px; border-left-color: rgb(0, 0, 0); border-right-color: rgb(0, 0, 0); border-top-color: rgb(0, 0, 0); border-bottom-color: rgb(0, 0, 0);">
+        <ui:VisualElement style="flex-grow: 0.3; min-height: 3px;"/>
+        <ui:Instance template="TowerCardPrefab"/>
+        <ui:Instance template="TowerCardPrefab"/>
+        <ui:Instance template="TowerCardPrefab"/>
+        <ui:VisualElement style="flex-grow: 1;"/>
+    </ui:VisualElement>
 </ui:UXML>

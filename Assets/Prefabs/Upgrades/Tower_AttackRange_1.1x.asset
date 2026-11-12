@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Tower_AttackRange_1.1x
   m_EditorClassIdentifier: Assembly-CSharp::TowerUpgradeSO
   Name: Attack Speed Incress
-  AttackDamage: 0
-  AttackRange: 0.1
-  AttackSpeed: 0
+  ResourceCost: 10
+  Effects:
+    DamageBonus: 0
+    RnageBonus: 0
+    AttackSpeedBonus: 0
