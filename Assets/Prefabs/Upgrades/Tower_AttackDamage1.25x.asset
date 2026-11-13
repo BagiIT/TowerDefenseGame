@@ -15,6 +15,6 @@ MonoBehaviour:
   Name: Attack Damage Incress
   ResourceCost: 100
   Effects:
-    DamageBonus: 0
+    DamageBonus: 1.25
     RnageBonus: 0
     AttackSpeedBonus: 0

@@ -71,6 +71,7 @@ MonoBehaviour:
   OptimizationMode: 0
   Importance: 1
   MaxSendRate: 0
+  SnapshotHistorySize: 0
   SingleWorldHostInterpolationSmoothing: 1
   prefabId: f4ebf256220623741928ce5ac834574e
 --- !u!114 &1730737984200539228
@@ -85,3 +86,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 93e96a85a7f1ab84ebbf0b4f0eb4b677, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameStateAuthoring
+  ReturnToLobbySeconds: 5

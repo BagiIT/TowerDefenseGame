@@ -3,6 +3,14 @@ using Unity.Entities;
 using Unity.Mathematics;
 using Unity.Netcode;
 
+public enum GamePhase : byte
+{
+    Waiting,
+    Playing,
+    Ended,
+    Closing
+}
+
 public struct SpatialDatabaseSingleton : IComponentData
 {
     public Entity TargetableSpatialDatabase;
@@ -52,6 +60,14 @@ public struct ActiveWaveData : IComponentData
     public int CurrentWaveEnemyLeft; //Left alive //active amount
     
     public float WaveSpawnFrequency;
+}
+
+public struct MatchState : IComponentData
+{
+    [GhostField] public GamePhase Phase;
+
+    [GhostField] public int WinningPlayerId;
+    [GhostField] public float ReturnToMenuSeconds;
 }
 
 

@@ -163,9 +163,9 @@ partial class MouseSyncSystem : SystemBase
         }
 
         DecalProjector = decalp;
-        var data = EntityManager.GetComponentData<Tower>(CurrentHoverEntity).TowerData.Value;
-
-        targetSize = new float3((data.AttackRange * 2f),(data.AttackRange * 2f),1f);
+        var data = EntityManager.GetComponentData<AttackRange>(CurrentHoverEntity).Range;
+        
+        targetSize = new float3((data * 2f),(data* 2f),1f);
         hoverTime += SystemAPI.Time.DeltaTime;
         
         if (hoverTime < HoverTimeRequired)

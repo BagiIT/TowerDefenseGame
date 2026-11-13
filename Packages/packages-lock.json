@@ -99,12 +99,10 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.ide.visualstudio": {
-      "version": "2.0.26",
+      "version": "2.0.29",
       "depth": 0,
       "source": "registry",
-      "dependencies": {
-        "com.unity.test-framework": "1.1.33"
-      },
+      "dependencies": {},
       "url": "https://packages.unity.com"
     },
     "com.unity.inputsystem": {
@@ -221,7 +219,7 @@
       }
     },
     "com.unity.scriptablebuildpipeline": {
-      "version": "4.0.1",
+      "version": "4.0.2",
       "depth": 2,
       "source": "registry",
       "dependencies": {
@@ -238,7 +236,7 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.services.authentication": {
-      "version": "3.8.0",
+      "version": "3.8.1",
       "depth": 1,
       "source": "registry",
       "dependencies": {
@@ -308,7 +306,7 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.services.wire": {
-      "version": "1.6.1",
+      "version": "1.6.2",
       "depth": 1,
       "source": "registry",
       "dependencies": {
@@ -386,7 +384,7 @@
       }
     },
     "com.unity.visualscripting": {
-      "version": "1.9.12",
+      "version": "1.9.13",
       "depth": 0,
       "source": "registry",
       "dependencies": {

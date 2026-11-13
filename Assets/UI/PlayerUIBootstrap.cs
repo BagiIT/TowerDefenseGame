@@ -1,4 +1,5 @@
 
+using TMPro;
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Netcode;
@@ -147,16 +148,8 @@ public class PlayerUIBootstrap : MonoBehaviour
                 }
             }
         };
-        
-        _cardContainer.RegisterCallback<PointerEnterEvent>(_ =>
-        {
-            UIInputState.PointerOverClickable = true;
-        });
 
-        _cardContainer.RegisterCallback<PointerLeaveEvent>(_ =>
-        {
-            UIInputState.PointerOverClickable = false;
-        });
+        AddMouseHover(_cardContainer);
 
         _cardContainer.style.display = DisplayStyle.Flex;
 
@@ -183,8 +176,28 @@ public class PlayerUIBootstrap : MonoBehaviour
             _selectedEntityInfoData.UiClose = true;
         };
 
-        SegmentedBar pathA = infoCardRoot.Query<SegmentedBar>("");
-        SegmentedBar pathB = infoCardRoot.Query<SegmentedBar>("");
+        var infoCard = infoCardRoot.Q<VisualElement>("InfoCard");
+        var upgradeCards = infoCardRoot.Q<VisualElement>("UpgradeCard");
+        AddMouseHover(infoCard);
+        AddMouseHover(upgradeCards);
+
+        var pathAHolder = upgradeCards.Q<TemplateContainer>("PathAHolder");
+        var pathBHolder = upgradeCards.Q<TemplateContainer>("PathBHolder");
+ 
+        var pathABar = pathAHolder.Q<SegmentedBar>("UpgradeBar");
+        var pathBBar = pathBHolder.Q<SegmentedBar>("UpgradeBar");
+        
+        var pathAButton = pathAHolder.Q<Button>("upgradeButton");
+        var  pathBButton = pathBHolder.Q<Button>("upgradeButton");
+        
+        BindBarValue(pathABar, nameof(_selectedEntityInfoData.PathACurrentUpgradeCount));
+        BindBarValue(pathBBar, nameof(_selectedEntityInfoData.PathBCurrentUpgradeCount));
+        
+        BindBarSegment(pathABar, nameof(_selectedEntityInfoData.PathAUpgradeCount));
+        BindBarSegment(pathBBar, nameof(_selectedEntityInfoData.PathBUpgradeCount));
+        
+        BindBarButton(pathAButton, 1);
+        BindBarButton(pathBButton, 0);
     }
 
     private static void BindSidePanel(VisualElement panel, PlayerUISO data)
@@ -211,6 +224,38 @@ public class PlayerUIBootstrap : MonoBehaviour
             dataSourcePath = new PropertyPath(propertyPath),
             bindingMode = BindingMode.ToTarget
         });
+    }
+
+    private static void BindBarValue(SegmentedBar bar, string propertyPath)
+    {
+        if (bar == null)
+            return;
+
+        bar.SetBinding("value", new DataBinding
+        {
+            dataSourcePath = new PropertyPath(propertyPath),
+            bindingMode = BindingMode.ToTarget
+        });
+    }
+
+    private static void BindBarSegment(SegmentedBar bar, string propertyPath)
+    {
+        if (bar == null)
+            return;
+        
+        bar.SetBinding("segmentCount", new DataBinding
+        {
+            dataSourcePath = new PropertyPath(propertyPath),
+            bindingMode = BindingMode.ToTarget
+        });
+    }
+
+    private void BindBarButton(Button button, byte IsASide)
+    {
+        button.clicked += () =>
+        {
+            Events.OnUpgradeButtonClick?.Invoke(IsASide);
+        };
     }
 
     // -----------------------------------------------
@@ -577,5 +622,18 @@ public class PlayerUIBootstrap : MonoBehaviour
             return;
 
         element.RemoveFromClassList(className);
+    }
+
+    private void AddMouseHover(VisualElement root)
+    {
+        root.RegisterCallback<PointerEnterEvent>(_ =>
+        {
+            UIInputState.PointerOverClickable = true;
+        });
+
+        root.RegisterCallback<PointerLeaveEvent>(_ =>
+        {
+            UIInputState.PointerOverClickable = false;
+        });
     }
 }

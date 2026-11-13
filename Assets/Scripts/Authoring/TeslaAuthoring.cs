@@ -22,6 +22,11 @@ class TeslaAuthoringBaker : Baker<TeslaAuthoring>
         {
             AttackTimer = authoring.TowerAuthoring.TowerData.TowerObj.Data.AttackDelay
         });
+        AddComponent(entity, new AttackRange
+        {
+            Range = authoring.TowerAuthoring.TowerData.TowerObj.Data.AttackRange,
+            RangeMultiplier = 1f
+        });
         AddComponent(entity,new AOE_Attack
         {
             DamageMultiplier = 1f,

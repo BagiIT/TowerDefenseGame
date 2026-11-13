@@ -25,6 +25,11 @@ class TurretAuthoringBaker : Baker<TurretAuthoring>
         {
             AttackTimer = authoring.TowerAuthoring.TowerData.TowerObj.Data.AttackDelay
         });
+        AddComponent(entity, new AttackRange
+        {
+            Range = authoring.TowerAuthoring.TowerData.TowerObj.Data.AttackRange,
+            RangeMultiplier = 1f
+        });
         AddComponent(entity, new DirectAttack
         {
             DamageMultiplier = 1f

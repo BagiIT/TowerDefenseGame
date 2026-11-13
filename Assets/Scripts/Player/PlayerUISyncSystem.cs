@@ -13,7 +13,18 @@ using UnityEngine.UIElements;
 public partial class PlayerUISyncSystem : SystemBase
 {
     private Entity _prevSelected = Entity.Null;
-    
+    private Entity _playerEntity = Entity.Null;
+    private Entity _towerEntity = Entity.Null;
+
+    protected override void OnStartRunning()
+    {
+        Events.OnUpgradeButtonClick += OnUpgradeClicked;
+    }
+    protected override void OnStopRunning()
+    {
+        Events.OnUpgradeButtonClick -= OnUpgradeClicked;
+    }
+
     protected override void OnUpdate()
     {
         var ui = PlayerUIBootstrap.Instance;
@@ -22,6 +33,8 @@ public partial class PlayerUISyncSystem : SystemBase
         
         foreach (var (tag,health,currency,faction,playerName,entity) in SystemAPI.Query<PlayerTag,RefRO<Health>,RefRO<PlayerCurrency>,RefRO<ActorFaction>,RefRO<PlayerName>>().WithEntityAccess())
         {
+            _playerEntity = entity;
+            
             if(!ui.TryGetData(World,entity, out PlayerUISO data))
                 continue;
             
@@ -69,11 +82,22 @@ public partial class PlayerUISyncSystem : SystemBase
                 {
                     //tower entity
                     var baseData = tower.TowerData;
+                    _towerEntity = entity;
 
-                    if (EntityManager.HasComponent<TowerUpgradeStats>(entity))
+                    if (EntityManager.HasComponent<AttackRange>(entity))
+                    {
+                        var ar = EntityManager.GetComponentData<AttackRange>(entity);
+                        ui._selectedEntityInfoData.SetRange(ar.Range);
+                    }
+                    
+                    if (EntityManager.HasComponent<TowerUpgradeStats>(entity) && EntityManager.HasComponent<TowerUpgrade>(entity))
                     {
                         var us = EntityManager.GetComponentData<TowerUpgradeStats>(entity);
-                        ui.SelectedEntityInfoCardSo.CurrentUpgradeCount = us.PathAIndex + 1;
+                        var tu = EntityManager.GetComponentData<TowerUpgrade>(entity);
+                        ui.SelectedEntityInfoCardSo.PathACurrentUpgradeCount = us.PathAIndex + 1;
+                        ui.SelectedEntityInfoCardSo.PathBCurrentUpgradeCount = us.PathBIndex + 1;
+                        ui.SelectedEntityInfoCardSo.PathAUpgradeCount = tu.TowerUpgradeData.Value.PathA.Length;
+                        ui.SelectedEntityInfoCardSo.PathBUpgradeCount = tu.TowerUpgradeData.Value.PathB.Length;
                     }
                     
                     if (EntityManager.HasComponent<DirectAttack>(entity))
@@ -109,5 +133,21 @@ public partial class PlayerUISyncSystem : SystemBase
             ui.SelectedEntityInfoCardSo.Show = false;
             ui.RemoveClass(ui.InfoCardRoot, ui.PanelInfoBlockClass);
         }
+    }
+    
+    private void OnUpgradeClicked(byte IsASide)
+    {
+        if(_playerEntity == Entity.Null || _towerEntity == Entity.Null)
+            return;
+
+        var req = new RequestUpgradeEvent
+        {
+            IsPathA = IsASide,
+            playerEntity = _playerEntity,
+            towerEntity = _towerEntity
+        };
+
+        var e = EntityManager.CreateEntity();
+        EntityManager.AddComponentData(e, req);
     }
 }

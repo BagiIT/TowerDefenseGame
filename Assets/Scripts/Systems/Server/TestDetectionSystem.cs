@@ -74,7 +74,8 @@ partial struct TestDetectionSystem : ISystem
             ref ActorFaction towerFaction,
             EnabledRefRW<ExecuteAttack> attack,
             in Tower tower,
-            ref AttackCooldown attackCooldown)
+            ref AttackCooldown attackCooldown,
+            ref AttackRange attackRange)
         {
             TowerData data = tower.TowerData.Value;
 
@@ -94,14 +95,14 @@ partial struct TestDetectionSystem : ISystem
             if (targetDetection.DetectionTimer <= 0f)
             {
                 UnitQueryCollector collector = new UnitQueryCollector(querierEntity: entity, querierPosition:transform.Position,querierTeam: (byte)towerFaction.Value,
-                    detectionRange:data.DetectionRange, unitSelectionType: (byte)targetDetection.SelectionType);
+                    detectionRange:attackRange.Range, unitSelectionType: (byte)targetDetection.SelectionType);
 
                 SpatialDatabase.QueryAABBCellProximityOrder(
                     in CachedSpatialDatabase._SpatialDatabase,
                     in CachedSpatialDatabase._SpatialDatabaseCells,
                     in CachedSpatialDatabase._SpatialDatabaseElements,
                     transform.Position,
-                    new float3(data.DetectionRange),
+                    new float3(attackRange.Range),
                     ref collector);
                 
                 targetDetection.CurrentTarget = collector.ClosestEnemy.Entity;

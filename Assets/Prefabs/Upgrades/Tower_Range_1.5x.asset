@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 46ea7951fc87abc40a0248652fb02baa, type: 3}
-  m_Name: Tower_AttackDamage1.25x 1
+  m_Name: Tower_Range_1.5x
   m_EditorClassIdentifier: Assembly-CSharp::TowerUpgradeSO
-  Name: Attack Damage Incress
-  ResourceCost: 50
+  Name: Tower Range Upgrade
+  ResourceCost: 25
   Effects:
     DamageBonus: 0
-    RnageBonus: 0
+    RnageBonus: 1.5
     AttackSpeedBonus: 0

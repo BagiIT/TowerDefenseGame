@@ -46,8 +46,9 @@ public partial struct PlayerBuildSystem : ISystem
                 }
 
 
-                if (pinputData.ValueRO.LeftMouseButtonPressed.IsSet && _currentSelectedEntity != Entity.Null)
+                if (pinputData.ValueRO.LeftMouseButtonPressed.IsSet && _currentSelectedEntity != Entity.Null && !UIInputState.PointerOverClickable)
                 {
+                    Debug.Log(UIInputState.PointerOverClickable + " mdsamkdkm " + UIInputState.PointerOverEnemy + " DSOADOSK");
                     if (mouseData.ValueRO.HoverEntity == Entity.Null)
                     {
                         //no hover entity click

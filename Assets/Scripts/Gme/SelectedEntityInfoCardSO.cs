@@ -19,10 +19,85 @@ public class SelectedEntityInfoCardSO : ScriptableObject, INotifyBindablePropert
     [SerializeField] private Vector2 _position;
     [SerializeField] private string _damage;
     [SerializeField] private int _currentUpgradeCount;
+    [SerializeField] private string _attackRange;
+    
+    
+    [SerializeField] private int _pathAUpgradeCount;
+    [SerializeField] private int _pathBUpgradeCount;
+    [SerializeField] private int _pathACurrentUpgradeCount;
+    [SerializeField] private int _pathBCurrentUpgradeCount;
     
     public bool UiClose; 
     public bool ECSClose;
     public bool UIDirty;
+
+
+    [CreateProperty]
+    public string AttackRange
+    {
+        get => _attackRange;
+        set
+        {
+            if (_attackRange == value)
+                return;
+            _attackRange = value;
+            Notify();
+        }
+    }
+    
+    [CreateProperty]
+    public int PathAUpgradeCount
+    {
+        get => _pathAUpgradeCount;
+        set
+        {
+            if (_pathAUpgradeCount == value)
+                return;
+            _pathAUpgradeCount = value;
+            Notify();
+        }
+    }
+
+    [CreateProperty]
+    public int PathACurrentUpgradeCount
+    {
+        get => _pathACurrentUpgradeCount;
+        set
+        {
+            if (_pathACurrentUpgradeCount == value)
+                return;
+            _pathACurrentUpgradeCount = value;
+            Notify();
+        }
+    }
+
+    [CreateProperty]
+    public int PathBCurrentUpgradeCount
+    {
+        get => _pathBCurrentUpgradeCount;
+        set
+        {
+            if (_pathBCurrentUpgradeCount == value)
+                return;
+            _pathBCurrentUpgradeCount = value;
+            Notify();
+        }
+    }
+
+    [CreateProperty]
+    public int PathBUpgradeCount
+    {
+        get => _pathBUpgradeCount;
+        set
+        {
+            if (_pathBUpgradeCount == value)
+                return;
+            _pathBUpgradeCount = value;
+            Notify();
+        }
+    }
+    
+    
     
     [CreateProperty]
     public string EntityName
@@ -106,6 +181,15 @@ public class SelectedEntityInfoCardSO : ScriptableObject, INotifyBindablePropert
     {
         Damage = "Attack Damage : " + value.ToString("F2");
     }
+
+    public void SetRange(float value)
+    {
+        AttackRange = "Attack Range : " + value.ToString("F2");
+    }
+
+    public void SetAttackTime(float value)
+    {
+    }
     
     
     public void SetEntityName(string enttiyName)
@@ -118,6 +202,8 @@ public class SelectedEntityInfoCardSO : ScriptableObject, INotifyBindablePropert
         EntityName = "";
         Damage = "";
     }
+    
+    
     
     
 }

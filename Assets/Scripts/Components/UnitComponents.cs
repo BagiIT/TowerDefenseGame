@@ -41,6 +41,12 @@ public struct AttackCooldown : IComponentData
     public float AttackTimer;
 }
 
+public struct AttackRange : IComponentData
+{
+    [GhostField] public float RangeMultiplier;
+    [GhostField]public float Range;
+}
+
 public struct Tower : IComponentData
 {
     public BlobAssetReference<TowerData> TowerData;
@@ -59,19 +65,19 @@ public struct TowerUpgradeStats : IComponentData
 
 public struct DirectAttack : IComponentData
 {
-    public float DamageMultiplier;
+    [GhostField]public float DamageMultiplier;
 }
 public struct ProjectileAttack : IComponentData
 {
     public Entity ProjectilePrefab;
-    public float ProjectilesPerShotMultiplier;
-    public float ProjectileSpeedMultiplier;
-    public float DamageMultiplier;
+    [GhostField]public float ProjectilesPerShotMultiplier;
+    [GhostField]public float ProjectileSpeedMultiplier;
+    [GhostField]public float DamageMultiplier;
 }
 
 public struct AOE_Attack : IComponentData
 {
-    public float DamageMultiplier;
+    [GhostField]public float DamageMultiplier;
     public float Radius;
 }
 
@@ -80,7 +86,7 @@ public struct Attacker : IComponentData
     public float AttackTimer;
     public float DetectionTimer;
     public byte TargetIsTower;
-    public float DamageMultiplier;
+    [GhostField]public float DamageMultiplier;
     
 }
 

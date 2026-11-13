@@ -16,5 +16,5 @@ MonoBehaviour:
   ResourceCost: 10
   Effects:
     DamageBonus: 0
-    RnageBonus: 0
+    RnageBonus: 1.1
     AttackSpeedBonus: 0

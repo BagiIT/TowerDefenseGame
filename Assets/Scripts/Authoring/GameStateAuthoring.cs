@@ -3,7 +3,7 @@ using UnityEngine;
 
 class GameStateAuthoring : MonoBehaviour
 {
-    
+    public float ReturnToLobbySeconds;
 }
 
 class GameStateAuthoringBaker : Baker<GameStateAuthoring>
@@ -16,5 +16,12 @@ class GameStateAuthoringBaker : Baker<GameStateAuthoring>
         AddComponent(e, new GameReadyTag());
         SetComponentEnabled<GameIsSimulatingTag>(e,false);
         SetComponentEnabled<GameReadyTag>(e,false);
+        
+        AddComponent(e, new MatchState
+        {
+            ReturnToMenuSeconds = authoring.ReturnToLobbySeconds,
+            Phase = GamePhase.Waiting,
+            WinningPlayerId = -1
+        });
     }
 }

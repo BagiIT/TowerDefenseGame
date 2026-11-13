@@ -5,10 +5,6 @@
             <ui:Image name="UpgradeImg" style="min-width: 120px; background-color: rgb(0, 0, 0); aspect-ratio: 1;"/>
             <ui:VisualElement name="UpgradesTextHolder" style="flex-grow: 1;"/>
         </ui:Button>
-        <SegmentedBar segment-count="4" style="width: 32px; flex-grow: 0;">
-            <Bindings>
-                <ui:DataBinding property="value" data-source="project://database/Assets/Prefabs/SelectedEntityData.asset?fileID=11400000&amp;guid=2913637e46e096242a09250b1dc306f8&amp;type=2#SelectedEntityData" data-source-path="CurrentUpgradeCount" binding-mode="ToTarget"/>
-            </Bindings>
-        </SegmentedBar>
+        <SegmentedBar segment-count="4" name="UpgradeBar" style="width: 32px; flex-grow: 0;"/>
     </ui:VisualElement>
 </ui:UXML>

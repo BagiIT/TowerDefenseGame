@@ -40,7 +40,7 @@ public partial class PlayerMouseHoverSystem : SystemBase
             
             UnityEngine.Ray screenRay = cam.ScreenPointToRay(Mouse.current.position.ReadValue());
             bool pointerBlocked = UIInputState.PointerOverClickable || UIInputState.PointerOverEnemy;
-
+            
             uint layer;
             if (playerAction.ValueRO.Action == (byte)PlayerActionList.Build)
             {

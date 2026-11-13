@@ -11,6 +11,7 @@ public static class UIInputState
 public static class Events
 {
     public static Action<int> OnButtonClick;
+    public static Action<byte> OnUpgradeButtonClick;
 }
 
 public struct CleareSelectedEvent : IComponentData{}

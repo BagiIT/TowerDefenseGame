@@ -20,13 +20,23 @@
                             <ui:DataBinding property="text" data-source="project://database/Assets/Prefabs/SelectedEntityData.asset?fileID=11400000&amp;guid=2913637e46e096242a09250b1dc306f8&amp;type=2#SelectedEntityData" data-source-path="Damage" binding-mode="ToTarget"/>
                         </Bindings>
                     </ui:Label>
+                    <ui:Label text="Label" name="attackSpeedlbl" class="ui-text-info ui-text-info-border">
+                        <Bindings>
+                            <ui:DataBinding property="text" data-source="project://database/Assets/Prefabs/SelectedEntityData.asset?fileID=11400000&amp;guid=2913637e46e096242a09250b1dc306f8&amp;type=2#SelectedEntityData" data-source-path="Damage" binding-mode="ToTarget"/>
+                        </Bindings>
+                    </ui:Label>
+                    <ui:Label text="Label" name="attackRangelbl" class="ui-text-info ui-text-info-border">
+                        <Bindings>
+                            <ui:DataBinding property="text" data-source="project://database/Assets/Prefabs/SelectedEntityData.asset?fileID=11400000&amp;guid=2913637e46e096242a09250b1dc306f8&amp;type=2#SelectedEntityData" data-source-path="AttackRange" binding-mode="ToTarget"/>
+                        </Bindings>
+                    </ui:Label>
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement style="flex-grow: 1; flex-direction: column-reverse;">
             <ui:VisualElement name="UpgradeCard" style="flex-grow: 0.1; flex-direction: row; justify-content: space-around;">
-                <ui:Instance template="InfoUpgradeButton" name="TemplateContainer"/>
-                <ui:Instance template="InfoUpgradeButton"/>
+                <ui:Instance template="InfoUpgradeButton" name="PathAHolder"/>
+                <ui:Instance template="InfoUpgradeButton" name="PathBHolder"/>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
