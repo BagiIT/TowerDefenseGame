@@ -5,6 +5,13 @@ using UnityEngine;
 class GameConfigAuthoring : MonoBehaviour
 {
     public GameObject SpatialDatabasePrefab;
+    public GameObject GameStatePrefab;
+    public GameObject VFXManagerLink;
+    public GameObject WaveManagerPrefab;
+
+    [Header("TempSpawnPointsForSide")] 
+    public Transform StartA;
+    public Transform StartB;
     
     [Header("General")] 
     public bool AutoInitializeGame = true;
@@ -21,7 +28,9 @@ class GameConfigAuthoring : MonoBehaviour
     public int GridCellSize;
 
     [Header("Layers")] 
-    public LayerMask MouseLayerHover;
+    public LayerMask BuildSurfaceLayerMask;
+    public LayerMask RemoveHoverLayerMask;
+    public LayerMask MouseHoverLayerMask;
 }
 
 class GameConfigAuthoringBaker : Baker<GameConfigAuthoring>
@@ -32,6 +41,9 @@ class GameConfigAuthoringBaker : Baker<GameConfigAuthoring>
         AddComponent(entity, new Config
         {
             SpatialDatabasePrefab = GetEntity(authoring.SpatialDatabasePrefab,TransformUsageFlags.None),
+            GameStatePrefab =  GetEntity(authoring.GameStatePrefab,TransformUsageFlags.None),
+            VFXManagerPrefab = GetEntity(authoring.VFXManagerLink,TransformUsageFlags.None),
+            WaveManagerPrefab = GetEntity(authoring.WaveManagerPrefab,TransformUsageFlags.None),
             
             SimulationBoundsPadding = authoring.SimulationBoundsPadding,
             SpatialDatabaseSubdivisions = authoring.SpatialDatabaseSubdivisions,
@@ -42,7 +54,12 @@ class GameConfigAuthoringBaker : Baker<GameConfigAuthoring>
             
             GridCellSize = authoring.GridCellSize,
             
-            MouseHoverLayers = GameUtil.BakeLayerMask(authoring.MouseLayerHover),
+            StartPositionA = authoring.StartA.position,
+            StartPositionB =  authoring.StartB.position,
+            
+            BuildSurfaceLayers = GameUtil.BakeLayerMask(authoring.BuildSurfaceLayerMask),
+            MouseHoverLayers = GameUtil.BakeLayerMask(authoring.MouseHoverLayerMask),
+            RemoveHoverLayers = GameUtil.BakeLayerMask(authoring.RemoveHoverLayerMask),
         });
         
         AddComponent(entity,new SimulationRate

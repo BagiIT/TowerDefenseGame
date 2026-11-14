@@ -17,20 +17,22 @@ class TurretAuthoringBaker : Baker<TurretAuthoring>
         AddComponent(entity, new TargetDetection
         {
             DetectionTimer = authoring.TowerAuthoring.TowerData.TowerObj.Data.DetectionInterval,
-            UnitSelectionType = 1,
+            SelectionType = authoring.TowerAuthoring.TowerData.TowerObj.Data.SelectionType,
             CurrentTarget = Entity.Null
         });
+        
         AddComponent(entity,new AttackCooldown
         {
             AttackTimer = authoring.TowerAuthoring.TowerData.TowerObj.Data.AttackDelay
         });
-        AddComponent(entity, new ProjectileAttack
+        AddComponent(entity, new AttackRange
         {
-            ProjectilePrefab = GetEntity(authoring.ProjectilePrefab,TransformUsageFlags.Dynamic),
-            ProjectileSpeedMultiplier = 1f,
-            ProjectilesPerShotMultiplier = 1f,
+            Range = authoring.TowerAuthoring.TowerData.TowerObj.Data.AttackRange,
+            RangeMultiplier = 1f
+        });
+        AddComponent(entity, new DirectAttack
+        {
             DamageMultiplier = 1f
-            
         });
         AddComponent(entity, new ExecuteAttack());
         SetComponentEnabled<ExecuteAttack>(entity,false);

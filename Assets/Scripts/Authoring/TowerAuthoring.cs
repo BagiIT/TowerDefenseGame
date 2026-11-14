@@ -10,6 +10,7 @@ using UnityEngine;
 public class TowerAuthoring : MonoBehaviour
 {
     public TowerDefinition TowerData;
+    public GameObject RangeVisualGO;
 }
 
 class TowerAuthoringBaker : Baker<TowerAuthoring>
@@ -22,5 +23,23 @@ class TowerAuthoringBaker : Baker<TowerAuthoring>
         {
             TowerData = BlobAuthoringUtility.BakeToBlob(this, authoring.TowerData.TowerObj)
         });
+        AddComponent(entity, new TowerUpgradeStats
+        {
+            PathAIndex = -1,
+            PathBIndex = -1,
+        });
+        AddComponent(entity, new TowerUpgrade
+        {
+            TowerUpgradeData = BlobAuthoringUtility.BakeToBlob(this, authoring.TowerData.TowerUpgradeObj)
+        });
+        
+        
+        AddComponent(entity, new RangeVisualEntity
+        {
+            Value = GetEntity(authoring.RangeVisualGO, TransformUsageFlags.Dynamic)
+        });
+        
+        AddComponent(entity, new Selected());
+        SetComponentEnabled<Selected>(entity, false);
     }
 }

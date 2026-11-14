@@ -1,6 +1,4 @@
-﻿
-
-using System.Runtime.InteropServices;
+﻿using System.Runtime.InteropServices;
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
@@ -234,9 +232,10 @@ public struct VFXExplosionSingleton : IComponentData
 
 
 
-
+[WorldSystemFilter(WorldSystemFilterFlags.ClientSimulation)]
 [UpdateBefore(typeof(LateSimulationSystemGroup))]
 [UpdateAfter(typeof(TransformSystemGroup))]
+[UpdateAfter(typeof(ClientVFXRequester))]
 public partial struct VFXSystem : ISystem
 {
     private int _spawnBatchId;

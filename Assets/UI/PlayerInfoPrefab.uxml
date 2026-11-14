@@ -1,0 +1,13 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False" authoring-id="1442285986">
+    <Style src="project://database/Assets/UI/USS/PlayerInfoCardUSS.uss?fileID=7433441132597879392&amp;guid=1cae5a7ccffaa0e4ca665d8bf0802c4d&amp;type=3#PlayerInfoCardUSS"/>
+    <ui:Label text="Label" name="PlayerHealth" class="player-info-card-text">
+        <Bindings>
+            <ui:DataBinding property="text" data-source-type="PlayerUISO, Assembly-CSharp" data-source-path="PlayerHealth" binding-mode="ToTarget"/>
+        </Bindings>
+    </ui:Label>
+    <ui:Label text="Label" name="PlayerName" class="player-info-card-text">
+        <Bindings>
+            <ui:DataBinding property="text" data-source-type="PlayerUISO, Assembly-CSharp" data-source-path="PlayerName" binding-mode="ToTarget"/>
+        </Bindings>
+    </ui:Label>
+</ui:UXML>

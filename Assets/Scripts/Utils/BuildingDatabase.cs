@@ -5,6 +5,7 @@ public struct BuildingDatabaseEnty
 {
     public TowerDefinition Definition;
     public GameObject Prefab;
+    public GameObject PrefabHologram;
     public bool IsUnlocked;
 }
 

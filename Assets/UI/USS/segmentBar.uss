@@ -1,0 +1,32 @@
+.segmented-bar {
+    position: relative;
+    width: auto;
+    height: auto;
+    background-color: #25282e;
+    overflow: hidden;
+}
+
+.segmented-bar_fill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #50cf80;
+}
+
+.segmented-bar_dividers {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
+
+.segmented-bar_divider {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    translate: 0 50%;
+    background-color: #25282e;
+}

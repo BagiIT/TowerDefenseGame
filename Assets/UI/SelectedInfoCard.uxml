@@ -1,0 +1,43 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False" authoring-id="-991368441">
+    <ui:Template name="InfoUpgradeButton" src="project://database/Assets/UI/InfoUpgradeButton.uxml?fileID=9197481963319205126&amp;guid=fde1ed22771369f40bd0b1ed3a9fecc2&amp;type=3#InfoUpgradeButton"/>
+    <Style src="project://database/Assets/UI/USS/MenuItemsUSS.uss?fileID=7433441132597879392&amp;guid=09328974dbf582349be7b7569e9ca191&amp;type=3#MenuItemsUSS"/>
+    <ui:VisualElement name="" style="flex-grow: 1; flex-direction: row; position: relative; top: auto; left: auto; right: auto; bottom: auto;">
+        <ui:VisualElement style="flex-grow: 0.1;">
+            <ui:VisualElement style="flex-grow: 1;"/>
+            <ui:VisualElement name="InfoCard" style="max-width: 500px; min-height: 450px;">
+                <ui:VisualElement name="topbar" class="ui-item-topbar">
+                    <ui:Label name="infoPanelName" text="Information Card" class="ui-text-topbar"/>
+                    <ui:Button name="closeBtn" class="ui-button-topbar" style="flex-grow: 1; flex-shrink: 1; max-height: 64px; max-width: 64px; min-width: 32px; min-height: 32px;"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="infoPanel" class="ui-background-infoPanel">
+                    <ui:Label text="Label" name="entityNamelbl" class="ui-text-info">
+                        <Bindings>
+                            <ui:DataBinding property="text" data-source="project://database/Assets/Prefabs/SelectedEntityData.asset?fileID=11400000&amp;guid=2913637e46e096242a09250b1dc306f8&amp;type=2#SelectedEntityData" data-source-path="EntityName" binding-mode="ToTarget"/>
+                        </Bindings>
+                    </ui:Label>
+                    <ui:Label text="Label" name="damageAmountlbl" class="ui-text-info ui-text-info-border">
+                        <Bindings>
+                            <ui:DataBinding property="text" data-source="project://database/Assets/Prefabs/SelectedEntityData.asset?fileID=11400000&amp;guid=2913637e46e096242a09250b1dc306f8&amp;type=2#SelectedEntityData" data-source-path="Damage" binding-mode="ToTarget"/>
+                        </Bindings>
+                    </ui:Label>
+                    <ui:Label text="Label" name="attackSpeedlbl" class="ui-text-info ui-text-info-border">
+                        <Bindings>
+                            <ui:DataBinding property="text" data-source="project://database/Assets/Prefabs/SelectedEntityData.asset?fileID=11400000&amp;guid=2913637e46e096242a09250b1dc306f8&amp;type=2#SelectedEntityData" data-source-path="Damage" binding-mode="ToTarget"/>
+                        </Bindings>
+                    </ui:Label>
+                    <ui:Label text="Label" name="attackRangelbl" class="ui-text-info ui-text-info-border">
+                        <Bindings>
+                            <ui:DataBinding property="text" data-source="project://database/Assets/Prefabs/SelectedEntityData.asset?fileID=11400000&amp;guid=2913637e46e096242a09250b1dc306f8&amp;type=2#SelectedEntityData" data-source-path="AttackRange" binding-mode="ToTarget"/>
+                        </Bindings>
+                    </ui:Label>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement style="flex-grow: 1; flex-direction: column-reverse;">
+            <ui:VisualElement name="UpgradeCard" style="flex-grow: 0.1; flex-direction: row; justify-content: space-around;">
+                <ui:Instance template="InfoUpgradeButton" name="PathAHolder"/>
+                <ui:Instance template="InfoUpgradeButton" name="PathBHolder"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

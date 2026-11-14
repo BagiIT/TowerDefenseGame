@@ -14,6 +14,9 @@ public struct TowerData
     public float DotProdThresholdForTargetInSight;
     public float DetectionInterval;
     
+    public UnitSelectionType SelectionType;
+    
+    
     public int ProjectilesPerShoot;
     
     [Header("Construction")]
@@ -22,6 +25,8 @@ public struct TowerData
     
     [Header("VFX")] 
     public float tempValue;
+    
+    
 
     public static TowerData Default()
     {
@@ -36,7 +41,7 @@ public struct TowerData
             
             ProjectilesPerShoot = 1,
             
-            
+            SelectionType = UnitSelectionType.None,
             ResourcesCost = 1f,
             BuildTime = 1f,
             

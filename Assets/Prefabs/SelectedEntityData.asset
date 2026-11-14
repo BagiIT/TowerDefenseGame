@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1caad4ab8894969a0ffdd04ef3e3b86, type: 3}
+  m_Name: SelectedEntityData
+  m_EditorClassIdentifier: Assembly-CSharp::SelectedEntityInfoCardSO
+  _enttiyName: TestName41271
+  _show: 1
+  _position: {x: 714.948, y: 758.916}
+  _damage: 'Attack Damage : 10.00'
+  _currentUpgradeCount: 13
+  _pathAUpgradeCount: 2
+  _pathBUpgradeCount: 3
+  _pathACurrentUpgradeCount: 0
+  _pathBCurrentUpgradeCount: 0
+  UiClose: 0
+  ECSClose: 0
+  UIDirty: 1

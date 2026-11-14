@@ -1,19 +1,18 @@
-﻿using Unity.Entities;
+﻿using Unity.Collections;
+using Unity.Entities;
 using Unity.Mathematics;
+using Unity.Netcode;
 
 public struct PlayerTag : IComponentData{}
 
-public struct PlayerHover : IComponentData
+public struct PlayerInpuData : IInputComponentData
 {
-    public Entity HoverEntity;
-}
-
-public struct PlayerInpuData : IComponentData
-{
-    public bool LeftMouseButtonPressed;
+    public InputEvent LeftMouseButtonPressed;
     public bool LeftMouseButtonHold;
-    public bool RightMouseButtonPressed;
+    public InputEvent RightMouseButtonPressed;
     public bool RightMouseButtonHold;
+
+    public byte SnapToGridHold;
 }
 
 public struct PlayerAction : IComponentData
@@ -25,14 +24,7 @@ public struct PlayerAction : IComponentData
 
 public struct PlayerCurrency : IComponentData
 {
-    public float Value;
-}
-
-public struct PlayerBuildCatalogEntry : IBufferElementData
-{
-    public int BuildingId;
-    public Entity Prefab;
-    public byte IsUnlocked;
+   [GhostField]public float Value;
 }
 
 public struct PlayerMouseData : IComponentData
@@ -45,6 +37,11 @@ public struct PlayerMouseData : IComponentData
     
     public Entity HoverEntity;
     
+}
+
+public struct PlayerName : IComponentData
+{
+    [GhostField] public FixedString64Bytes Name;
 }
 
 

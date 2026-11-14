@@ -3,6 +3,7 @@ using Unity.Mathematics;
 
 public struct Spawner : IComponentData
 {
+    public Entity PlayerPrefab;
     public Entity UnitPrefab;
     public Entity TowwerPrefab;
 

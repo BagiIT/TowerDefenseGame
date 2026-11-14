@@ -1,3 +1,41 @@
-<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:VisualElement name="PlayerCardHolder" style="flex-grow: 1; position: absolute; bottom: 25px; left: auto; right: auto; align-items: center; align-self: center; min-height: 200px; flex-direction: row;"/>
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False" authoring-id="25399032">
+    <ui:Template name="PlayerInfoPrefab" src="project://database/Assets/UI/PlayerInfoPrefab.uxml?fileID=9197481963319205126&amp;guid=aa4cce35deef0054f8448c515c20fb28&amp;type=3#PlayerInfoPrefab"/>
+    <ui:Template name="SelectedInfoCard" src="project://database/Assets/UI/SelectedInfoCard.uxml?fileID=9197481963319205126&amp;guid=7072e3a62854fac40bcbd1eb6f3ff36e&amp;type=3#SelectedInfoCard"/>
+    <ui:Template name="TowerCardPrefab" src="project://database/Assets/UI/TowerCardPrefab.uxml?fileID=9197481963319205126&amp;guid=b8c514de33570bb4d8837da3777a9f4d&amp;type=3#TowerCardPrefab"/>
+    <Style src="project://database/Assets/UI/USS/UI_MiddlePart_USS.uss?fileID=7433441132597879392&amp;guid=c3b84b99bc85f7d429ea080c5122cebd&amp;type=3#UI_MiddlePart_USS"/>
+    <Style src="project://database/Assets/UI/USS/MenuItemsUSS.uss?fileID=7433441132597879392&amp;guid=09328974dbf582349be7b7569e9ca191&amp;type=3#MenuItemsUSS"/>
+    <ui:VisualElement name="PlayerSideBlocker" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; flex-direction: row; align-content: stretch; align-self: auto; justify-content: center; flex-grow: 0;">
+        <ui:VisualElement name="PlayerABlocker" style="flex-grow: 1; align-content: center; align-items: flex-start;">
+            <ui:Instance template="PlayerInfoPrefab" class="player-info-card-holder-left player-info-card-holder" style="top: 0;"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="PlayerBBlocker" style="flex-grow: 1; align-self: auto; align-items: flex-end;">
+            <ui:Instance template="PlayerInfoPrefab" class="player-info-card-holder-right player-info-card-holder"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="PlayerCommon" style="flex-grow: 1; left: auto; right: auto; top: 0; bottom: 0; align-items: auto; align-self: center; justify-content: flex-start; align-content: center; background-color: rgb(101, 63, 53); min-width: 100px; width: 100px;">
+        <ui:VisualElement name="GameInfoHolder" class="game-middle-points-holder" style="align-self: center;">
+            <ui:Label text="POINTS&#10;" name="Points" class="game-middle-points-text" style="border-bottom-left-radius: 0; border-bottom-right-radius: 0;"/>
+            <ui:Label text="1000" name="PlayerCurrency" class="game-middle-points-text">
+                <Bindings>
+                    <ui:DataBinding property="text" data-source-type="PlayerUISO, Assembly-CSharp" data-source-path="PlayerCurency" binding-mode="ToTarget"/>
+                </Bindings>
+            </ui:Label>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="leaveHolder" style="position: absolute; right: 0; top: auto; bottom: 0;">
+        <ui:Button text="leave&#10;" name="leaveBtn"/>
+    </ui:VisualElement>
+    <ui:Instance template="SelectedInfoCard" name="SelectedInformationCard" class="ui-card-info" style="bottom: 0; left: 0; visibility: visible; position: absolute; width: 830px;">
+        <Bindings>
+            <ui:DataBinding property="style.display" data-source="project://database/Assets/Prefabs/SelectedEntityData.asset?fileID=11400000&amp;guid=2913637e46e096242a09250b1dc306f8&amp;type=2#SelectedEntityData" data-source-path="Show" binding-mode="ToTarget" source-to-ui-converters="BoolToDisplay"/>
+        </Bindings>
+        <ui:VisualElement style="flex-grow: 1; align-self: stretch; justify-content: flex-start;"/>
+    </ui:Instance>
+    <ui:VisualElement name="PlayerCardHolder" style="display: flex; background-color: rgba(0, 0, 0, 0.078); border-top-left-radius: 0; border-top-right-radius: 0; margin-left: 0; margin-top: 0; margin-right: 0; margin-bottom: 0; padding-top: 15px; padding-right: 15px; padding-bottom: 0; padding-left: 15px; row-gap: 0; column-gap: 25px; flex-grow: 1; align-items: flex-start; justify-content: flex-start; max-width: 100px; position: relative; border-bottom-right-radius: 0; border-bottom-left-radius: 0; backdrop-filter: blur(10); border-left-width: 2px; border-right-width: 2px; border-left-color: rgb(0, 0, 0); border-right-color: rgb(0, 0, 0); border-top-color: rgb(0, 0, 0); border-bottom-color: rgb(0, 0, 0);">
+        <ui:VisualElement style="flex-grow: 0.3; min-height: 3px;"/>
+        <ui:Instance template="TowerCardPrefab"/>
+        <ui:Instance template="TowerCardPrefab"/>
+        <ui:Instance template="TowerCardPrefab"/>
+        <ui:VisualElement style="flex-grow: 1;"/>
+    </ui:VisualElement>
 </ui:UXML>

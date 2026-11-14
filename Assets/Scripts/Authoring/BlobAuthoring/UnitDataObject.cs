@@ -10,6 +10,8 @@ public struct UnitData
     public float MaxSpeed;
     public float Acceleration;
     
+    
+    
     [Header("Construction")] 
     public float Value;
     public float3 ResourcesCost;

@@ -1,0 +1,65 @@
+:root {
+}
+
+.ui-item-topbar {
+    flex-direction: row;
+    align-content: center;
+    justify-content: space-between;
+    margin-top: 0;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    padding-right: 5px;
+    padding-left: 5px;
+    align-items: stretch;
+    background-color: rgb(84, 33, 47);
+}
+
+.ui-button-topbar {
+    background-image: url("project://database/Assets/Blocks/Common/Content/textures/icon_x.png?fileID=2800000&guid=147568b8dabcc45fbafca989d3e2b494&type=3#icon_x");
+    -unity-background-image-tint-color: rgb(0, 0, 0);
+}
+
+.ui-text-topbar {
+    justify-content: center;
+    -unity-font-style: bold;
+    font-size: 24px;
+    -unity-text-align: middle-left;
+    -unity-text-generator: advanced;
+    color: rgb(255, 255, 255);
+}
+
+.ui-background-infoPanel {
+    flex-grow: 1;
+    background-color: rgb(188, 188, 188);
+}
+
+.ui-text-info {
+    font-size: 18px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    margin-top: 0;
+    padding-top: 5px;
+    padding-right: 0;
+    padding-bottom: 5px;
+    padding-left: 0;
+}
+
+.ui-text-info-border {
+    border-top-width: 4px;
+    border-top-color: rgb(0, 0, 0);
+    border-right-color: rgb(0, 0, 0);
+    border-bottom-color: rgb(0, 0, 0);
+    border-left-color: rgb(0, 0, 0);
+}
+
+.ui-card-info.ui-card-info-show {
+    translate: 0 -20px;
+    transition-timing-function: ease-out;
+    transition-duration: 150ms;
+}
+
+.ui-card-info {
+    translate: 0 450px;
+    transition-timing-function: ease-in-out;
+    transition-duration: 150ms;
+}

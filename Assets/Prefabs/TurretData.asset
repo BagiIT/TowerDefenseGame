@@ -16,6 +16,14 @@ MonoBehaviour:
   Name: TestName
   Description: 
   Icon: {fileID: 0}
+  TowerUpgradeObj:
+    PathA:
+    - {fileID: 11400000, guid: f8f84c62a9f1f3a45b125b7ecda151f8, type: 2}
+    - {fileID: 11400000, guid: b87cd27a8c6216745be72ac884677a21, type: 2}
+    PathB:
+    - {fileID: 11400000, guid: b35ef65a4ff3e0f4395f3bb9f038a4e2, type: 2}
+    - {fileID: 11400000, guid: 153deba8b3894244c885c7be773b0a14, type: 2}
+    - {fileID: 11400000, guid: 7b6a61bb2ba4ccb47b74665facb7db05, type: 2}
   TowerObj:
     Data:
       DetectionRange: 8
@@ -24,7 +32,8 @@ MonoBehaviour:
       AttackDamage: 10
       DotProdThresholdForTargetInSight: 0.5
       DetectionInterval: 0.2
+      SelectionType: 1
       ProjectilesPerShoot: 1
-      ResourcesCost: 1
+      ResourcesCost: 5
       BuildTime: 1
       tempValue: 1

@@ -15,7 +15,13 @@ MonoBehaviour:
   Buildings:
   - Definition: {fileID: 11400000, guid: c35c5d5b572df754ea4d348c5c60d72b, type: 2}
     Prefab: {fileID: 6520537996607066115, guid: 5c1d06e80abc69447bf89c1cb5f32acd, type: 3}
+    PrefabHologram: {fileID: 8848747118687331466, guid: c95519f7271cbf34dae51b4c55ecd1c7, type: 3}
     IsUnlocked: 1
   - Definition: {fileID: 11400000, guid: ee047564b70d0e746a05d3b17b386628, type: 2}
     Prefab: {fileID: 6520537996607066115, guid: 5d4771f453bcaee45b46783793644346, type: 3}
+    PrefabHologram: {fileID: 3802965838836734619, guid: df492ea00d4147b469abdfc23be9825a, type: 3}
+    IsUnlocked: 1
+  - Definition: {fileID: 11400000, guid: 09954a3d203ed484488ee1e546036d35, type: 2}
+    Prefab: {fileID: 6520537996607066115, guid: 086ee835f9a09d948828bef555e76b25, type: 3}
+    PrefabHologram: {fileID: 8453809293963903522, guid: 7e4c056637592924d9fd92605068a707, type: 3}
     IsUnlocked: 1
