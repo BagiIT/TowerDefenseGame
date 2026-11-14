@@ -29,7 +29,7 @@ partial struct DeathSystem : ISystem
         state.RequireForUpdate<BeginSimulationEntityCommandBufferSystem.Singleton>();
     }
 
-    //[BurstCompile]
+    [BurstCompile]
     public void OnUpdate(ref SystemState state)
     {
         var vfxExplosionSingleton = SystemAPI.GetSingletonBuffer<VFXExplosionRequestEnty>();
@@ -57,7 +57,7 @@ partial struct DeathSystem : ISystem
         state.Dependency = finalizedDeathJob.ScheduleParallel(state.Dependency);
     }
     
-    //[BurstCompile(FloatPrecision.High,FloatMode.Deterministic)]
+    [BurstCompile(FloatPrecision.High,FloatMode.Deterministic)]
     public partial struct UnitDeathJob : IJobEntity
     {
         //public Entity PlayerEntity;
@@ -106,7 +106,7 @@ partial struct DeathSystem : ISystem
                 
                 //other stuff.
                 var wave = ActiveLookup[WaveManager];
-                Debug.Log(FactionLookup[killerPlayerEntity].Value);
+                
                 switch (FactionLookup[killerPlayerEntity].Value)
                 {
                     case Faction.PlayerA:

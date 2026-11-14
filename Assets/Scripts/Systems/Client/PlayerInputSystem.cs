@@ -38,6 +38,13 @@ public partial class PlayerInputSystem : SystemBase
         Events.OnButtonClick -= OnUiButtonClick;
     }
 
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
+        Input.Disable();
+        Input.Dispose();
+    }
+
     private void OnUiButtonClick(int obj)
     {
         foreach (var (tag,action) in SystemAPI.Query<PlayerTag,RefRW<PlayerAction>>().WithAll<Unity.Netcode.GhostOwnerIsLocal>())

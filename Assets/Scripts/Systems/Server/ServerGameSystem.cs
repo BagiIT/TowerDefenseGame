@@ -81,7 +81,7 @@ public partial struct ServerGameSystem : ISystem
         if (match.ValueRO.Phase == GamePhase.Ended)
         {
             _endTimer += SystemAPI.Time.DeltaTime;
-            Debug.Log(_endTimer);
+            
             if (_endTimer >= match.ValueRO.ReturnToMenuSeconds)
             {
                 match.ValueRW.Phase = GamePhase.Closing;
@@ -91,17 +91,17 @@ public partial struct ServerGameSystem : ISystem
                              .WithNone<NetworkStreamRequestDisconnect>()
                              .WithEntityAccess())
                 {
-                    ecb.AddComponent(
-                        connection,
-                        new NetworkStreamRequestDisconnect());
+                    ecb.AddComponent(connection, new NetworkStreamRequestDisconnect());
                 }
             }
 
             return;
         }
 
-        if (match.ValueRO.Phase != GamePhase.Playing)
+        if (match.ValueRO.Phase != GamePhase.Playing || !SystemAPI.IsComponentEnabled<GameIsSimulatingTag>(game))
+        {
             return;
+        }
 
         bool anyPlayerDead = false;
         int winnerId = 0;
@@ -144,6 +144,13 @@ public partial struct ServerGameSystem : ISystem
     {
         if (!SystemAPI.TryGetSingletonEntity<GameStateTag>(out var game))
             return;
+        
+        var match = SystemAPI.GetComponentRW<MatchState>(game);
+        
+        if (match.ValueRO.Phase == GamePhase.Ended || match.ValueRO.Phase == GamePhase.Closing)
+        {
+            return;
+        }
 
         int players = 0;
         for (int i = 1; i < clientsMap.Length; i++)
@@ -152,20 +159,21 @@ public partial struct ServerGameSystem : ISystem
 
         if (players < 2)
         {
-            if (SystemAPI.IsComponentEnabled<GameIsSimulatingTag>(game))
-                SystemAPI.SetComponentEnabled<GameIsSimulatingTag>(game, false);
-            if (SystemAPI.IsComponentEnabled<GameReadyTag>(game))
-                SystemAPI.SetComponentEnabled<GameReadyTag>(game, false);
+            SystemAPI.SetComponentEnabled<GameIsSimulatingTag>(game, false);
+            SystemAPI.SetComponentEnabled<GameReadyTag>(game, false);
+
+            match.ValueRW.Phase = GamePhase.Waiting;
             return;
         }
 
-        if (!SystemAPI.IsComponentEnabled<GameReadyTag>(game))
-            SystemAPI.SetComponentEnabled<GameReadyTag>(game, true);
+        SystemAPI.SetComponentEnabled<GameReadyTag>(game, true);
+        if (SystemAPI.IsComponentEnabled<GameIsSimulatingTag>(game))
+        {
+            match.ValueRW.Phase = GamePhase.Playing;
+        }
         
-        var phase = SystemAPI.GetComponent<MatchState>(game).Phase;
-
-        if (phase == GamePhase.Ended || phase == GamePhase.Closing)
-            return;
+        
+        
     }
 
     private void HandleJoinRequests(ref SystemState state, Entity spawnerPlayerPrefab, EntityCommandBuffer ecb)

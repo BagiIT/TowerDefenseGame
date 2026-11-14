@@ -10,10 +10,8 @@ using Unity.Scenes;
 using Unity.Services.Core;
 using Unity.Services.Multiplayer;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.EnhancedTouch;
 using UnityEngine.SceneManagement;
-using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 
 public struct GameSceneReady : IComponentData { }
 
@@ -238,8 +236,10 @@ public class SessionGameStarter : MonoBehaviour
 
     private void OnSessionGone()
     {
+        _ = EndMatch();
+        /*
         Detach();
-        endedFlag = true;
+        endedFlag = true;*/
     }
 
     async Task EndMatch()
@@ -279,8 +279,10 @@ public class SessionGameStarter : MonoBehaviour
     {
         if (_session == null || _session.Id != session.Id) return;
 
+        /*
         Detach();
-        if (!_started && hideUiOnJoin && loadingUi != null) loadingUi.SetActive(true);
+        if (!_started && hideUiOnJoin && loadingUi != null) loadingUi.SetActive(true);*/
+        _ = EndMatch();
     }
 
     void OnPlayerJoined(string playerId)
