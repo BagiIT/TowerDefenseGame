@@ -1,0 +1,3 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Button text="&lt;b&gt; QUIT &lt;/b&gt;" name="quitAppBtn" style="right: 0; bottom: 0; position: absolute; width: 150px; height: 100px;"/>
+</ui:UXML>

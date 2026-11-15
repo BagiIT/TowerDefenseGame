@@ -21,11 +21,19 @@ public class SelectedEntityInfoCardSO : ScriptableObject, INotifyBindablePropert
     [SerializeField] private int _currentUpgradeCount;
     [SerializeField] private string _attackRange;
     
-    
+    //PathA
     [SerializeField] private int _pathAUpgradeCount;
-    [SerializeField] private int _pathBUpgradeCount;
     [SerializeField] private int _pathACurrentUpgradeCount;
+    [SerializeField] private string _upgradeAName;
+    [SerializeField] private string _upgradeACost;
+    [SerializeField] private string _upgradeAAttributes;
+    
+    //PathB
+    [SerializeField] private int _pathBUpgradeCount;
     [SerializeField] private int _pathBCurrentUpgradeCount;
+    [SerializeField] private string _upgradeBName;
+    [SerializeField] private string _upgradeBCost;
+    [SerializeField] private string _upgradeBAttributes;
     
     public bool UiClose; 
     public bool ECSClose;
@@ -161,21 +169,83 @@ public class SelectedEntityInfoCardSO : ScriptableObject, INotifyBindablePropert
             Notify();
         }
     }
-
+    
     [CreateProperty]
-    public int CurrentUpgradeCount
+    public string UpgradeAName
     {
-        get => _currentUpgradeCount;
+        get => _upgradeAName;
         set
         {
-            if (_currentUpgradeCount == value)
+            if (_upgradeAName == value)
             {
                 return;
             }
-            _currentUpgradeCount = value;
+            _upgradeAName = value;
             Notify();
         }
     }
+    
+    [CreateProperty]
+    public string UpgradeBName
+    {
+        get => _upgradeBName;
+        set
+        {
+            if (_upgradeBName == value)
+            {
+                return;
+            }
+            _upgradeBName = value;
+            Notify();
+        }
+    }
+    
+    [CreateProperty]
+    public string UpgradeACost
+    {
+        get => _upgradeACost;
+        set
+        {
+            if (_upgradeACost == value)
+            {
+                return;
+            }
+            _upgradeACost = value;
+            Notify();
+        }
+    }
+    [CreateProperty]
+    public string UpgradeBCost
+    {
+        get => _upgradeBCost;
+        set
+        {
+            if (_upgradeBCost == value)
+            {
+                return;
+            }
+            _upgradeBCost = value;
+            Notify();
+        }
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
 
     public void SetDamage(float value)
     {
@@ -185,6 +255,15 @@ public class SelectedEntityInfoCardSO : ScriptableObject, INotifyBindablePropert
     public void SetRange(float value)
     {
         AttackRange = "Attack Range : " + value.ToString("F2");
+    }
+
+    public void SetCostA(float value)
+    {
+        UpgradeACost = "Upgrade cost : " + value.ToString("F2");
+    }
+    public void SetCostB(float value)
+    {
+        UpgradeBCost = "Upgrade cost : " + value.ToString("F2");
     }
 
     public void SetAttackTime(float value)
@@ -201,6 +280,18 @@ public class SelectedEntityInfoCardSO : ScriptableObject, INotifyBindablePropert
     {
         EntityName = "";
         Damage = "";
+    }
+
+    public void ResetA()
+    {
+        UpgradeAName = "";
+        UpgradeACost = "";
+    }
+
+    public void ResetB()
+    {
+        UpgradeBName = "";
+        UpgradeBCost = "";
     }
     
     

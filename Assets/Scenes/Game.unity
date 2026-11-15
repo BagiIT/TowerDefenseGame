@@ -516,6 +516,7 @@ MonoBehaviour:
   PanelInfoBaseClass: ui-card-info
   PanelInfoBlockClass: ui-card-info-show
   _selectedEntityInfoData: {fileID: 11400000, guid: 2913637e46e096242a09250b1dc306f8, type: 2}
+  _matchResaultsData: {fileID: 11400000, guid: c21c56fe7bae8644185b620053e987d6, type: 2}
 --- !u!1 &783214952
 GameObject:
   m_ObjectHideFlags: 0

@@ -27,3 +27,8 @@ public struct ClientUpgradeRequestRpc : IRpcCommand
     public int IsPathA;
     public Entity TowerEntity;
 }
+
+public struct ServerWinnerAnounmentRpc : IRpcCommand
+{
+    public int WinnerNetworkId;
+}

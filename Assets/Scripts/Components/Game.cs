@@ -41,6 +41,17 @@ public struct WaveManager : IComponentData
 {
     [GhostField] public int CurrentWaveIndex;
 
+    public int BaseEnemyCount;
+    public int ExtraEnemiesPerWave;
+    
+    public int SpeedIncreaseEveryWave;
+    public float BaseMinSpeed;
+    public float BaseMaxSpeed;
+    public float SpeedIncreasePerTier;
+
+    public float CurrentMinSpeed;
+    public float CurrentMaxSpeed;
+    
     public byte WaveActive;
 
     public float WaveScaleValue;

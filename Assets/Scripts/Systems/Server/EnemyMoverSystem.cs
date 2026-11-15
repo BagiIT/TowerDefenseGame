@@ -93,7 +93,7 @@ public partial struct WaypointFollowSystem : ISystem
 
             UnitData data = unit.UnitData.Value;
             
-            float remainingMovement = data.MaxSpeed * DeltaTime;
+            float remainingMovement = data.MaxSpeed * unit.MaxSpeedMultiplier * DeltaTime;
             while (remainingMovement > 0f && pathFollower.NextWaypointIndex < waypoints.Length)
             {
                 float3 targetPosition = waypoints[pathFollower.NextWaypointIndex].Position;

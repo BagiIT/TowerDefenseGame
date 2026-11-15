@@ -38,4 +38,26 @@
         <ui:Instance template="TowerCardPrefab"/>
         <ui:VisualElement style="flex-grow: 1;"/>
     </ui:VisualElement>
+    <ui:VisualElement name="EndScreen" data-source="" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0, 0, 0, 0.902); align-items: center; justify-content: center; display: flex;">
+        <ui:VisualElement style="width: 500px; flex-grow: 0; row-gap: 20px; display: flex;">
+            <ui:VisualElement name="StateHolder">
+                <ui:Label text="&lt;u&gt;WINNER" name="StateLbl" style="-unity-text-align: upper-center; color: rgb(255, 255, 255); -unity-font-style: bold; font-size: 80px; -unity-text-generator: advanced;">
+                    <Bindings>
+                        <ui:DataBinding property="text" data-source="project://database/Assets/Prefabs/UI_EndGameStateSO.asset?fileID=11400000&amp;guid=c21c56fe7bae8644185b620053e987d6&amp;type=2#UI_EndGameStateSO" data-source-path="MatchResault" binding-mode="ToTarget"/>
+                    </Bindings>
+                </ui:Label>
+            </ui:VisualElement>
+            <ui:VisualElement name="InfoHolder">
+                <ui:Label text="RETURNING TO LOBBY&#10;please wait" name="InfoLbl" style="-unity-text-align: middle-center; color: rgb(188, 188, 188); font-size: 25px;"/>
+                <ui:Label text="RETURNING TO LOBBY&#10;please wait" name="counterUntilReturnLbl" style="-unity-text-align: middle-center; color: rgb(188, 188, 188); font-size: 25px;">
+                    <Bindings>
+                        <ui:DataBinding property="text" data-source="project://database/Assets/Prefabs/UI_EndGameStateSO.asset?fileID=11400000&amp;guid=c21c56fe7bae8644185b620053e987d6&amp;type=2#UI_EndGameStateSO" data-source-path="TimeUntilReturned" binding-mode="ToTarget"/>
+                    </Bindings>
+                </ui:Label>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <Bindings>
+            <ui:DataBinding property="style.display" data-source="project://database/Assets/Prefabs/UI_EndGameStateSO.asset?fileID=11400000&amp;guid=c21c56fe7bae8644185b620053e987d6&amp;type=2#UI_EndGameStateSO" data-source-path="Show" binding-mode="ToTarget" source-to-ui-converters="BoolToDisplay"/>
+        </Bindings>
+    </ui:VisualElement>
 </ui:UXML>

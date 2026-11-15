@@ -55,6 +55,9 @@ public class PlayerUIBootstrap : MonoBehaviour
     private PlayerUISO _boundCurrencyData;
     [SerializeField] public SelectedEntityInfoCardSO _selectedEntityInfoData;
     public SelectedEntityInfoCardSO SelectedEntityInfoCardSo => _selectedEntityInfoData;
+    
+    [SerializeField] public EndGameStateSO _matchResaultsData;
+    public EndGameStateSO MatchResaultsData => _matchResaultsData;
 
     private bool _uiReady;
     private bool _queryReady;
@@ -114,6 +117,8 @@ public class PlayerUIBootstrap : MonoBehaviour
 
         _uiVersion = version;
 
+        _matchResaultsData.Show = false;
+        
         _cardContainer = root.Q<VisualElement>("PlayerCardHolder");
         _leftPanel = root.Q<VisualElement>("PlayerABlocker");
         _rightPanel = root.Q<VisualElement>("PlayerBBlocker");
@@ -162,6 +167,7 @@ public class PlayerUIBootstrap : MonoBehaviour
         _boundCurrencyData = null;
         
         
+        
         RefreshPanelVisibility();
         RefreshLocalUI();
     }
@@ -189,6 +195,19 @@ public class PlayerUIBootstrap : MonoBehaviour
         
         var pathAButton = pathAHolder.Q<Button>("upgradeButton");
         var  pathBButton = pathBHolder.Q<Button>("upgradeButton");
+
+        var AName = pathAHolder.Q<Label>("UpgradeNameLbl");
+        var ACost = pathAHolder.Q<Label>("UpgradeCostLbl");
+        
+        var BName = pathBHolder.Q<Label>("UpgradeNameLbl");
+        var BCost = pathBHolder.Q<Label>("UpgradeCostLbl");
+        
+        
+        BindLabel(AName, nameof(_selectedEntityInfoData.UpgradeAName));
+        BindLabel(ACost, nameof(_selectedEntityInfoData.UpgradeACost));
+        
+        BindLabel(BName,  nameof(_selectedEntityInfoData.UpgradeBName));
+        BindLabel(BCost, nameof(_selectedEntityInfoData.UpgradeBCost));
         
         BindBarValue(pathABar, nameof(_selectedEntityInfoData.PathACurrentUpgradeCount));
         BindBarValue(pathBBar, nameof(_selectedEntityInfoData.PathBCurrentUpgradeCount));

@@ -119,12 +119,23 @@ public partial struct ServerGameSystem : ISystem
         if (!anyPlayerDead)
             return;
 
-        _endTimer = 0f;
+        
 
         match.ValueRW.Phase = GamePhase.Ended;
         match.ValueRW.WinningPlayerId = winnerId;
+        _endTimer = 0f;
 
         SystemAPI.SetComponentEnabled<GameIsSimulatingTag>(game, false);
+
+        Entity rpc = ecb.CreateEntity();
+        ecb.AddComponent(rpc, new ServerWinnerAnounmentRpc
+        {
+            WinnerNetworkId = winnerId
+        });
+        ecb.AddComponent(rpc, new SendRpcCommandRequest
+        {
+            TargetConnection = Entity.Null
+        });
     }
 
     private void SyncExistingConnections(ref SystemState state, DynamicBuffer<ClientsMap> clientsMap)

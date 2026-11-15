@@ -12,7 +12,7 @@ public partial struct PlayerUpgradeSystem : ISystem
 
     }
 
-    [BurstCompile]
+    //[BurstCompile]
     public void OnUpdate(ref SystemState state)
     {
         Entity player = Entity.Null;

@@ -2,7 +2,7 @@
     <ui:Template name="InfoUpgradeButton" src="project://database/Assets/UI/InfoUpgradeButton.uxml?fileID=9197481963319205126&amp;guid=fde1ed22771369f40bd0b1ed3a9fecc2&amp;type=3#InfoUpgradeButton"/>
     <Style src="project://database/Assets/UI/USS/MenuItemsUSS.uss?fileID=7433441132597879392&amp;guid=09328974dbf582349be7b7569e9ca191&amp;type=3#MenuItemsUSS"/>
     <ui:VisualElement name="" style="flex-grow: 1; flex-direction: row; position: relative; top: auto; left: auto; right: auto; bottom: auto;">
-        <ui:VisualElement style="flex-grow: 0.1;">
+        <ui:VisualElement style="flex-grow: 0.04;">
             <ui:VisualElement style="flex-grow: 1;"/>
             <ui:VisualElement name="InfoCard" style="max-width: 500px; min-height: 450px;">
                 <ui:VisualElement name="topbar" class="ui-item-topbar">
@@ -34,7 +34,7 @@
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement style="flex-grow: 1; flex-direction: column-reverse;">
-            <ui:VisualElement name="UpgradeCard" style="flex-grow: 0.1; flex-direction: row; justify-content: space-around;">
+            <ui:VisualElement name="UpgradeCard" style="flex-grow: 0; flex-direction: row; justify-content: space-around; max-width: 100%; flex-shrink: 0;">
                 <ui:Instance template="InfoUpgradeButton" name="PathAHolder"/>
                 <ui:Instance template="InfoUpgradeButton" name="PathBHolder"/>
             </ui:VisualElement>

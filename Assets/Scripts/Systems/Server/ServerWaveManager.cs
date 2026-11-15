@@ -11,10 +11,13 @@ partial struct ServerWaveManager : ISystem
 {
     private float spawnTimer;
     private float waveDelayTimer;
+    
+    
 
     [BurstCompile]
     public void OnCreate(ref SystemState state)
     {
+        state.RequireForUpdate<FixedRandom>();
         state.RequireForUpdate<GameIsSimulating>();
         state.RequireForUpdate<GameReady>();
         state.RequireForUpdate<Config>();
@@ -45,8 +48,19 @@ partial struct ServerWaveManager : ISystem
         if (wm.ValueRO.WaveActive == 0)
         {
             wm.ValueRW.CurrentWaveIndex++;
+            
+            int waveOffset = math.max(0, wm.ValueRO.CurrentWaveIndex - 1);
 
-            activeWave.ValueRW.CurrentWaveEnemyCount = (int)(5 * wm.ValueRO.WaveScaleValue);
+            activeWave.ValueRW.CurrentWaveEnemyCount = wm.ValueRO.BaseEnemyCount + waveOffset * wm.ValueRO.ExtraEnemiesPerWave;
+            
+            float speedTier = waveOffset / math.max(1, wm.ValueRO.SpeedIncreasePerTier);
+
+            float speedBonus = speedTier * wm.ValueRO.SpeedIncreasePerTier;
+
+            wm.ValueRW.CurrentMinSpeed = wm.ValueRO.BaseMinSpeed + speedBonus;
+            wm.ValueRW.CurrentMaxSpeed = wm.ValueRO.BaseMaxSpeed + speedBonus;
+
+            
             activeWave.ValueRW.WaveSpawnFrequency = 1.5f;
             activeWave.ValueRW.CurrentEnemySpawnedCount = 0;
 
@@ -89,7 +103,7 @@ partial struct ServerWaveManager : ISystem
             if (spawnTimer < activeWave.ValueRO.WaveSpawnFrequency)
                 return;
 
-            if (!SpawnUnit(ref state, spawner, activeWave, config))
+            if (!SpawnUnit(ref state, spawner,waveManagerEntity, config))
                 return;
 
             spawnTimer = 0f;
@@ -102,9 +116,15 @@ partial struct ServerWaveManager : ISystem
 
     }
 
-    private bool SpawnUnit(ref SystemState state, Spawner spawner, RefRW<ActiveWaveData> activeWave, Config config)
+    private bool SpawnUnit(
+        ref SystemState state,
+        Spawner spawner,
+        Entity waveManagerEntity,
+        Config config)
     {
         var em = state.EntityManager;
+
+        // Copy player entities before any structural changes.
         var clientsMap = SystemAPI.GetSingletonBuffer<ClientsMap>();
 
         if (clientsMap.Length < 3)
@@ -116,16 +136,29 @@ partial struct ServerWaveManager : ISystem
         if (!em.Exists(player1) || !em.Exists(player2))
             return false;
 
-        for (int i = 1; i <= 2; i++)
+        // Read before Instantiate() makes any structural changes.
+        var wave = em.GetComponentData<WaveManager>(waveManagerEntity);
+        var randomData = SystemAPI.GetSingleton<FixedRandom>();
+
+        float speedMultiplier = randomData.Random.NextFloat(
+            wave.CurrentMinSpeed,
+            wave.CurrentMaxSpeed);
+
+        SystemAPI.SetSingleton(randomData);
+
+        int spawnedA = 0;
+        int spawnedB = 0;
+
+        for (int i = 0; i < 2; i++)
         {
-            Entity target = i == 1 ? player1 : player2;
+            Entity target = i == 0 ? player1 : player2;
             var faction = em.GetComponentData<ActorFaction>(target).Value;
 
             Entity enemy = em.Instantiate(spawner.UnitPrefab);
+
             var unit = em.GetComponentData<Unit>(enemy);
-
             unit.TargetPlayerEntity = target;
-
+            unit.MaxSpeedMultiplier = speedMultiplier;
             em.SetComponentData(enemy, unit);
 
             em.SetComponentData(enemy, new ActorFaction
@@ -133,81 +166,36 @@ partial struct ServerWaveManager : ISystem
                 Value = faction
             });
 
-            float3 spawnPosition;
-
-            if (faction == Faction.PlayerA)
-            {
-                spawnPosition = config.StartPositionA;
-            }
-            else
-            {
-                spawnPosition = config.StartPositionB;
-            }
-
-            //spawnPosition += new float3(Random.Range(-2, 2), 0, Random.Range(-2, 2));
+            float3 position = faction == Faction.PlayerA
+                ? config.StartPositionA
+                : config.StartPositionB;
 
             em.SetComponentData(
                 enemy,
                 LocalTransform.FromPositionRotationScale(
-                    spawnPosition,
+                    position,
                     quaternion.identity,
-                    1f
-                )
-            );
+                    1f));
 
             if (faction == Faction.PlayerA)
-            {
-                activeWave.ValueRW.PlayerAWaveEnemyCount++;
-                activeWave.ValueRW.PlayerAEnemyLeft++;
-            }
+                spawnedA++;
             else
-            {
-                activeWave.ValueRW.PlayerBWaveEnemyCount++;
-                activeWave.ValueRW.PlayerBEnemyLeft++;
-            }
-
-            activeWave.ValueRW.CurrentWaveEnemyLeft++;
+                spawnedB++;
         }
 
+        // Reacquire after structural changes from Instantiate().
+        var activeWave =
+            em.GetComponentDataRW<ActiveWaveData>(waveManagerEntity);
+
+        activeWave.ValueRW.PlayerAWaveEnemyCount += spawnedA;
+        activeWave.ValueRW.PlayerAEnemyLeft += spawnedA;
+
+        activeWave.ValueRW.PlayerBWaveEnemyCount += spawnedB;
+        activeWave.ValueRW.PlayerBEnemyLeft += spawnedB;
+
+        activeWave.ValueRW.CurrentWaveEnemyLeft += spawnedA + spawnedB;
         activeWave.ValueRW.CurrentEnemySpawnedCount++;
 
         return true;
     }
-
-    //private void SpawnUnit(ref SystemState state, Spawner spawner, RefRW<ActiveWaveData> activeWave, /*DynamicBuffer<ClientsMap> clientsMap,*/ Config config)
-    //{
-    /*
-    var clientsMap = SystemAPI.GetSingletonBuffer<ClientsMap>();
-    for (int i = 1; i < clientsMap.Length; i++)
-    {
-
-        Entity enemy = state.EntityManager.Instantiate(spawner.UnitPrefab);
-        var target = clientsMap.ElementAt(i).PlayerEntity;
-        var unit = state.EntityManager.GetComponentData<Unit>(enemy);
-
-        unit.TargetPlayerEntity = target;
-        state.EntityManager.SetComponentData(enemy, unit);
-        var faction = state.EntityManager.GetComponentData<ActorFaction>(target).Value;
-        state.EntityManager.SetComponentData(enemy, new ActorFaction
-        {
-            Value = faction
-        });
-        float3 spawnPosition;
-        if (faction == Faction.PlayerA)
-        {
-            spawnPosition = config.StartPositionA;
-        }
-        else
-        {
-            spawnPosition = config.StartPositionB;
-        }
-
-        spawnPosition += new float3(Random.Range(-2, 2), 0, Random.Range(-2, 2));
-        state.EntityManager.SetComponentData(enemy, LocalTransform.FromPositionRotationScale(
-            spawnPosition, quaternion.identity, 1f));
-
-        activeWave.ValueRW.CurrentWaveEnemyLeft++;
-    }
-    activeWave.ValueRW.CurrentEnemySpawnedCount++;
-    */
 }

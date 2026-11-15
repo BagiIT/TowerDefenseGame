@@ -1,5 +1,6 @@
 ﻿using Unity.Burst;
 using Unity.Entities;
+using Unity.Mathematics;
 using Unity.Netcode;
 using Unity.Transforms;
 using Unity.VisualScripting;
@@ -19,10 +20,15 @@ public partial class PlayerUISyncSystem : SystemBase
     protected override void OnStartRunning()
     {
         Events.OnUpgradeButtonClick += OnUpgradeClicked;
+        Events.OnMatchStateChanged += OnMatchStateChainged;
     }
+
+    
+
     protected override void OnStopRunning()
     {
         Events.OnUpgradeButtonClick -= OnUpgradeClicked;
+        Events.OnMatchStateChanged -= OnMatchStateChainged;
     }
 
     protected override void OnUpdate()
@@ -94,10 +100,60 @@ public partial class PlayerUISyncSystem : SystemBase
                     {
                         var us = EntityManager.GetComponentData<TowerUpgradeStats>(entity);
                         var tu = EntityManager.GetComponentData<TowerUpgrade>(entity);
+                        
+                        ref var upgrades = ref tu.TowerUpgradeData.Value;
+                        var card = ui.SelectedEntityInfoCardSo;
+                        
+                        int nextA = us.PathAIndex + 1;
+                        int nextB = us.PathBIndex + 1;
+                        
+                        Debug.Log($"NextA {nextA} nextB {nextB} lenght A {upgrades.PathA.Length} lenght B {upgrades.PathB.Length}" );
+                        
+                        card.PathACurrentUpgradeCount = nextA;
+                        card.PathBCurrentUpgradeCount = nextB;
+                        
+                        card.PathAUpgradeCount = upgrades.PathA.Length;
+                        card.PathBUpgradeCount = upgrades.PathB.Length;
+                        
+                        if (nextA >= 0 && nextA < upgrades.PathA.Length)
+                        {
+                            ref var upA = ref upgrades.PathA[nextA];
+                            card.UpgradeAName = upA.Name.ToString();
+                            card.SetCostA(upA.ResourceCost);
+                        }
+                        else
+                        {
+                            card.ResetA();
+                            card.UpgradeAName = "Maxed";
+                            // Hide/disable upgrade A's button and cost display.
+                        }
+
+                        if (nextB >= 0 && nextB < upgrades.PathB.Length)
+                        {
+                            ref var upB = ref upgrades.PathB[nextB];
+                            card.UpgradeBName = upB.Name.ToString();
+                            card.SetCostB(upB.ResourceCost);
+                        }
+                        else
+                        {
+                            card.ResetB();
+                            card.UpgradeBName = "Maxed";
+                            // Hide/disable upgrade B's button and cost display.
+                        }
+                        
+                        /*
                         ui.SelectedEntityInfoCardSo.PathACurrentUpgradeCount = us.PathAIndex + 1;
                         ui.SelectedEntityInfoCardSo.PathBCurrentUpgradeCount = us.PathBIndex + 1;
                         ui.SelectedEntityInfoCardSo.PathAUpgradeCount = tu.TowerUpgradeData.Value.PathA.Length;
                         ui.SelectedEntityInfoCardSo.PathBUpgradeCount = tu.TowerUpgradeData.Value.PathB.Length;
+
+                        var upA = tu.TowerUpgradeData.Value.PathA[us.PathAIndex +1 ];
+                        ui.SelectedEntityInfoCardSo.UpgradeAName = upA.Name.ToString();
+                        ui.SelectedEntityInfoCardSo.SetCostA(upA.ResourceCost);
+                        
+                        var upB = tu.TowerUpgradeData.Value.PathB[us.PathBIndex+1];
+                        ui.SelectedEntityInfoCardSo.UpgradeBName = upB.Name.ToString();
+                        ui.SelectedEntityInfoCardSo.SetCostB(upB.ResourceCost);*/
                     }
                     
                     if (EntityManager.HasComponent<DirectAttack>(entity))
@@ -111,7 +167,7 @@ public partial class PlayerUISyncSystem : SystemBase
             
             break;
         }
-
+        
         if (currentSelected == Entity.Null)
         {
             ui.SelectedEntityInfoCardSo.Show = false;
@@ -149,5 +205,21 @@ public partial class PlayerUISyncSystem : SystemBase
 
         var e = EntityManager.CreateEntity();
         EntityManager.AddComponentData(e, req);
+    }
+    
+    private void OnMatchStateChainged(bool winner)
+    {
+        var ui = PlayerUIBootstrap.Instance;
+        if(ui == null)
+            return;
+        ui.MatchResaultsData.Show = true;
+        if (winner)
+        {
+            ui.MatchResaultsData.SetMatchState(MatchResaults.Winner);
+        }
+        else
+        {
+            ui.MatchResaultsData.SetMatchState(MatchResaults.Loser);
+        }
     }
 }

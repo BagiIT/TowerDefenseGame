@@ -13,7 +13,14 @@ public class WaveManagerAuthoring : MonoBehaviour
                 CurrentWaveIndex = 0,
                 WaveActive = 0,
                 WaveResetTime = 2f,
-                WaveScaleValue = 1
+                WaveScaleValue = 1,
+                BaseEnemyCount = 5,
+                ExtraEnemiesPerWave = 1,
+
+                SpeedIncreaseEveryWave = 3,
+                BaseMinSpeed = 1f,
+                BaseMaxSpeed = 1.1f,
+                SpeedIncreasePerTier = 0.05f,
             });
             AddComponent(e, new ActiveWaveData
             {

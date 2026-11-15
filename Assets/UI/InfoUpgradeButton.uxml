@@ -3,8 +3,12 @@
     <ui:VisualElement name="InfoUpgradeMain" style="flex-grow: 1; flex-direction: row;">
         <ui:Button text="" name="upgradeButton" style="flex-grow: 1; flex-direction: row; justify-content: space-between; row-gap: 5px; column-gap: 5px; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;">
             <ui:Image name="UpgradeImg" style="min-width: 120px; background-color: rgb(0, 0, 0); aspect-ratio: 1;"/>
-            <ui:VisualElement name="UpgradesTextHolder" style="flex-grow: 1;"/>
+            <ui:VisualElement name="UpgradesTextHolder" style="flex-grow: 1; flex-shrink: 0; min-width: 100px;">
+                <ui:Label text="Label" name="UpgradeNameLbl"/>
+                <ui:Label text="Label" name="UpgradeCostLbl"/>
+                <ui:Label text="Label" name="UpgradeEffectsLbl"/>
+            </ui:VisualElement>
         </ui:Button>
-        <SegmentedBar segment-count="4" name="UpgradeBar" style="width: 32px; flex-grow: 0;"/>
+        <SegmentedBar segment-count="4" name="UpgradeBar" style="width: 32px; flex-grow: 0.1; flex-shrink: 0;"/>
     </ui:VisualElement>
 </ui:UXML>

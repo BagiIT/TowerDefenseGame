@@ -12,6 +12,7 @@ public static class Events
 {
     public static Action<int> OnButtonClick;
     public static Action<byte> OnUpgradeButtonClick;
+    public static Action<bool> OnMatchStateChanged;
 }
 
 public struct CleareSelectedEvent : IComponentData{}
