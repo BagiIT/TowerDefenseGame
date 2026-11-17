@@ -219,6 +219,7 @@ public partial struct ServerGameSystem : ISystem
         }
 
         ecb.SetName(playerEntity, playerName);
+        Debug.Log("Server: Got name " + playerName);
         ecb.SetComponent(playerEntity, new PlayerName { Name = playerName });
 
         var clientsMap = SystemAPI.GetSingletonBuffer<ClientsMap>();

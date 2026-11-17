@@ -26,7 +26,7 @@ public class PlayerUISO : ScriptableObject, INotifyBindablePropertyChanged
                 return;
             }
             m_PlayerName = value;
-            PlayerPrefs.SetString(k_PlayerNameKey, value);
+            //PlayerPrefs.SetString(k_PlayerNameKey, value);
             Notify();
         }
         

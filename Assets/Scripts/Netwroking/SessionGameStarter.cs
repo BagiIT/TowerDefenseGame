@@ -67,6 +67,7 @@ public class SessionGameStarter : MonoBehaviour
 
     private void Update()
     {
+        //Debug.Log(PlayerPrefs.GetString("PlayerName"));
         if(NetcodeConnectionBridge.TryConsume(out var networkId))
             OnNetcodeClientDisconnected(networkId);
         
@@ -322,7 +323,6 @@ public class SessionGameStarter : MonoBehaviour
 
     void Check()
     {
-        Debug.Log(_session.PlayerCount);
         if (_adding && IsSynced())
         {
             Debug.Log("Synced with session, hiding loading UI.");
