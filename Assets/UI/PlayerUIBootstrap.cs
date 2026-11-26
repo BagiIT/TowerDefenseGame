@@ -91,6 +91,7 @@ public class PlayerUIBootstrap : MonoBehaviour
 
         _panelRenderer = GetComponent<PanelRenderer>();
         _panelRenderer.RegisterUIReloadCallback(OnUiReload);
+        Debug.LogWarning("GotPaneLRenderer");
     }
 
     private void Update()

@@ -40,9 +40,13 @@ public partial class PlayerInputSystem : SystemBase
 
     protected override void OnDestroy()
     {
-        base.OnDestroy();
-        Input.Disable();
-        Input.Dispose();
+        if (Input != null)
+        {
+
+            Input.Disable();
+            Input.Dispose();
+        }
+
     }
 
     private void OnUiButtonClick(int obj)

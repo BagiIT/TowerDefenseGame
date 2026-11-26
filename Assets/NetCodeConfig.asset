@@ -12,9 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: abd30ee0214cf6a45b2d76765a4615b1, type: 3}
   m_Name: NetCodeConfig
   m_EditorClassIdentifier: Unity.NetCode::Unity.NetCode.NetCodeConfig
+  m_Version: 1
+  m_NetcodeVersion: -1
   m_IsGlobalConfig: 1
   EnableClientServerBootstrap: 0
   HostWorldModeSelection: 0
+  PartialTickModeSelection: 0
+  PhysicsRunMode: 2
+  AutomaticStateReplication: 0
   ClientServerTickRate:
     SimulationTickRate: 60
     PredictedFixedStepSimulationTickRatio: 1
@@ -70,6 +75,7 @@ MonoBehaviour:
   DisconnectTimeoutMS: 30000
   HeartbeatTimeoutMS: 500
   ReconnectionTimeoutMS: 2000
+  GhostPrefabLoadingTimeout: -1
   ClientSendQueueCapacity: 64
   ClientReceiveQueueCapacity: 64
   ServerSendQueueCapacity: 512

@@ -11,13 +11,14 @@ public partial struct ClientRequestJoinSystem : ISystem
         var builder = new EntityQueryBuilder(Allocator.Temp)
             .WithAll<Unity.Netcode.NetworkId>()
             .WithNone<Unity.Netcode.NetworkStreamInGame>();
+        UnityEngine.Debug.Log($"[GoInGame] OnCreate in {state.WorldUnmanaged.Name}");
         state.RequireForUpdate(state.GetEntityQuery(builder));
         state.RequireForUpdate<GameSceneReady>();
+        
     }
 
     public void OnUpdate(ref SystemState state)
     {
-        Debug.Log("CleitnRequestsk,dsmk");
         var commandBuffer = new EntityCommandBuffer(Allocator.Temp);
         foreach (var (id, entity) in SystemAPI.Query<RefRO<Unity.Netcode.NetworkId>>().WithEntityAccess()
                      .WithNone<Unity.Netcode.NetworkStreamInGame>())

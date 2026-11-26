@@ -27,6 +27,7 @@ public partial struct ServerJoinLeaveSystem : ISystem
     [BurstCompile]
     public void OnUpdate(ref SystemState state)
     {
+        /*
         state.Enabled = false;
         var prefab = SystemAPI.GetSingleton<Spawner>().PlayerPrefab;
         var ecb = new EntityCommandBuffer(Allocator.Temp);
@@ -43,7 +44,7 @@ public partial struct ServerJoinLeaveSystem : ISystem
             ecb.AppendToBuffer(reqSrc.ValueRO.SourceConnection, new LinkedEntityGroup { Value = player });
             ecb.DestroyEntity(reqEntity);
         }
-        ecb.Playback(state.EntityManager);
+        ecb.Playback(state.EntityManager);*/
     }
 
     [BurstCompile]

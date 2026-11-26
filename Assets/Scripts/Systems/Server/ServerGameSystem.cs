@@ -38,6 +38,8 @@ public partial struct ServerGameSystem : ISystem
         var mapSingleton = state.EntityManager.CreateSingletonBuffer<ClientsMap>();
         state.EntityManager.GetBuffer<ClientsMap>(mapSingleton).Add(default);
         _joinedClientLookup = state.GetComponentLookup<JoinedClient>();
+        
+        
     }
 
     [BurstDiscard]
@@ -192,6 +194,7 @@ public partial struct ServerGameSystem : ISystem
         foreach (var (request, rpcReceive, entity) in SystemAPI
                      .Query<RefRO<ClientJoinRequestRpc>, RefRW<ReceiveRpcCommandRequest>>().WithEntityAccess())
         {
+            
             if (SystemAPI.HasComponent<NetworkId>(rpcReceive.ValueRW.SourceConnection) &&
                 !SystemAPI.HasComponent<NetworkStreamInGame>(rpcReceive.ValueRW.SourceConnection))
             {
