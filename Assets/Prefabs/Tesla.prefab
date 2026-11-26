@@ -357,13 +357,13 @@ MonoBehaviour:
   UseSingleBaseline: 0
   RollbackPredictedSpawnedGhostState: 0
   RollbackPredictionOnStructuralChanges: 1
-  DefaultGhostMode: 0
+  DefaultGhostMode: 2
   SupportedGhostModes: 3
   OptimizationMode: 0
   Importance: 1
   MaxSendRate: 0
   SnapshotHistorySize: 0
-  SingleWorldHostInterpolationSmoothing: 1
+  FullTickSmoothing: 1
   prefabId: 086ee835f9a09d948828bef555e76b25
 --- !u!114 &3009770934557965406
 MonoBehaviour:

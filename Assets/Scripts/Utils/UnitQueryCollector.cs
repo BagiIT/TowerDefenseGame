@@ -8,16 +8,24 @@ public struct UnitQueryCollector : ISpatialQueryCollector
     public byte UnitSelectionType;
     public SpatialDatabaseElement ClosestEnemy;
     public float ClosestEnemyDistanceSq;
+    
+    private readonly float _detectionRangeSq;
+    private float _lowestHealth;
+    private readonly ComponentLookup<Health> _healthLookup;
 
     public UnitQueryCollector(Entity querierEntity, float3 querierPosition, int querierTeam, float detectionRange,
-        byte unitSelectionType)
+        byte unitSelectionType, ComponentLookup<Health> healthLookup)
     {
         QuerierEntity = querierEntity;
         QuerierPosition = querierPosition;
         QuerierTeam = (byte)querierTeam;
         UnitSelectionType = unitSelectionType;
         ClosestEnemy = default;
-        ClosestEnemyDistanceSq = detectionRange * detectionRange;
+        _detectionRangeSq = detectionRange * detectionRange;
+        
+        ClosestEnemyDistanceSq = unitSelectionType == 2 ? -1f : _detectionRangeSq;
+        _lowestHealth = float.PositiveInfinity;
+        _healthLookup = healthLookup;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -31,14 +39,44 @@ public struct UnitQueryCollector : ISpatialQueryCollector
             if (element.Team == QuerierTeam && element.Team >=2)
             {
                 float distSq = math.distancesq(QuerierPosition, element.Position);
-                if (distSq < ClosestEnemyDistanceSq)
+
+                if (distSq < _detectionRangeSq)
                 {
                     if (element.Entity.Index != QuerierEntity.Index)
                     {
-                        ClosestEnemy = element;
-                        ClosestEnemyDistanceSq = distSq;
-                        shouldEarlyExit = true;
-                        break;
+                        switch (UnitSelectionType)
+                        {
+                            case 1: //Closest first
+                                if (distSq < ClosestEnemyDistanceSq)
+                                {
+                                    ClosestEnemy = element;
+                                    ClosestEnemyDistanceSq = distSq;
+                                }
+                                break;
+                            case 2: //Furthest first
+                                if (distSq > ClosestEnemyDistanceSq)
+                                {
+                                    ClosestEnemy = element;
+                                    ClosestEnemyDistanceSq = distSq;
+                                }
+                                break;
+                            case 3: //first one
+                                ClosestEnemy = element;
+                                ClosestEnemyDistanceSq = distSq;
+                                shouldEarlyExit = true;
+                                break;
+                            case 4: //lowestHealth
+                                if (_healthLookup.TryGetComponent(element.Entity, out Health health))
+                                {
+                                    if (health.CurrentHealth > 0f && health.CurrentHealth < _lowestHealth)
+                                    {
+                                        ClosestEnemy = element;
+                                        ClosestEnemyDistanceSq = distSq;
+                                        _lowestHealth = health.CurrentHealth;
+                                    }
+                                }
+                                break;
+                        }
                     }
                 }
             }

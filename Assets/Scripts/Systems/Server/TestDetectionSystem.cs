@@ -41,6 +41,7 @@ partial struct TestDetectionSystem : ISystem
         {
             DeltaTime = SystemAPI.Time.DeltaTime,
             LocalToWorldLookup = SystemAPI.GetComponentLookup<LocalToWorld>(true),
+            HealthLookup = SystemAPI.GetComponentLookup<Health>(true),
             CachedSpatialDatabase = new CachedSpatialDatabaseRO
             {
                 SpatialDatabaseEntity = spatialDatabaseSingleton.TargetableSpatialDatabase,
@@ -66,6 +67,7 @@ partial struct TestDetectionSystem : ISystem
         public float DeltaTime;
         public CachedSpatialDatabaseRO CachedSpatialDatabase;
         [ReadOnly] public ComponentLookup<LocalToWorld> LocalToWorldLookup;
+        [ReadOnly] public ComponentLookup<Health> HealthLookup;
 
         public void Execute(Entity entity,
             in LocalTransform transform,
@@ -95,7 +97,7 @@ partial struct TestDetectionSystem : ISystem
             if (targetDetection.DetectionTimer <= 0f)
             {
                 UnitQueryCollector collector = new UnitQueryCollector(querierEntity: entity, querierPosition:transform.Position,querierTeam: (byte)towerFaction.Value,
-                    detectionRange:attackRange.Range, unitSelectionType: (byte)targetDetection.SelectionType);
+                    detectionRange:attackRange.Range, unitSelectionType: (byte)targetDetection.SelectionType, healthLookup:HealthLookup);
 
                 SpatialDatabase.QueryAABBCellProximityOrder(
                     in CachedSpatialDatabase._SpatialDatabase,

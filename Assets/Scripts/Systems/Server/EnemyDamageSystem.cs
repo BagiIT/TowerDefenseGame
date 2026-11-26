@@ -29,7 +29,7 @@ public partial struct EnemyDamageSystem : ISystem
                 if(tag.TargetPlayerEntity == Entity.Null) return;
                 
                 var playerHealth = HealthLookup[tag.TargetPlayerEntity];
-                playerHealth.CurrentHealth -= 10;
+                playerHealth.CurrentHealth -= 0;
                 HealthLookup[tag.TargetPlayerEntity] = playerHealth;
                 health.ValueRW.CurrentHealth = 0;
                 health.ValueRW.LastDeltDamageBy = state.EntityManager.GetComponentData<GhostOwner>(tag.TargetPlayerEntity).NetworkId;
