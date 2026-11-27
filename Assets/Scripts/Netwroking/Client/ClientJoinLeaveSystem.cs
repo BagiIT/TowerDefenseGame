@@ -27,7 +27,7 @@ public partial struct ClientRequestJoinSystem : ISystem
             var req = commandBuffer.CreateEntity();
             
             //Cant store in player prefas from the viewModel.
-            var playerName = PlayerPrefs.GetString("PlayerName");
+            var playerName = GameSettings.PlayerName;
             Debug.Log("Seding rpc with name " + playerName);
             var clientJoinRequestRpc = new ClientJoinRequestRpc();
             clientJoinRequestRpc.PlayerName.CopyFromTruncated(playerName);

@@ -32,7 +32,6 @@ namespace Blocks.Sessions.Common
 
                 m_PlayerName = value;
                 ++m_UpdateVersion;
-                PlayerPrefs.SetString("PlayerName", value);
                 Notify();
             }
         }

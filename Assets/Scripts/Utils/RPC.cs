@@ -32,3 +32,9 @@ public struct ServerWinnerAnounmentRpc : IRpcCommand
 {
     public int WinnerNetworkId;
 }
+
+public struct ChangeTargetingModeRpc : IRpcCommand
+{
+    public int UnitId;
+    public byte Mode;
+}

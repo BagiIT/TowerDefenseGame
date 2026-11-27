@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using Unity.Entities;
 using Unity.Netcode;
 using Unity.Scenes;
+using Unity.Services.Authentication;
 using Unity.Services.Core;
 using Unity.Services.Multiplayer;
 using UnityEngine;
@@ -67,6 +68,7 @@ public class SessionGameStarter : MonoBehaviour
 
     private void Update()
     {
+        Debug.Log(GameSettings.PlayerName + " SMKDASMDKSAMDASKDM");
         //Debug.Log(PlayerPrefs.GetString("PlayerName"));
         if(NetcodeConnectionBridge.TryConsume(out var networkId))
             OnNetcodeClientDisconnected(networkId);
@@ -92,6 +94,10 @@ public class SessionGameStarter : MonoBehaviour
             await Task.Yield();
             if (destroyCancellationToken.IsCancellationRequested) return;
         }
+
+        GameSettings.PlayerName = AuthenticationService.Instance.PlayerName;
+        
+        
 
         var service = MultiplayerService.Instance;
         service.AddingSessionStarted += OnAddingSessionStarted;

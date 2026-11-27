@@ -15,6 +15,7 @@ public static class NetcodeConnectionBridge
     static bool _pending;
     static int _networkId;
 
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetState() { _pending = false; }
 
@@ -31,6 +32,8 @@ public static class NetcodeConnectionBridge
         _pending = false;
         return had;
     }
+    
+    
 }
 
 public static class GameUtil
