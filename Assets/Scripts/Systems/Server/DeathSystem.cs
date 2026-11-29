@@ -25,14 +25,14 @@ partial struct DeathSystem : ISystem
         state.RequireForUpdate<ActiveWaveData>();
         _playerQ = SystemAPI.QueryBuilder().WithAll<PlayerCurrency, PlayerTag>().Build();
         state.RequireForUpdate<PlayerCurrency>();
-        state.RequireForUpdate<VFXExplosionRequestEnty>();
+        state.RequireForUpdate<VFXExplosionRequestEntry>();
         state.RequireForUpdate<BeginSimulationEntityCommandBufferSystem.Singleton>();
     }
 
     [BurstCompile]
     public void OnUpdate(ref SystemState state)
     {
-        var vfxExplosionSingleton = SystemAPI.GetSingletonBuffer<VFXExplosionRequestEnty>();
+        var vfxExplosionSingleton = SystemAPI.GetSingletonBuffer<VFXExplosionRequestEntry>();
         vfxExplosionSingleton.Clear();
         //Entity playerEntity = _playerQ.GetSingletonEntity();
         var clientsMap = SystemAPI.GetSingletonBuffer<ClientsMap>();
@@ -68,7 +68,7 @@ partial struct DeathSystem : ISystem
         [ReadOnly(true)]
         public DynamicBuffer<ClientsMap> ClientsMap;
         
-        public DynamicBuffer<VFXExplosionRequestEnty> ExplosionsManager;
+        public DynamicBuffer<VFXExplosionRequestEntry> ExplosionsManager;
 
         public Entity WaveManager;
         
@@ -83,7 +83,7 @@ partial struct DeathSystem : ISystem
             {
                 //vfx
                 {
-                    ExplosionsManager.Add(new VFXExplosionRequestEnty
+                    ExplosionsManager.Add(new VFXExplosionRequestEntry
                     {
                         Position = transform.Position,
                         Scale = 1f

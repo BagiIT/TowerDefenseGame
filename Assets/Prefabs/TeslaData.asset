@@ -16,6 +16,9 @@ MonoBehaviour:
   Name: Tesla
   Description: Does damage to all in area
   Icon: {fileID: 0}
+  TowerUpgradeObj:
+    PathA: []
+    PathB: []
   TowerObj:
     Data:
       DetectionRange: 4

@@ -8,8 +8,9 @@ public class VFXManagerAuthoring : MonoBehaviour
         public override void Bake(VFXManagerAuthoring authoring)
         {
             var e = GetEntity(TransformUsageFlags.None);
-            AddBuffer<VFXBulletRequestEnty>(e);
-            AddBuffer<VFXExplosionRequestEnty>(e);
+            AddBuffer<VFXBulletRequestEntry>(e);
+            AddBuffer<VFXExplosionRequestEntry>(e);
+            AddBuffer<VFXElectricalRequestEntry>(e);
         }
     }
 }

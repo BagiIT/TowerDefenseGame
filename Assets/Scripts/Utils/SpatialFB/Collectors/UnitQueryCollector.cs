@@ -1,4 +1,9 @@
-using System.Runtime.CompilerServices; using Unity.Collections; using Unity.Collections.LowLevel.Unsafe; using Unity.Entities; using Unity.Mathematics; using UnityEngine;
+using System.Runtime.CompilerServices; 
+using Unity.Collections; 
+using Unity.Collections.LowLevel.Unsafe; 
+using Unity.Entities; 
+using Unity.Mathematics; 
+using UnityEngine;
 
 public struct UnitQueryCollector : ISpatialQueryCollector
 {
@@ -76,6 +81,13 @@ public struct UnitQueryCollector : ISpatialQueryCollector
                                     }
                                 }
                                 break;
+                            case 5: //all in range handled in the attack system
+                                //here same as first one
+                                ClosestEnemy = element;
+                                ClosestEnemyDistanceSq = distSq;
+                                shouldEarlyExit = true;
+                                break;
+                                
                         }
                     }
                 }

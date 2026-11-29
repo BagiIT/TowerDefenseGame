@@ -42,7 +42,7 @@ class PlayerAuthoringBaker : Baker<PlayerAuthoring>
         AddComponent(e,new PlayerInpuData());
         AddComponent(e, new PlayerCurrency
         {
-            Value = 10f
+            Value = 1000f
         });
         AddComponent(e, new PlayerTag());
         

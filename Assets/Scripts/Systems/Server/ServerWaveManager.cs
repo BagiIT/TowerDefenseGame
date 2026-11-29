@@ -61,7 +61,7 @@ partial struct ServerWaveManager : ISystem
             wm.ValueRW.CurrentMaxSpeed = wm.ValueRO.BaseMaxSpeed + speedBonus;
 
             
-            activeWave.ValueRW.WaveSpawnFrequency = 1.5f;
+            activeWave.ValueRW.WaveSpawnFrequency = .4f;
             activeWave.ValueRW.CurrentEnemySpawnedCount = 0;
 
             activeWave.ValueRW.PlayerAWaveEnemyCount = 0;

@@ -24,18 +24,27 @@ public struct BuildCatalogEntry : IBufferElementData
     public byte IsUnlocked;
 }
 [InternalBufferCapacity(64)]
-public struct VFXBulletRequestEnty : IBufferElementData
+public struct VFXBulletRequestEntry : IBufferElementData
 {
     [GhostField] public float3 Start;
     [GhostField] public float3 End;
     [GhostField] public float3 Colour;
 }
 [InternalBufferCapacity(64)]
-public struct VFXExplosionRequestEnty : IBufferElementData
+public struct VFXExplosionRequestEntry : IBufferElementData
 {
     [GhostField] public float3 Position;
     [GhostField] public float Scale;
 }
+
+[InternalBufferCapacity(64)]
+public struct VFXElectricalRequestEntry : IBufferElementData
+{
+    [GhostField] public float3 Position;
+    [GhostField] public float Scale;
+}
+
+
 
 public struct WaveManager : IComponentData
 {

@@ -48,6 +48,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2409647876595843513, guid: 086ee835f9a09d948828bef555e76b25, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6520537996607066115, guid: 086ee835f9a09d948828bef555e76b25, type: 3}
       propertyPath: m_Name
       value: Tesla-Hologram

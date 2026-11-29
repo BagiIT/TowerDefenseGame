@@ -12,8 +12,8 @@ public partial struct ClientVFXRequester : ISystem
     [BurstCompile]
     public void OnCreate(ref SystemState state)
     {
-        state.RequireForUpdate<VFXBulletRequestEnty>();
-        state.RequireForUpdate<VFXExplosionRequestEnty>();
+        state.RequireForUpdate<VFXBulletRequestEntry>();
+        state.RequireForUpdate<VFXExplosionRequestEntry>();
         state.RequireForUpdate<VFXBulletSingleton>();
         state.RequireForUpdate<GameIsSimulating>();
 
@@ -24,7 +24,7 @@ public partial struct ClientVFXRequester : ISystem
     {
         if (!SystemAPI.TryGetSingletonRW(out RefRW<VFXBulletSingleton> bulletManager))
             return;
-        if (!SystemAPI.TryGetSingletonBuffer(out DynamicBuffer<VFXBulletRequestEnty> bulletBuffer))
+        if (!SystemAPI.TryGetSingletonBuffer(out DynamicBuffer<VFXBulletRequestEntry> bulletBuffer))
             return;
         
         for (int i = 0; i < bulletBuffer.Length; i++)
@@ -41,7 +41,7 @@ public partial struct ClientVFXRequester : ISystem
         
         if (!SystemAPI.TryGetSingletonRW(out RefRW<VFXExplosionSingleton> explosionManager))
             return;
-        if (!SystemAPI.TryGetSingletonBuffer(out DynamicBuffer<VFXExplosionRequestEnty> explosionBuffer))
+        if (!SystemAPI.TryGetSingletonBuffer(out DynamicBuffer<VFXExplosionRequestEntry> explosionBuffer))
             return;
         
         for (int i = 0; i < explosionBuffer.Length; i++)

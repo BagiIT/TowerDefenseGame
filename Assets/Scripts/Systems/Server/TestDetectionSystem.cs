@@ -34,7 +34,6 @@ partial struct TestDetectionSystem : ISystem
     [BurstCompile(FloatPrecision.High, FloatMode.Deterministic)]
     public void OnUpdate(ref SystemState state)
     {
-        Config config = SystemAPI.GetSingleton<Config>();
         SpatialDatabaseSingleton spatialDatabaseSingleton = SystemAPI.GetSingleton<SpatialDatabaseSingleton>();
 
         TestDetectionJob detectionJob = new TestDetectionJob
@@ -84,7 +83,7 @@ partial struct TestDetectionSystem : ISystem
             // Attack cooldown always counts down.
             targetDetection.DetectionTimer = math.max(0f, targetDetection.DetectionTimer-DeltaTime);
             attackCooldown.AttackTimer = math.max(0f,attackCooldown.AttackTimer - DeltaTime);
-            if (targetDetection.SelectionType == UnitSelectionType.AllInRange)
+           /* if (targetDetection.SelectionType == UnitSelectionType.AllInRange)
             {
                 targetDetection.CurrentTarget = Entity.Null;
                 if (attackCooldown.AttackTimer <= 0f)
@@ -93,7 +92,7 @@ partial struct TestDetectionSystem : ISystem
                     attackCooldown.AttackTimer = data.AttackDelay;
                 }
                 return;
-            }
+            }*/
             if (targetDetection.DetectionTimer <= 0f)
             {
                 UnitQueryCollector collector = new UnitQueryCollector(querierEntity: entity, querierPosition:transform.Position,querierTeam: (byte)towerFaction.Value,

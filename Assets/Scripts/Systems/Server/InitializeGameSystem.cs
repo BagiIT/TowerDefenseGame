@@ -35,7 +35,7 @@ partial struct InitializeGameSystem : ISystem
             {
                 state.EntityManager.Instantiate(config.GameStatePrefab);
             }
-            if (!SystemAPI.TryGetSingletonBuffer<VFXBulletRequestEnty>(out var bulletBuffer))
+            if (!SystemAPI.TryGetSingletonBuffer<VFXBulletRequestEntry>(out var bulletBuffer))
             {
                 state.EntityManager.Instantiate(config.VFXManagerPrefab);
             }
